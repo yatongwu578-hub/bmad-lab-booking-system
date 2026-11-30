@@ -145,7 +145,7 @@ $env:LAB_BOOKING_DB_MODE = 'test'
 
 ## 2026-11-05 老师最新通知
 
-老师取消 M1～M4 阶段性门禁检查和实验 B（需求变更注入），不再下发临时需求变更。团队根据已定需求继续按 BMAD 与敏捷流程完成项目，内部审查和负责人确认后可进入下一工作流，无需等待老师阶段批准。负责人补充的**最终截止日期为 2026 年 11 月 30 日**，最终只提交本 GitHub 项目仓库链接。 [课程要求基线](docs/course-requirements.md)
+老师取消 M1～M4 阶段性门禁检查和实验 B（需求变更注入），不再下发临时需求变更。团队根据已定需求继续按 BMAD 与敏捷流程完成项目，内部审查和负责人确认后可进入下一工作流，无需等待老师阶段批准。团队最新告知的**最终截止日期为 2026 年 12 月 2 日**，最终只提交本 GitHub 项目仓库链接。 [课程要求基线](docs/course-requirements.md)
 
 实验 A 仍为必做；其余产物、两个真实 Sprint、测试、决策、三人贡献及持续 Git 历史要求继续保留。实验 B 取消后的评分处理待老师明确，不自行重分配分数。
 
@@ -284,12 +284,12 @@ bmad-lab-booking-system/
 | 阶段/要求 | 当前证据及待办 |
 | --- | --- |
 | M1 | 两轮Product Brief和PRD及内部审核、负责人确认已完成，第二轮定稿已提交main，可进入M2架构 |
-| M2 | Architecture及8条ADR、[project-context](_bmad-output/planning-artifacts/project-context.md)及14条PC已定稿；Epic/Story文档已final，3 Epic/13 Story的Story状态仍draft，组员5项意见已按负责人决定修改，见[本轮汇总](docs/team/m2-epics-summary.md)。第三次Step-04复核已获负责人批准并完成Finalize。随后完成就绪检查及 Sprint 计划，CONCERNS 经负责人有条件接受。 [就绪证据](_bmad-output/planning-artifacts/implementation-readiness.md) |
+| M2 | Architecture及8条ADR、[project-context](_bmad-output/planning-artifacts/project-context.md)及14条PC已定稿。3 Epic、13 Story 的正式拆分与组员5项意见的处置均可追溯。随后完成就绪检查及 Sprint 计划，CONCERNS 经负责人有条件接受。 [本轮汇总](docs/team/m2-epics-summary.md) · [就绪证据](_bmad-output/planning-artifacts/implementation-readiness.md) |
 | M3 | Sprint 1 八条 Story 均完成逐项验收，整体验收范围和真实回顾材料已归档。实验 B 已取消。 [验收证据](_bmad-output/implementation-artifacts/sprint-1-final-acceptance-2026-11-27.md) |
-| M4 | Sprint 2 已验收 Story 2.4、2.6、2.7、2.8。实验 A 已有实证与 D1 截面，C 封账、3.1、第二台 Windows 复现及演示录屏仍待完成。 [2.8 验收](_bmad-output/implementation-artifacts/story-2-8-final-acceptance.md) |
-| 人机决策 | 根目录日志已记录至 D-064，未代填团队意见，课程要求的否决或实质修改以真实团队判断为准。 [决策日志](decision-log.md) |
-| FR追溯 | 18 条 FR 已映射至 ADR／PC 与 Story／AC。Story 1.2 的 FR-016／FR-002、Story 2.4 的本人取消及 Story 2.8 的 FR-014 等均有独立测试和正式验证证据，现场未覆盖项另列。 [创建设备](_bmad-output/implementation-artifacts/story-1-2-final-acceptance.md) · [本人取消](_bmad-output/implementation-artifacts/story-2-4-final-acceptance.md) · [管理员取消](_bmad-output/implementation-artifacts/story-2-8-final-acceptance.md) |
-| NFR | NFR-001 实证 20 独立请求 × 10 轮。NFR-002 的 Sprint 1 已交付入口主矩阵 86/86，Story 2.4 新入口独立 16/16，Story 2.8 为 22/22 角色拒绝，CSRF、非法请求与合法对照另计。 [Sprint 1 分母与追溯](_bmad-output/implementation-artifacts/sprint-1-final-acceptance-2026-11-27.md) · [Story 2.4 独立复验](_bmad-output/implementation-artifacts/story-2-4-m01-independent-run-result.md) · [Story 2.8 独立复验](_bmad-output/implementation-artifacts/story-2-8-independent-run-result.md) |
+| M4 | 3.1 已完成最终验收，13/13 Story、3/3 Epic 为 `done`，Sprint 保持 8/5。全系统 UI、最终集成与项目级 NFR、第二台 Windows、Sprint 2 团队回顾和演示录屏仍待完成。实验 A 五项度量按 C 封账，交付分析待完成。 [3.1 最终验收](_bmad-output/implementation-artifacts/story-3-1-final-acceptance.md) · [UI 交接](docs/ui-optimization-handoff.md) · [项目收尾](docs/final-acceptance-prep.md) · [实验 A 期末](docs/team/experiment-a-implementation-evidence.md) |
+| 人机决策 | 根目录日志已记录至 D-067。组员原始需求与质量审核、负责人实际判断和证据分开。 [决策日志](decision-log.md) |
+| FR追溯 | [18 条 FR → ADR → Story/AC → Test](docs/project-traceability.md)，可从 FR-017、FR-018 追到独立原件。正式未覆盖另列，不代称现场通过。 |
+| NFR | NFR-001 真实 20 独立连接 × 10 轮及后续边界组达到技术阈值。NFR-002 的各 Story 原始分母不累加。 [NFR 去重矩阵与缺口](docs/nfr-002-permission-matrix.md) |
 | Architecture 及 project-context 后续待办 | R-03 已完成本机环境核验，D-024 的 Read Committed 和 D-026 的设备迁移、授权及业务库运行已留证。第二台 Windows 复现仍待执行，其他待办按既定节点推进。 [运行证据](_bmad-output/implementation-artifacts/story-1-2-runtime-evidence.md) · [延期台账](_bmad-output/implementation-artifacts/deferred-work.md) |
 
 ## AI使用声明与证据限制
@@ -297,3 +297,11 @@ bmad-lab-booking-system/
 Codex协助完成简报与PRD的讨论、草稿、意见映射、审查、结构文字整理、Finalize及本次课程证据整理。吴亚彤实际作出并传达人工决定、审核批准；罗思婕和周何馨提供原始审核记录。Finalize使用了独立AI审查子代理，其结果不冒充组员意见或老师验收。 Story 1.2 中 Codex 协助实施、自测、独立评审及证据整理，负责人实际批准 D-024～D-027。 [Story 1.2 验收记录](_bmad-output/implementation-artifacts/story-1-2-final-acceptance.md)
 
 课程 PPT 原页未在仓库发现，依据[课程基线](docs/course-requirements.md)及团队审核材料记录的第 27 页口径。2026-11-05 通知由团队转述，未另附通知原件。历史文档及过去记录保留当时事实。R-03 本机环境验证已验收，Sprint 1 启动已批准。后续继续保存实际工具与模型、会话和 Git 证据、每条 NFR 的运行测试及实验 A 数据。
+
+### 最终交付前核对
+
+Story 3.1 已验收。独立验证为 Django 171 通过／0 失败／1 既有可选 Chrome 跳过、45/45 探针、50/50 HTTP 权限拒绝。管理员在设备详情可确认状态、查阅历史或主动转往受影响预约，状态变更不自动处理已有预约。正式回执确认 19 条迁移、两项最小列权、守卫下 30 个浏览器文档请求及业务快照不变。没有重复授权、新增迁移、设备状态 POST 或打开有 FR-018 写入风险的预约筛选。 [最终验收](_bmad-output/implementation-artifacts/story-3-1-final-acceptance.md)
+
+第二台 Windows 须从将交付的同一提交新建 venv、固定版本、独立两库及角色，核对迁移账本和最小 ACL 后实际启动。用只属于该机的演示账号，不拷贝正式数据或凭据。原机正式脚本中的绝对路径只适用于本机，不作为新机初始化步骤。 [复现步骤及验收要求](docs/final-acceptance-prep.md#收尾顺序)
+
+本项目使用 ChatGPT Plus 下的 Codex 和安装版 BMAD 6.12.4 协助规划、设计、编码、独立代码评审、测试脚本与证据归档。吴亚彤负责实际组织、运行验证和人工取舍，罗思婕提供需求/业务审核，周何馨提供质量/验证审核。AI 输出、测试原件和人的最终决定分别保存，未核验的模型内部版本不猜测。Sprint 2 最终回顾和约 10 分钟录屏尚待实际完成。 [团队审核](docs/team/sprint-planning-review-disposition.md) · [根目录回顾](retrospective.md)

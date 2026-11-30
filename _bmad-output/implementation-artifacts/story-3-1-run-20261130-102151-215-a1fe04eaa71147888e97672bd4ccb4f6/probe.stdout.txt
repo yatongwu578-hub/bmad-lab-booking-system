@@ -1,0 +1,1 @@
+STORY31_PROBE_OK cases=6 (F4 simulates confirmation loss after real COMMIT)

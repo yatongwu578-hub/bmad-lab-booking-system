@@ -602,3 +602,33 @@
 2. **负责人真实决定。** 本次确认 D-063 以及 P01/P02 正式关闭，原 9 项延期不改；批准按方案运行。若正式验证通过、AC-1～AC-8 证据完整且无新阻塞，则授权最终验收、更新追溯资料、核对敏感和暂存范围、提交推送，并准备 3.1 交接。不代签其他成员，也不在条件未完成时登记验收。
 3. **当前结果。** 已完成现有工具的路由适配和不连库准备检查。沙箱版本探针原生退出 103，受保护账号文件访问被拒，未访问正式库。交普通 PowerShell 单批执行，正式结果待原始回执。规格仍为 `in-review`、Sprint 仍为 `review`，未标 done、未暂存、提交或推送，未启动 3.1。 [已填路径的执行入口](_bmad-output/implementation-artifacts/run-story-2-8-minimal-formal.ps1)
 4. **正式运行及条件验收（2026-11-29）。** 负责人报告在普通 PowerShell 实跑；只读复算实际正式批次 61 个散列、10 个顶层和 2 个内层原生退出码、17 条 Chrome／守卫匹配、19 条迁移与前后 ACL/业务快照。无安全正向样本，仅验终态详情和确认拒绝，业务 POST、业务写入、迁移及授权均为 0。以既有独立批 AC-1～8 承接未现场覆盖的正向与复杂分支，保留 Django 158 通过、0 失败、原可选跳过 1 和 PostgreSQL 36/36。D-064 条件满足，采用负责人已给授权同步 Story 与规格为 `done`，P01/P02 保持关闭、9 项延期不改。仅准备 3.1 交接，不开工。 [最终验收与追溯](_bmad-output/implementation-artifacts/story-2-8-final-acceptance.md)
+
+## D-065 2026-11-29 负责人批准 Story 3.1 实施
+
+1. **触发。** BMAD 6.12.4 Build 从 Story 2.8 最终验收基线 `850d5fee8cbbfbdd72b11af84da187622b219c40` 进入正式 Checkpoint 1，展示 AC-1～AC-8 和 T-01～T-04 验收矩阵。 [Checkpoint 1](_bmad-output/implementation-artifacts/story-3-1-checkpoint-1.md)
+2. **AI 建议及依据。** 建议复用预约筛选与处置和共享设备锁，只更新设备状态并原子追加设备历史。FR-015/017、ADR-002～006、既有迁移和正式回执支持无新迁移，正式发布按 `status` UPDATE 与 `equipment_id` SELECT 的两项实际差集另审，不以正式库验证开发。
+3. **人类判断及边界。** 负责人先明确同意原样排除已有历史日志和未跟踪证据，仅继续规划；收到正式规格后在本会话回复「批准并继续」，授权只实施 Story 3.1 及隔离自测。不代表独立评审、正式数据库授权、最终验收或版本发布，不代签组员。
+4. **结果。** 冻结规格，按 `ready-for-dev` 到 `in-progress` 推进，只同步 Story 3.1 及 Epic 3。设备状态和历史路径与验证代码已落盘，无迁移，预约实现未改。Sprint 8/5、D-058～D-060、实验 A 原件和观察口径不变。 [实施规格](_bmad-output/implementation-artifacts/spec-3-1-equipment-status.md)
+5. **事后验证。** 已核对代码差异、PowerShell 语法及 159 个历史测试名基线。原机虚拟环境的沙箱版本探针退出 103，未取得新的 Django 或 PostgreSQL 结果，按约移交普通 PowerShell 单批执行。未进入 `review`、未操作正式业务库、未暂存/提交/推送。 [隔离验证交接](_bmad-output/implementation-artifacts/story-3-1-verification-handoff.md)
+
+   **原机首批与整改（2026-11-29）。** 负责人报告已执行隔离批次，并指示只修复实际失败。现核对回归发现 172、通过 170、可选跳过 1、异常方法 1（四个子例），回归和总批次原生退出 1，45 组探针未启动。前后隔离快照字节相同。首批原始记录未覆盖，最小修复仅涉及新设备状态路由和原权限测试，仍待实跑。2.6/2.7 与共享预约核心无差异，本次变更不计入实验 A 返工或新增 ADR 偏离。不提前封存观察截止、推进 `review` 或执行版本发布。 [开发证据](_bmad-output/implementation-artifacts/story-3-1-dev-evidence.md)
+
+   **原机第二批（2026-11-29）。** 实际回归 171/172、1 个既有可选跳过，旧解析问题不再出现。真实探针 39 个完成，其中实际 HTTP 权限负例 50/50。首个设备写故障注入因参数记录层次引起的断言误判停止。探针与批次退出 1，隔离快照前后相同且清理通过。按负责人给出的处理边界仅修测试工具，剩余六项以原机回执核对，不改业务或实验输入，仍为 `in-progress`。 [第二批证据与整改](_bmad-output/implementation-artifacts/story-3-1-dev-evidence.md#整改后原机第二批)
+
+   **定向恢复与评审移交（2026-11-30）。** 负责人报告原机已完成六项定向恢复，并明确授权全部通过后直接送审。按实际回执核对六项通过、批次及探针退出 0、与第二批合计 45 个不重复场景、Django 171 通过／0 失败／1 既有可选跳过及 50/50 真实 HTTP 权限拒绝。三批原始档保留。仅将 3.1 规格／Sprint 推进到 `in-review`／`review`，独立评审交新会话，不代填任何评审或团队验收。2.6／2.7 未因 3.1 返工或新增已确认 ADR 偏离，共同观察截止未发生，期末指标仍留空。不访问正式库、标 done、暂存、提交或推送。 [合并开发证据](_bmad-output/implementation-artifacts/story-3-1-dev-evidence.md#定向恢复与合并证据) · [评审交接](_bmad-output/implementation-artifacts/story-3-1-code-review-handoff.md)
+
+## D-066 2026-11-30 负责人接受 Story 3.1 独立评审并限定正式验证
+
+1. **触发。** BMAD 6.12.4 full 四层独立评审无阻塞，负责人在普通 Windows PowerShell 实际完成其推荐的完整隔离复验。 [独立评审](_bmad-output/implementation-artifacts/story-3-1-independent-code-review.md)
+2. **AI 建议。** 用实际退出码及原证绑定全套 AC/T，非阻塞项延期。无迁移，正式前置按已有 ACL 的真实差集，只授权两列，守卫下用已有样本走只读 Chrome。
+3. **负责人决定。** 本会话确认若全量复验通过，即接受独立评审，批准 Medium/Low 按原编号合理延期，并仅允许先读后补仍缺的 `UPDATE(status)` 与 `SELECT(equipment_id)` 给 `lab_booking_app`。禁止扩大授权、重复成功授权、业务 POST／预约变动或打开可触发 FR-018 的筛选。本轮只提供普通 PowerShell 命令，不直接写正式库、不标 done、不自动提交或推送。
+4. **结果。** 复算后条件满足，3.1-D01～D06 保留开放延期及风险/节点；独立结果和最小正式运行入口已归档，未代签其他组员。保留 Sprint 8/5，实验 A 固定观察窗口及原始决定、上下文偏差不改。
+5. **事后验证。** 9 阶段退出 0，Django 171 通过/1 既有可选跳过，45/45、50/50，输入、输出散列、快照与清理吻合。仅完成正式入口的无数据库准备检查，未执行正式 ACL 读写或 Chrome，不冒称正式通过。 [独立回执及正式准备](_bmad-output/implementation-artifacts/story-3-1-independent-run-result.md) · [延期台账](_bmad-output/implementation-artifacts/deferred-work.md#deferred-from-code-review-of-spec-3-1-equipment-statusmd-2026-11-30)
+
+## D-067 2026-11-30 负责人授权按证据关闭 Story 3.1
+
+1. **触发。** 负责人报告已在原机执行管理员 Chrome 定向恢复，要求核对新批次真实回执。前两批分别停在迁移账本工具比较和管理员 CDP 导航。 [失败与定向恢复](_bmad-output/implementation-artifacts/story-3-1-formal-cdp-recovery.md)
+2. **AI 建议。** 保留前批已完成的两项列权和三个角色，只补管理员 Chrome。以前后只读迁移、结构、权限及业务快照和守卫/浏览器逐请求配对验证，无正式业务写入。
+3. **负责人决定。** 本会话明确授权，若满足既定验收条件则直接关闭 3.1、更新文档、提交并推送。仅交接全系统 UI，不提前改界面。保留项目级 NFR 和团队交付后续任务，不将 Story 验收等同项目验收。
+4. **结果。** 证据满足 D-066 范围，实施规格与 Sprint 3.1 转 `done`，Epic 2 与 Epic 3 全部所属 Story 已完成一并同步；13 条 Story 和 3 个 Epic 均为 `done`，Sprint 仍 8/5。六项非阻塞延期、D-066、实验 A 原封账与历史失败均保留。 [最终验收](_bmad-output/implementation-artifacts/story-3-1-final-acceptance.md) · [UI 交接](docs/ui-optimization-handoff.md)
+5. **事后验证。** 新批 37 项散列、7 个原生退出 `0`、正式成功标记及回执通过。19 条迁移、两列最小 ACL、前后快照和 20＋10 条文档请求核对；无重复授权和正式业务写入。独立原证为 Django 171/0/1、探针 45/45、HTTP 拒绝 50/50。本轮未重跑。 [正式与隔离证据索引](_bmad-output/implementation-artifacts/story-3-1-final-acceptance.md)

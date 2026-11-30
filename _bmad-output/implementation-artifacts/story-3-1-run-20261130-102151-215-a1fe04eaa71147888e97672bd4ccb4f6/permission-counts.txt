@@ -1,0 +1,1 @@
+﻿unauthorized_http_passed=50 unauthorized_http_total=50 direct=48 post_lock_revocations=2

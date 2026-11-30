@@ -1,0 +1,33 @@
+{% extends "equipment/catalog_base.html" %}
+
+{% block title %}设备状态变更历史{% endblock %}
+{% block heading %}设备状态变更历史{% endblock %}
+{% block content %}
+    <dl>
+        <dt>设备</dt><dd>{{ equipment.number }} · {{ equipment.name }}</dd>
+        <dt>当前状态</dt><dd>{{ equipment.status_label }}</dd>
+    </dl>
+    {% if history %}
+        <table>
+            <thead><tr>
+                <th scope="col">设备</th><th scope="col">操作者</th><th scope="col">动作</th>
+                <th scope="col">变更前状态</th><th scope="col">变更后状态</th>
+                <th scope="col">记录时间（北京时间）</th><th scope="col">判定时刻（北京时间）</th>
+            </tr></thead>
+            <tbody>
+                {% for entry in history %}
+                    <tr>
+                        <td>{{ equipment.number }}</td>
+                        <td>{{ entry.actor_username }}{% if entry.actor_id is not None %}（账号 ID {{ entry.actor_id }}）{% endif %}</td>
+                        <td>{% if entry.action == 'equipment_status' %}变更设备状态{% else %}{{ entry.action }}{% endif %}</td>
+                        <td>{{ entry.before_label }}</td><td>{{ entry.after_label }}</td>
+                        <td>{{ entry.recorded_text }}</td><td>{{ entry.decision_text }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>暂无设备状态变更记录。</p>
+    {% endif %}
+    <p><a href="{% url 'equipment-detail' equipment_pk %}">返回设备详情</a></p>
+{% endblock %}

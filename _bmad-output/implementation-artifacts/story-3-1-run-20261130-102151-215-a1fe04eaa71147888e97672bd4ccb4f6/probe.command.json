@@ -1,0 +1,11 @@
+﻿{
+    "executable":  "F:\\softwork\\SE-Management\\bmad-lab-booking-system\\.venv\\Scripts\\python.exe",
+    "argv":  [
+                 "manage.py",
+                 "verify_equipment_status",
+                 "--evidence",
+                 "F:\\softwork\\SE-Management\\bmad-lab-booking-system\\_bmad-output\\implementation-artifacts\\story-3-1-run-20261130-102151-215-a1fe04eaa71147888e97672bd4ccb4f6\\probe.jsonl",
+                 "--faults-only"
+             ],
+    "cwd":  "F:\\softwork\\SE-Management\\bmad-lab-booking-system"
+}

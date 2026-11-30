@@ -144,3 +144,38 @@ def read_reservation_history(connection, reservation_id):
         )
         names = [column[0] for column in cursor.description]
         return [dict(zip(names, row, strict=True)) for row in cursor.fetchall()]
+
+
+def append_equipment_status(equipment_id, admin_id, before_status, after_status, decision_at):
+    """Append the transition inside the same device-locked transaction as its update."""
+    OperationHistory.objects.create(
+        object_type=HistoryObject.EQUIPMENT,
+        equipment_id=equipment_id,
+        action="equipment_status",
+        before_status=before_status,
+        after_status=after_status,
+        actor_type="admin",
+        actor_id=admin_id,
+        reason="",
+        decision_at=decision_at,
+        recorded_at=Now(),
+    )
+
+
+def read_equipment_history(connection, equipment_id):
+    """Read persisted history for one already-authorized device with explicit column access."""
+    with connection.cursor() as cursor:
+        cursor.execute(
+            """
+            SELECT h.id, h.equipment_id, h.action, h.before_status, h.after_status,
+                   h.actor_type, h.actor_id, a.username AS actor_username, h.reason,
+                   h.decision_at, h.recorded_at
+            FROM public.audit_operationhistory AS h
+            LEFT JOIN public.accounts_user AS a ON a.id = h.actor_id
+            WHERE h.equipment_id = %s
+            ORDER BY h.recorded_at, h.id
+            """,
+            [equipment_id],
+        )
+        names = [column[0] for column in cursor.description]
+        return [dict(zip(names, row, strict=True)) for row in cursor.fetchall()]

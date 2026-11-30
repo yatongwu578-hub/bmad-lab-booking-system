@@ -18,6 +18,9 @@
     </form>
     {% if edit_pk is not None %}
         <p><a href="{% url 'equipment-edit' edit_pk %}">编辑设备基础信息</a></p>
+        <p><a href="{% url 'equipment-status' edit_pk %}">变更设备状态</a></p>
+        <p><a href="{% url 'equipment-history' edit_pk %}">状态变更历史</a></p>
+        <p><a href="{{ affected_url }}">筛选此设备的受影响预约</a></p>
     {% endif %}
     {% if reserve_pk is not None %}
         <p><a href="{% url 'reservation-submit' reserve_pk %}">申请预约</a></p>

@@ -1,0 +1,11 @@
+﻿{
+    "executable":  "F:\\softwork\\SE-Management\\bmad-lab-booking-system\\.venv\\Scripts\\python.exe",
+    "argv":  [
+                 "manage.py",
+                 "verify_admin_reservations",
+                 "--baseline-only",
+                 "--evidence",
+                 "F:\\softwork\\SE-Management\\bmad-lab-booking-system\\_bmad-output\\implementation-artifacts\\story-3-1-run-20261129-230638-434-19249790029b4fac89ba853f44bf5df8\\baseline-before.json"
+             ],
+    "cwd":  "F:\\softwork\\SE-Management\\bmad-lab-booking-system"
+}

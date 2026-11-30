@@ -22,3 +22,6 @@ story-2-3-run-20261127-111101-492-41d9eb74/** -text
 story-2-8-run-*/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
 story-2-8-independent-preflight/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
 story-2-8-sandbox-preflight/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+
+# Keep Story 3.1 isolated run archives byte-exact across Windows checkouts.
+story-3-1-run-*/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof

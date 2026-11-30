@@ -1,0 +1,19 @@
+{% extends "equipment/catalog_base.html" %}
+
+{% block title %}设备状态变更结果{% endblock %}
+{% block heading %}设备状态变更结果{% endblock %}
+{% block content %}
+    {% if unknown %}
+        <p role="alert">提交结果待核查。目前无法确认本次变更是否保存，请先核查设备详情和状态变更历史，暂勿重复提交。</p>
+    {% elif not result %}
+        <p role="alert">设备状态变更失败，本次变更未保存。</p>
+    {% elif result.changed %}
+        <p>设备 {{ result.number }} 的状态已从「{{ result.before.label }}」变更为「{{ result.after.label }}」。</p>
+        <p>已有预约没有被自动更改。</p>
+        <p><a href="{{ affected_url }}">筛选此设备的受影响预约</a></p>
+    {% else %}
+        <p>设备 {{ result.number }} 的状态未变化，仍为「{{ result.after.label }}」。未新增状态变更记录。</p>
+    {% endif %}
+    <p><a href="{% url 'equipment-detail' equipment_pk %}">返回设备详情</a></p>
+    <p><a href="{% url 'equipment-history' equipment_pk %}">查看状态变更历史</a></p>
+{% endblock %}

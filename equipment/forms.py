@@ -1,7 +1,13 @@
+import re
+from urllib.parse import parse_qsl
+
 from django import forms
+from django.core.exceptions import RequestDataTooBig
+from django.http.request import RawPostDataException, UnreadablePostError
+from django.middleware.csrf import CSRF_SECRET_LENGTH, CSRF_TOKEN_LENGTH
 from django.utils.datastructures import MultiValueDict
 
-from .models import Equipment
+from .models import Equipment, EquipmentStatus
 from .services import EQUIPMENT_EDIT_FIELDS
 
 
@@ -36,3 +42,32 @@ class EquipmentEditForm(forms.Form):
         if errors:
             raise forms.ValidationError(errors)
         return cleaned
+
+
+class EquipmentStatusForm(forms.Form):
+    status = forms.ChoiceField(
+        label="目标状态", choices=[("", "请选择目标状态"), *EquipmentStatus.choices],
+    )
+
+    @classmethod
+    def from_request(cls, request):
+        # Django authenticates CSRF. Separately enforce the native form wire format
+        # before targeting a device or starting any transaction.
+        if (request.content_type != "application/x-www-form-urlencoded"
+                or request.content_params.get("charset", "utf-8").lower() != "utf-8"):
+            return None
+        try:
+            body = request.body
+            if re.search(rb"%(?![0-9A-Fa-f]{2})", body):
+                return None
+            parts = parse_qsl(body.decode("utf-8"), keep_blank_values=True, strict_parsing=True,
+                              encoding="utf-8", errors="strict", max_num_fields=2)
+        except (RawPostDataException, UnreadablePostError, RequestDataTooBig, ValueError):
+            return None
+        data = dict(parts)
+        if len(parts) != 2 or data.keys() != {"status", "csrfmiddlewaretoken"}:
+            return None
+        token = data["csrfmiddlewaretoken"]
+        if len(token) not in (CSRF_SECRET_LENGTH, CSRF_TOKEN_LENGTH) or not re.fullmatch(r"[A-Za-z0-9]+", token):
+            return None
+        return cls(data)

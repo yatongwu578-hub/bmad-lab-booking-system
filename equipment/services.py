@@ -1,8 +1,11 @@
+from dataclasses import dataclass
+
 from django.core.exceptions import PermissionDenied
 from django.db import Error, transaction
 
 from accounts.models import Role, User
 from accounts.policies import is_business_admin
+from audit.services import append_equipment_status, read_equipment_history
 from lab_booking.transactions import transaction_rejected
 
 from .models import Equipment, EquipmentStatus
@@ -28,8 +31,29 @@ class EquipmentEditUnknown(Exception):
     pass
 
 
+class EquipmentStatusFailed(Exception):
+    pass
+
+
+class EquipmentStatusUnknown(Exception):
+    pass
+
+
+@dataclass(frozen=True)
+class EquipmentStatusChange:
+    number: str
+    before: EquipmentStatus
+    after: EquipmentStatus
+
+    @property
+    def changed(self):
+        return self.before != self.after
+
+
 CATALOG_FIELDS = ("number", "name", "category", "location", "status")
 EQUIPMENT_EDIT_FIELDS = ("name", "category", "location", "description")
+# PostgreSQL reports these cancellations as confirmed rejection, not lost confirmation.
+COMMIT_CANCELLATION_STATES = {"55P03", "57014"}
 
 
 def is_equipment_admin(user):
@@ -66,6 +90,15 @@ def lock_equipment(pk):
         return Equipment.objects.filter(pk=pk).select_for_update().values_list("pk", flat=True).get()
     except Equipment.DoesNotExist:
         return None
+
+
+def _require_current_equipment_admin(user):
+    try:
+        active, role = User.objects.values_list("is_active", "role").get(pk=user.pk)
+    except User.DoesNotExist:
+        raise PermissionDenied from None
+    if not active or role != Role.ADMIN:
+        raise PermissionDenied
 
 
 def _is_equipment_number_conflict(error):
@@ -128,12 +161,7 @@ def edit_equipment(user, pk, values):
             if lock_equipment(pk) is None:
                 return False
             # The request's cached user can be stale after waiting for the device lock.
-            try:
-                active, role = User.objects.values_list("is_active", "role").get(pk=user.pk)
-            except User.DoesNotExist:
-                raise PermissionDenied from None
-            if not active or role != Role.ADMIN:
-                raise PermissionDenied
+            _require_current_equipment_admin(user)
             # Read the current row in a separate Read Committed statement after acquiring its lock.
             current = Equipment.objects.values("id", *CATALOG_FIELDS, "description").get(pk=pk)
             updates = {field: values[field] for field in EQUIPMENT_EDIT_FIELDS}
@@ -149,3 +177,53 @@ def edit_equipment(user, pk, values):
             raise EquipmentEditUnknown from None
         raise EquipmentEditFailed from None
     return True
+
+
+def _decision_time(connection):
+    with connection.cursor() as cursor:
+        cursor.execute("SELECT clock_timestamp() AS decision_at")
+        return cursor.fetchone()[0]
+
+
+def change_equipment_status(user, pk, target_status):
+    if not is_equipment_admin(user):
+        raise PermissionDenied
+    target = EquipmentStatus(target_status)
+    connection = transaction.get_connection()
+    ready_to_commit = False
+    try:
+        if not connection.in_atomic_block and not connection.get_autocommit():
+            raise RuntimeError("变更设备状态要求由服务管理最外层事务。")
+        with transaction.atomic(durable=True):
+            locked = lock_equipment(pk)
+            _require_current_equipment_admin(user)
+            if locked is None:
+                return None
+            number, status = Equipment.objects.values_list("number", "status").get(pk=pk)
+            decision_at = _decision_time(connection)
+            result = EquipmentStatusChange(number, EquipmentStatus(status), target)
+            if result.changed:
+                if Equipment.objects.filter(pk=pk).update(status=target) != 1:
+                    raise EquipmentStatusFailed
+                append_equipment_status(pk, user.pk, status, target, decision_at)
+            if connection.closed_in_transaction or transaction.get_rollback():
+                raise EquipmentStatusFailed
+            ready_to_commit = result.changed
+    except Error as error:
+        if ready_to_commit and not transaction_rejected(error, additional_sqlstates=COMMIT_CANCELLATION_STATES):
+            raise EquipmentStatusUnknown from None
+        raise EquipmentStatusFailed from None
+    return result
+
+
+def get_equipment_history(user, pk):
+    if not is_equipment_admin(user):
+        raise PermissionDenied
+    try:
+        _require_current_equipment_admin(user)
+        equipment = get_equipment_detail(user, pk)
+        if equipment is None:
+            return None
+        return equipment, read_equipment_history(transaction.get_connection(), pk)
+    except Error:
+        raise EquipmentStatusFailed from None
