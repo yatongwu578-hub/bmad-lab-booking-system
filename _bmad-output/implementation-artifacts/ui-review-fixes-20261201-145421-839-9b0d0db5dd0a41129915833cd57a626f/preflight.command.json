@@ -1,0 +1,19 @@
+﻿{
+    "executable":  "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "cwd":  "F:\\softwork\\SE-Management\\bmad-lab-booking-system",
+    "argv":  [
+                 "-NoProfile",
+                 "-ExecutionPolicy",
+                 "Bypass",
+                 "-File",
+                 "F:\\softwork\\SE-Management\\bmad-lab-booking-system\\_bmad-output\\implementation-artifacts\\preflight-story-2-1.ps1",
+                 "-ProbeIsolatedDatabase",
+                 "-Passfile",
+                 "C:\\Users\\15860\\AppData\\Local\\LabBooking\\PostgreSQL17\\pgpass.conf",
+                 "-Chrome",
+                 "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+                 "-Psql",
+                 "C:\\Program Files\\PostgreSQL\\17\\bin\\psql.exe"
+             ],
+    "started":  "2026-12-01T14:54:22.9075045+08:00"
+}

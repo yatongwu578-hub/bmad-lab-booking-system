@@ -1,0 +1,17 @@
+﻿{
+    "prior_batch":  "ui-run-20261201-001936-406-bd8b8648edfa4af39c251da65d676733",
+    "prior_manifest_sha256":  "95F6F20E6C3C837B12DF0E9BB5F0C0D3E409B4B45833D6B12D1F901DE4634484",
+    "prior_regression_sha256":  "E1C36D2EBE6F07214442B737F97236FF744DE43230DE3468CC64E2527060328E",
+    "prior_chrome_sha256":  "1C6472768C03BC0119A41D40D562A68EF1FE049EE67F0A510793D1E14554C16B",
+    "checked_members":  65,
+    "unchanged_inputs":  108,
+    "changed_inputs":  [
+                           "_bmad-output/implementation-artifacts/run-ui-isolated.ps1",
+                           "accounts/templates/accounts/login.html",
+                           "accounts/templates/ui/_styles.html",
+                           "equipment/templates/equipment/detail.html",
+                           "reservations/management/commands/verify_ui.py",
+                           "reservations/templates/reservations/admin_list.html",
+                           "reservations/templates/reservations/list.html"
+                       ]
+}

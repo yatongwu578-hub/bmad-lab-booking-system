@@ -1,11 +1,13 @@
 {% extends "equipment/catalog_base.html" %}
-
 {% block title %}设备目录{% endblock %}
 {% block heading %}设备目录{% endblock %}
-{% block content %}
-    {% include "equipment/_create_link.html" %}
+{% block equipment_intro %}<p>这里显示的是设备当前状态，不是预约状态。「可用」不代表指定时段可预约，也不保证预约成功。</p>{% endblock %}
+{% block equipment_content %}
+<div class="panel">
+<div class="actions catalog-actions">{% include "equipment/_create_link.html" %}</div>
     {% if equipment_items %}
-        <table>
+    {% include "ui/_catalog_filter.html" %}
+        <div class="table-scroll " tabindex="0" role="region" aria-label="设备目录表"><table>
             <thead>
                 <tr>
                     <th scope="col">设备编号</th>
@@ -17,17 +19,19 @@
             </thead>
             <tbody>
                 {% for equipment in equipment_items %}
-                    <tr>
+                    <tr data-equipment-status="{{ equipment.status }}">
                         <th scope="row"><a href="{% url 'equipment-detail' equipment.id %}">{{ equipment.number }}</a></th>
                         <td>{{ equipment.name }}</td>
                         <td>{{ equipment.category }}</td>
                         <td>{{ equipment.location }}</td>
-                        <td>{{ equipment.status_label }}</td>
+                        <td>{% include "ui/_badge.html" with kind=equipment.status label=equipment.status_label only %}</td>
                     </tr>
                 {% endfor %}
             </tbody>
-        </table>
+        </table></div>
+    <p id="catalog-no-match" class="empty" role="status" hidden>没有符合筛选条件的设备。</p>
     {% else %}
-        <p>暂无设备。</p>
+        <p class="empty">暂无设备。</p>
     {% endif %}
+</div>
 {% endblock %}

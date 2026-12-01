@@ -1,0 +1,13 @@
+﻿{
+    "executable":  "F:\\softwork\\SE-Management\\bmad-lab-booking-system\\.venv\\Scripts\\python.exe",
+    "cwd":  "F:\\softwork\\SE-Management\\bmad-lab-booking-system",
+    "argv":  [
+                 "-B",
+                 "manage.py",
+                 "verify_ui",
+                 "--evidence-dir",
+                 "F:\\softwork\\SE-Management\\bmad-lab-booking-system\\_bmad-output\\implementation-artifacts\\ui-polish-20261201-090753-142-52edbd080808424e8f85d6ccca5f9fef",
+                 "--polish"
+             ],
+    "started":  "2026-12-01T09:08:03.6949680+08:00"
+}

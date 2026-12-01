@@ -1,0 +1,10 @@
+﻿{
+    "executable":  "F:\\softwork\\SE-Management\\bmad-lab-booking-system\\.venv\\Scripts\\python.exe",
+    "cwd":  "F:\\softwork\\SE-Management\\bmad-lab-booking-system",
+    "argv":  [
+                 "-B",
+                 "manage.py",
+                 "check"
+             ],
+    "started":  "2026-12-01T00:19:39.7710930+08:00"
+}

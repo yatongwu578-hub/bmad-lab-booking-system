@@ -30,6 +30,9 @@ env/
 .my_pgpass
 pgpass.conf
 
+# Keep the original UI failure and its checksums local (CSRF values in stderr).
+/_bmad-output/implementation-artifacts/ui-run-20261130-235756-539-88655c2b855349a3a56755466afb2fa7/
+
 # Private key containers
 *.key
 *.p12

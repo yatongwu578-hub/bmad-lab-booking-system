@@ -1,0 +1,12 @@
+﻿{
+    "executable":  "F:\\softwork\\SE-Management\\bmad-lab-booking-system\\.venv\\Scripts\\python.exe",
+    "cwd":  "F:\\softwork\\SE-Management\\bmad-lab-booking-system",
+    "argv":  [
+                 "-B",
+                 "manage.py",
+                 "makemigrations",
+                 "--check",
+                 "--dry-run"
+             ],
+    "started":  "2026-12-01T00:19:40.8184936+08:00"
+}

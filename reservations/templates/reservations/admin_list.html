@@ -1,22 +1,18 @@
-<!doctype html>
-<html lang="zh-CN">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>预约管理 · 实验室设备预约</title>
-    <style>.reservation-actions { white-space: nowrap; }</style>
-</head>
-<body>
-<main>
-    <h1>预约管理</h1>
-    <p><a href="{% url 'identity' %}">返回我的身份</a></p>
+{% extends "ui/base.html" %}
+{% block title %}预约管理{% endblock %}
+{% block content %}
+<header class="page-head">
+  <span class="kicker">管理工作台</span>
+  <h1>预约管理</h1>
+  <p>查看全部预约或按设备编号定位需要人工处理的记录。</p>
+</header><div class="panel stack">
+<p><a href="{% url 'identity' %}">返回我的身份</a></p>
     {% if error %}
-        <p role="alert">{{ error }}</p>
+        <p class="feedback{% if ui_unknown %} warn{% endif %}" role="alert">{{ error }}</p>
     {% else %}
-        <form method="get" action="{% url 'admin-reservation-list' %}">
+        <form method="get" class="toolbar" action="{% url 'admin-reservation-list' %}">
             {{ form.non_field_errors }}
-            {{ form.equipment.errors }}
-            {{ form.equipment.label_tag }} {{ form.equipment }}
+            <div class="field">{{ form.equipment.label_tag }}{{ form.equipment }}{{ form.equipment.errors }}</div>
             <button type="submit">按设备筛选</button>
         </form>
         <p><a href="{% url 'admin-reservation-list' %}">清除筛选，查看全部预约</a></p>
@@ -28,7 +24,8 @@
                 <h2>全部预约（含历史记录）</h2>
             {% endif %}
             {% if records %}
-                <table>
+                <p class="table-scroll-hint hint" id="management-scroll-hint">左右滑动查看全部列。</p>
+                <div class="table-scroll wide-table" tabindex="0" role="region" aria-label="管理员预约表" aria-describedby="management-scroll-hint"><table class="management-grid">
                     <thead>
                         <tr>
                             <th scope="col">预约编号</th><th scope="col">申请人</th><th scope="col">设备</th>
@@ -45,21 +42,20 @@
                             <td>{{ record.equipment__number }} · {{ record.equipment__name }}</td>
                             <td>{{ record.date_text }}</td>
                             <td>{{ record.start_text }} 至 {{ record.end_text }}</td>
-                            <td>{{ record.status_label }}</td>
-                            <td>{{ record.equipment_status_label }}</td>
-                            <td>{{ record.reason|default_if_none:"" }}</td>
+                            <td>{% include "ui/_badge.html" with kind=record.status label=record.status_label only %}</td>
+                            <td>{% include "ui/_badge.html" with kind=record.equipment__status label=record.equipment_status_label only %}</td>
+                            <td class="preserve">{{ record.reason|default_if_none:"" }}</td>
                             <td class="reservation-actions">{% if record.cancel_url %}<a href="{{ record.cancel_url }}">取消预约</a>{% endif %}</td>
                         </tr>
                     {% endfor %}
                     </tbody>
-                </table>
+                </table></div>
             {% elif equipment_number %}
-                <p>未找到符合筛选条件的预约。</p>
+                <p class="empty">未找到符合筛选条件的预约。</p>
             {% else %}
-                <p>暂无预约记录。</p>
+                <p class="empty">暂无预约记录。</p>
             {% endif %}
         {% endif %}
     {% endif %}
-</main>
-</body>
-</html>
+</div>
+{% endblock %}

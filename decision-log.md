@@ -632,3 +632,19 @@
 3. **负责人决定。** 本会话明确授权，若满足既定验收条件则直接关闭 3.1、更新文档、提交并推送。仅交接全系统 UI，不提前改界面。保留项目级 NFR 和团队交付后续任务，不将 Story 验收等同项目验收。
 4. **结果。** 证据满足 D-066 范围，实施规格与 Sprint 3.1 转 `done`，Epic 2 与 Epic 3 全部所属 Story 已完成一并同步；13 条 Story 和 3 个 Epic 均为 `done`，Sprint 仍 8/5。六项非阻塞延期、D-066、实验 A 原封账与历史失败均保留。 [最终验收](_bmad-output/implementation-artifacts/story-3-1-final-acceptance.md) · [UI 交接](docs/ui-optimization-handoff.md)
 5. **事后验证。** 新批 37 项散列、7 个原生退出 `0`、正式成功标记及回执通过。19 条迁移、两列最小 ACL、前后快照和 20＋10 条文档请求核对；无重复授权和正式业务写入。独立原证为 Django 171/0/1、探针 45/45、HTTP 拒绝 50/50。本轮未重跑。 [正式与隔离证据索引](_bmad-output/implementation-artifacts/story-3-1-final-acceptance.md)
+
+## D-068 2026-11-30 负责人批准全系统 UI 设计与隔离实施
+
+1. **触发。** Story 3.1 最终验收提交 `49f0b94b236a70073e20e5fe10f883ed6e11f62c` 后，设计会话静态盘点了 19 条已声明路由与 25 个基线模板，提交统一视觉、交互覆盖及实施验收三份方案。
+2. **AI 建议。** 走展示层方案。目录只筛已渲染设备，师生只见现有授权结果及原因，审批和拒绝保持 POST-only。共享 CSS 随模板交付，错误渲染只处理响应外观，保留状态码、权限、CSRF、FR-018、锁、事务与历史规则。
+3. **负责人决定。** 本会话明确给出「批准实施」，随后以项目负责人身份批准 EXPERIENCE.md、DESIGN.md、IMPLEMENTATION.md 和三项取舍。授权完整 UI 实施及隔离自测，不授权业务库操作、发布或改写已验收的 13 Story/3 Epic、Sprint 8/5、正式 PRD/AC/ADR、实验 A 封账。没有代签其他成员。
+4. **结果。** 实施候选已覆盖三应用的 25 个基线模板及共用错误页。源代码触点限模板上下文与错误外观。测试结构断言等价调整，新探针复用已有 Chrome、数据库预检和日志归档机制。见 [实施差异与评审交接](_bmad-output/implementation-artifacts/ui-implementation-handoff.md)。
+5. **事后验证。** 已完成离线模板编译与定向渲染、172 个基线测试 ID 对照、核心业务源码无差异检查。原项目 Python 沙箱 103 沿用既有观察，不重试或重装。真实 Django/Chrome、截图、独立评审与负责人 UI 验收待原机证据，不把既有 Story 3.1 回执当本轮结果。
+
+## D-069 2026-12-01 负责人最终验收全系统 UI 优化
+
+1. **触发。** D-068 实施后，首轮独立评审结论为「需整改」。三项阻塞分别为管理员操作目标与 200% 键盘证据、教师真实提交证据、首批失败归档脱敏。
+2. **AI 建议。** 复用 44 CSS px 组件及原业务入口，按限定范围实测 Chrome 原生页面缩放和教师 POST 201；将失败原件留在本地，只交可独立校验的脱敏副本。范围外两项 P3 保留，不重跑历史全量。
+3. **负责人真实决定及依据。** 负责人明确表示已查看最终候选截图，同意通过本轮 UI 最终人工验收，确认独立复核的三个阻塞项均已关闭，两项 P3 按非阻塞延期保留。仅授权 UI 的文档记录和本地提交，不同于 Sprint 2 或全项目最终验收，不授权推送，不代签组员。
+4. **结果。** 冻结候选源输入清单 SHA-256 为 `0A0C8FE3D3721091F6469E79171CC528C1FA3272B9B03689C1A3C155F5DB65B5`。原 13 条 Story、3 个 Epic、Sprint 8/5、实验 A 封账与历史验收不变。 [验收、复核及证据](_bmad-output/implementation-artifacts/ui-independent-review-handoff.md) · [公开脱敏副本](_bmad-output/implementation-artifacts/ui-first-failure-redacted/README.md)
+5. **事后验证。** 00:19 为历史全量批次（Django 172/172、Chrome 73 用例和 81 个响应）；14:54 为最终候选定向批次（Django 3/3、Chrome 17 个用例和 21 个用例响应），四阶段退出 0，隔离快照一致且已清理。两批不混算，未在验收登记时新增测试、访问正式库或重写旧回执。 [历史全量](_bmad-output/implementation-artifacts/ui-run-20261201-001936-406-bd8b8648edfa4af39c251da65d676733/regression-counts.json) · [最终候选定向](_bmad-output/implementation-artifacts/ui-review-fixes-20261201-145421-839-9b0d0db5dd0a41129915833cd57a626f/archive.sha256) · [最终截图索引](_bmad-output/implementation-artifacts/ui-screenshot-index.html)

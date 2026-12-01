@@ -1,0 +1,14 @@
+{% extends "ui/plain_base.html" %}
+{% block title %}{{ error_title }}{% endblock %}
+{% block body_class %}error-page{% endblock %}
+{% block plain_content %}
+<section class="panel stack">
+  <header class="page-head">
+    <span class="kicker">实验室设备预约系统</span>
+    <span class="error-code">HTTP {{ error_code }}</span>
+    <h1>{{ error_title }}</h1>
+  </header>
+  <p class="feedback{% if error_code == 503 %} warn{% endif %}" role="alert">{{ error_message }}</p>
+  <div class="actions"><a href="{% url 'login' %}" class="button secondary">前往登录</a></div>
+</section>
+{% endblock %}

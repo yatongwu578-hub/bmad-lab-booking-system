@@ -1,0 +1,10 @@
+﻿{
+    "prior_batch":  "ui-polish-20261201-090753-142-52edbd080808424e8f85d6ccca5f9fef",
+    "prior_manifest_sha256":  "E01D85062090A89474D7BEF4162388C7BD6B809DACA166CDC0F1534E52374ED1",
+    "unchanged_inputs":  112,
+    "changed_inputs":  [
+                           "_bmad-output/implementation-artifacts/run-ui-isolated.ps1",
+                           "accounts/templates/ui/_styles.html",
+                           "reservations/management/commands/verify_ui.py"
+                       ]
+}

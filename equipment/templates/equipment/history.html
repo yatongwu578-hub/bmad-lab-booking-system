@@ -1,14 +1,15 @@
 {% extends "equipment/catalog_base.html" %}
-
 {% block title %}设备状态变更历史{% endblock %}
 {% block heading %}设备状态变更历史{% endblock %}
-{% block content %}
-    <dl>
+{% block equipment_content %}
+<div class="panel stack">
+<dl class="facts">
         <dt>设备</dt><dd>{{ equipment.number }} · {{ equipment.name }}</dd>
-        <dt>当前状态</dt><dd>{{ equipment.status_label }}</dd>
+        <dt>当前状态</dt><dd>{% include "ui/_badge.html" with kind=equipment.status label=equipment.status_label only %}</dd>
     </dl>
+<p class="hint">当前设备状态与历史记录分别读取，并非同一快照。</p>
     {% if history %}
-        <table>
+        <div class="table-scroll wide-table" tabindex="0" role="region" aria-label="设备状态变更历史表"><table>
             <thead><tr>
                 <th scope="col">设备</th><th scope="col">操作者</th><th scope="col">动作</th>
                 <th scope="col">变更前状态</th><th scope="col">变更后状态</th>
@@ -20,14 +21,15 @@
                         <td>{{ equipment.number }}</td>
                         <td>{{ entry.actor_username }}{% if entry.actor_id is not None %}（账号 ID {{ entry.actor_id }}）{% endif %}</td>
                         <td>{% if entry.action == 'equipment_status' %}变更设备状态{% else %}{{ entry.action }}{% endif %}</td>
-                        <td>{{ entry.before_label }}</td><td>{{ entry.after_label }}</td>
+                        <td>{% include "ui/_badge.html" with kind=entry.before_status label=entry.before_label only %}</td><td>{% include "ui/_badge.html" with kind=entry.after_status label=entry.after_label only %}</td>
                         <td>{{ entry.recorded_text }}</td><td>{{ entry.decision_text }}</td>
                     </tr>
                 {% endfor %}
             </tbody>
-        </table>
+        </table></div>
     {% else %}
-        <p>暂无设备状态变更记录。</p>
+        <p class="empty">暂无设备状态变更记录。</p>
     {% endif %}
     <p><a href="{% url 'equipment-detail' equipment_pk %}">返回设备详情</a></p>
+</div>
 {% endblock %}

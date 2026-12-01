@@ -1,0 +1,12 @@
+test_ac1_preset_roles_log_in_and_refresh (accounts.tests.AccountLoginTests.test_ac1_preset_roles_log_in_and_refresh) ... ok
+test_ac2_unknown_wrong_and_missing_credentials_are_denied (accounts.tests.AccountLoginTests.test_ac2_unknown_wrong_and_missing_credentials_are_denied) ... ok
+test_ac5_missing_and_invalid_csrf_tokens_are_denied (accounts.tests.AccountLoginTests.test_ac5_missing_and_invalid_csrf_tokens_are_denied) ... ok
+test_ac5_three_roles_use_detail_entry_and_only_see_interval_projection (reservations.test_occupancy.EquipmentOccupancyTests.test_ac5_three_roles_use_detail_entry_and_only_see_interval_projection) ... ok
+test_ac7_empty_and_past_do_not_imply_reservable_and_submit_rechecks (reservations.test_occupancy.EquipmentOccupancyTests.test_ac7_empty_and_past_do_not_imply_reservable_and_submit_rechecks) ... ok
+test_full_list_keeps_five_states_with_dual_status_and_persisted_reason (reservations.test_admin_reservations.AdminReservationTests.test_full_list_keeps_five_states_with_dual_status_and_persisted_reason) ... ok
+test_ac1_five_states_and_complete_fields_on_both_pages (reservations.test_own_reservations.OwnReservationsTests.test_ac1_five_states_and_complete_fields_on_both_pages) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 4.058s
+
+OK

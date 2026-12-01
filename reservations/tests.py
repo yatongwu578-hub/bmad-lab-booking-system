@@ -1,5 +1,6 @@
 from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
+from html.parser import HTMLParser
 import re
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -141,13 +142,27 @@ class ReservationTests(TestCase):
         self.assertIsNotNone(history.recorded_at)
 
     def test_ac1_both_roles_follow_detail_submit_with_csrf_and_read_own_result(self):
+        class DateTimeInputs(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.names = []
+
+            def handle_starttag(self, tag, attrs):
+                attributes = dict(attrs)
+                if tag == "input" and attributes.get("type") == "datetime-local":
+                    self.names.append(attributes.get("name"))
+
         for index, user in enumerate((self.student, self.teacher)):
             with self.subTest(role=user.role):
                 client = self.login_client(user, protected=True)
                 detail = client.get(reverse("equipment-detail", args=[self.equipment.pk]))
                 self.assertContains(detail, f'href="{self.url}"')
                 form = client.get(self.url)
-                self.assertContains(form, 'type="datetime-local"', count=2)
+                self.assertEqual(form.status_code, 200)
+                inputs = DateTimeInputs()
+                inputs.feed(form.content.decode(form.charset))
+                inputs.close()
+                self.assertCountEqual(inputs.names, ["start_at", "end_at"])
                 start, end = local(10 + index), local(11 + index)
                 response = client.post(self.url, self.form_data(start, end, csrfmiddlewaretoken=self.token(form)))
                 row = Reservation.objects.get(applicant=user)

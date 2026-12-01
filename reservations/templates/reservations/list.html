@@ -1,14 +1,18 @@
-<!doctype html>
-<html lang="zh-CN">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>我的预约 · 实验室设备预约</title></head>
-<body><main>
-    <h1>我的预约</h1>
-    {% if error %}
-        <p role="alert">{{ error }}</p>
+{% extends "ui/base.html" %}
+{% block title %}我的预约{% endblock %}
+{% block content %}
+<header class="page-head">
+  <span class="kicker">个人预约</span>
+  <h1>我的预约</h1>
+  <p>查看本人全部预约和处理结果。</p>
+</header><div class="panel stack">
+{% if error %}
+        <p class="feedback{% if ui_unknown %} warn{% endif %}" role="alert">{{ error }}</p>
     {% elif records %}
         <p>此列表仅包含本次查询开始时确定的本人预约。</p>
         <p>只有尚未开始且待审核或已批准的预约才可由本人取消。</p>
-        <table>
+        <p class="table-scroll-hint hint" id="own-scroll-hint">左右滑动查看全部列。</p>
+        <div class="table-scroll wide-table" tabindex="0" role="region" aria-label="我的预约表" aria-describedby="own-scroll-hint"><table>
             <thead><tr>
                 <th scope="col">记录编号</th>
                 <th scope="col">设备</th>
@@ -25,13 +29,13 @@
                     <td>{{ record.equipment__number }} · {{ record.equipment__name }}</td>
                     <td>{{ record.date_text }}</td>
                     <td>{{ record.start_text }} 至 {{ record.end_text }}</td>
-                    <td>{{ record.status_label }}</td>
-                    <td>{{ record.equipment_status_label }}</td>
-                    <td>{{ record.reason|default_if_none:"" }}</td>
+                    <td>{% include "ui/_badge.html" with kind=record.status label=record.status_label only %}</td>
+                    <td>{% include "ui/_badge.html" with kind=record.equipment__status label=record.equipment_status_label only %}</td>
+                    <td class="preserve">{{ record.reason|default_if_none:"" }}</td>
                 </tr>
             {% endfor %}
             </tbody>
-        </table>
+        </table></div>
         {% if cancellation_candidates %}
             <h2>取消预约</h2>
             <ul>
@@ -41,8 +45,8 @@
             </ul>
         {% endif %}
     {% else %}
-        <p>暂无本人预约记录。</p>
+        <p class="empty">暂无本人预约记录。</p>
     {% endif %}
     <p><a href="{% url 'identity' %}">返回我的身份</a></p>
-</main></body>
-</html>
+</div>
+{% endblock %}

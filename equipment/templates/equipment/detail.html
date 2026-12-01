@@ -1,29 +1,41 @@
 {% extends "equipment/catalog_base.html" %}
-
 {% block title %}设备详情{% endblock %}
 {% block heading %}设备详情{% endblock %}
-{% block content %}
-    <dl>
+{% block equipment_intro %}<p>这里显示的是设备当前状态，不是预约状态。「可用」不代表指定时段可预约，也不保证预约成功。</p>{% endblock %}
+{% block equipment_content %}
+<div class="layout">
+<section class="panel stack"><h2>设备档案</h2><dl class="facts">
         <dt>设备编号</dt><dd>{{ equipment.number }}</dd>
         <dt>名称</dt><dd>{{ equipment.name }}</dd>
         <dt>类别</dt><dd>{{ equipment.category }}</dd>
         <dt>位置</dt><dd>{{ equipment.location }}</dd>
         <dt>说明</dt><dd id="equipment-description" style="white-space: pre-wrap">{{ equipment.description|default:"暂无说明" }}</dd>
-        <dt>当前状态</dt><dd>{{ equipment.status_label }}</dd>
+        <dt>当前状态</dt><dd>{% include "ui/_badge.html" with kind=equipment.status label=equipment.status_label only %}</dd>
     </dl>
-    <form method="get" action="{% url 'equipment-occupancy' occupancy_pk %}">
+    </section>
+<div class="flow"><section class="panel stack"><h2>查询日期占用</h2>
+<form method="get" action="{% url 'equipment-occupancy' occupancy_pk %}">
+    <div class="field">
         <label for="id_date">查询日期（北京时间）:</label>
         <input type="date" name="date" id="id_date" required>
+    </div>
         <button type="submit">查询占用</button>
     </form>
-    {% if edit_pk is not None %}
+    <div class="actions"><a href="{% url 'equipment-catalog' %}">返回设备目录</a></div></section>
+{% if edit_pk is not None or reserve_pk is not None %}<section class="panel stack"><h2>设备操作</h2>
+{% if equipment.status != 'available' and reserve_pk is not None %}
+<p class="feedback warn">设备当前不可用，提交申请时系统仍会重新核验状态。</p>
+{% endif %}
+{% if edit_pk is not None %}
         <p><a href="{% url 'equipment-edit' edit_pk %}">编辑设备基础信息</a></p>
-        <p><a href="{% url 'equipment-status' edit_pk %}">变更设备状态</a></p>
+        <p><a class="button secondary" href="{% url 'equipment-status' edit_pk %}">变更设备状态</a></p>
         <p><a href="{% url 'equipment-history' edit_pk %}">状态变更历史</a></p>
         <p><a href="{{ affected_url }}">筛选此设备的受影响预约</a></p>
     {% endif %}
     {% if reserve_pk is not None %}
-        <p><a href="{% url 'reservation-submit' reserve_pk %}">申请预约</a></p>
+        <p class="action-link"><a href="{% url 'reservation-submit' reserve_pk %}">申请预约</a></p>
     {% endif %}
-    <p><a href="{% url 'equipment-catalog' %}">返回设备目录</a></p>
+
+</section>{% endif %}</div>
+</div>
 {% endblock %}

@@ -1,0 +1,6 @@
+test_full_list_keeps_five_states_with_dual_status_and_persisted_reason (reservations.test_admin_reservations.AdminReservationTests.test_full_list_keeps_five_states_with_dual_status_and_persisted_reason) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.116s
+
+OK

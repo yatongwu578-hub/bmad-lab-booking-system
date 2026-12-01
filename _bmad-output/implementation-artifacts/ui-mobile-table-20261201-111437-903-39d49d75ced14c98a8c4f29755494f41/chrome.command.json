@@ -1,0 +1,13 @@
+﻿{
+    "executable":  "F:\\softwork\\SE-Management\\bmad-lab-booking-system\\.venv\\Scripts\\python.exe",
+    "cwd":  "F:\\softwork\\SE-Management\\bmad-lab-booking-system",
+    "argv":  [
+                 "-B",
+                 "manage.py",
+                 "verify_ui",
+                 "--evidence-dir",
+                 "F:\\softwork\\SE-Management\\bmad-lab-booking-system\\_bmad-output\\implementation-artifacts\\ui-mobile-table-20261201-111437-903-39d49d75ced14c98a8c4f29755494f41",
+                 "--mobile-table"
+             ],
+    "started":  "2026-12-01T11:14:44.7462842+08:00"
+}

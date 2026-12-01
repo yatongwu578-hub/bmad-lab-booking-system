@@ -1,19 +1,34 @@
-<!doctype html>
-<html lang="zh-CN">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>登录 · 实验室设备预约</title>
-</head>
-<body>
-    <main>
-        <h1>登录实验室设备预约系统</h1>
-        <form method="post">
-            {% csrf_token %}
-            {{ form.as_p }}
-            {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
-            <button type="submit">登录</button>
-        </form>
-    </main>
-</body>
-</html>
+{% extends "ui/plain_base.html" %}
+{% block title %}登录{% endblock %}
+{% block body_class %}login-page{% endblock %}
+{% block plain_content %}
+<div class="login-shell">
+  <div class="login-brand">
+    <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="8" stroke="#91B0D1"/><path d="M17 10h14M20 10v12l-9 14h26l-9-14V10M15 30h18" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
+    <p class="brand-title">实验室设备预约系统</p>
+    <p>查询设备与占用时段，在线申请、处理和查看预约结果。</p>
+  </div>
+  <section class="login-form" aria-label="登录表单">
+    <span class="kicker">账户访问</span>
+    <h1>登录实验室设备预约系统</h1>
+    <p class="muted">请使用系统为你预置的账号登录。</p>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      <div class="field">
+        <label for="{{ form.username.id_for_label }}">用户名</label>
+        {{ form.username }}
+        {{ form.username.errors }}
+      </div>
+      <div class="field">
+        <label for="{{ form.password.id_for_label }}">密码</label>
+        {{ form.password }}
+        {{ form.password.errors }}
+      </div>
+      {% for field in form.hidden_fields %}{{ field }}{% endfor %}
+      {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+      <button type="submit">登录</button>
+    </form>
+  </section>
+</div>
+{% endblock %}

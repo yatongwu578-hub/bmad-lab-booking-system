@@ -1,0 +1,26 @@
+﻿{
+    "executable":  "C:\\Program Files\\PostgreSQL\\17\\bin\\psql.exe",
+    "cwd":  "F:\\softwork\\SE-Management\\bmad-lab-booking-system",
+    "argv":  [
+                 "-X",
+                 "-w",
+                 "-q",
+                 "-A",
+                 "-t",
+                 "-F",
+                 "|",
+                 "-h",
+                 "127.0.0.1",
+                 "-p",
+                 "5433",
+                 "-U",
+                 "lab_booking_test",
+                 "-d",
+                 "test_lab_booking",
+                 "-v",
+                 "ON_ERROR_STOP=1",
+                 "-c",
+                 "SELECT current_database(),current_user,host(inet_server_addr()),inet_server_port(), (SELECT count(*) FROM pg_catalog.pg_stat_activity WHERE datname=current_database() AND pid\u003c\u003epg_backend_pid() AND backend_type=\u0027client backend\u0027), (SELECT count(*) FROM public.django_migrations),(SELECT count(*) FROM public.accounts_user), (SELECT count(*) FROM public.django_session),(SELECT count(*) FROM public.equipment_equipment), (SELECT count(*) FROM public.reservations_reservation),(SELECT count(*) FROM public.audit_operationhistory)"
+             ],
+    "started":  "2026-12-01T11:14:41.6154401+08:00"
+}

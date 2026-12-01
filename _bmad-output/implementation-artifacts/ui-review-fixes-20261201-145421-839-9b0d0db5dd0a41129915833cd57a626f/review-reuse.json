@@ -1,0 +1,12 @@
+﻿{
+    "prior_batch":  "ui-mobile-table-20261201-111437-903-39d49d75ced14c98a8c4f29755494f41",
+    "prior_manifest_sha256":  "124009C55A8441855BF976DEA33B8DD0C223643F2E8D907E95681A6E7D9DBD65",
+    "checked_members":  30,
+    "unchanged_inputs":  111,
+    "changed_inputs":  [
+                           "_bmad-output/implementation-artifacts/run-ui-isolated.ps1",
+                           "equipment/templates/equipment/detail.html",
+                           "reservations/management/commands/verify_ui.py",
+                           "reservations/templates/reservations/admin_detail.html"
+                       ]
+}

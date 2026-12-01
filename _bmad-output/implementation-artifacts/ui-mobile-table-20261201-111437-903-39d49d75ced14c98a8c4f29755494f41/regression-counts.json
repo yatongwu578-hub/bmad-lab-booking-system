@@ -1,0 +1,18 @@
+﻿{
+    "exit":  0,
+    "expected":  1,
+    "discovered":  1,
+    "ran":  1,
+    "footer":  "OK",
+    "passed":  1,
+    "failed_methods":  0,
+    "error_methods":  0,
+    "skipped":  0,
+    "failure_assertions":  0,
+    "error_assertions":  0,
+    "consistent":  true,
+    "legacy_chrome":  null,
+    "findings":  [
+
+                 ]
+}

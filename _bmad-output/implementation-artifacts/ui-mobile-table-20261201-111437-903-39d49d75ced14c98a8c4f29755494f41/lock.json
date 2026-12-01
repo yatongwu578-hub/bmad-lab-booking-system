@@ -1,0 +1,9 @@
+﻿{
+    "mutex":  "Local\\LabBookingUiIsolated5433",
+    "launcher_pid":  10628,
+    "scope":  "mobile-table",
+    "attempted_at":  "2026-12-01T11:14:37.9305258+08:00",
+    "status":  "released",
+    "abandoned":  false,
+    "released_at":  "2026-12-01T11:14:51.2024815+08:00"
+}

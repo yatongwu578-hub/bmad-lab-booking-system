@@ -1,0 +1,8 @@
+test_ac2_catalog_links_and_direct_detail_match_each_target_for_each_role (equipment.tests.EquipmentCatalogTests.test_ac2_catalog_links_and_direct_detail_match_each_target_for_each_role) ... ok
+test_detail_keeps_history_order_actor_identity_and_validated_navigation (reservations.test_admin_reservations.AdminReservationTests.test_detail_keeps_history_order_actor_identity_and_validated_navigation) ... ok
+test_ac1_both_roles_follow_detail_submit_with_csrf_and_read_own_result (reservations.tests.ReservationTests.test_ac1_both_roles_follow_detail_submit_with_csrf_and_read_own_result) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.480s
+
+OK

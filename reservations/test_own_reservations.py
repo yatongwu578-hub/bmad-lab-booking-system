@@ -66,9 +66,14 @@ class OwnReservationsTests(TestCase):
                 <td>{row.equipment.number} · {row.equipment.name}</td>
                 <td>{start:%Y-%m-%d}</td>
                 <td>{start:%Y-%m-%d %H:%M} 至 {end:%Y-%m-%d %H:%M}</td>
-                <td>{label}</td><td>{device_label}</td><td>{reason}</td>
+                <td>{self.badge(status or row.status, label)}</td><td>{self.badge(equipment_status or row.equipment.status, device_label)}</td>
+                <td class="preserve">{reason}</td>
             </tr>
         """, html=True)
+
+    @staticmethod
+    def badge(code, label):
+        return f'<span class="badge {code}">{label}</span>'
 
     def test_ac1_five_states_and_complete_fields_on_both_pages(self):
         rows = [self.row(offset, status=status, device=self.devices[index % 2])
@@ -90,8 +95,8 @@ class OwnReservationsTests(TestCase):
                     self.assertContains(detail, f'<dt>预约日期（北京时间）</dt><dd>{row.start_at:%Y-%m-%d}</dd>', html=True)
                     self.assertContains(detail, row.start_at.strftime("%Y-%m-%d %H:%M"))
                     self.assertContains(detail, row.end_at.strftime("%Y-%m-%d %H:%M"))
-                    self.assertContains(detail, f"<dt>预约状态</dt><dd>{Status(row.status).label}</dd>", html=True)
-                    self.assertContains(detail, f"<dt>设备当前状态</dt><dd>{current_device.label}</dd>", html=True)
+                    self.assertContains(detail, f"<dt>预约状态</dt><dd>{self.badge(row.status, Status(row.status).label)}</dd>", html=True)
+                    self.assertContains(detail, f"<dt>设备当前状态</dt><dd>{self.badge(current_device, current_device.label)}</dd>", html=True)
                     self.assertContains(detail, f'<a href="{self.list_url}">返回我的预约</a>', html=True)
         self.assertNotContains(response, self.result(foreign))
         self.assertNotContains(response, foreign.equipment.number)
@@ -121,7 +126,7 @@ class OwnReservationsTests(TestCase):
                     row = Reservation.objects.get(applicant=user)
                     self.assertContains(submitted, self.result(row), status_code=201)
                     self.assertContains(submitted, f'href="{self.list_url}"', status_code=201)
-                    self.assertContains(submitted, "<dt>提交时状态</dt><dd>待审核</dd>", html=True, status_code=201)
+                    self.assertContains(submitted, f"<dt>提交时状态</dt><dd>{self.badge(Status.PENDING, Status.PENDING.label)}</dd>", html=True, status_code=201)
                     self.assertNotContains(submitted, "设备当前状态", status_code=201)
                     self.assert_list_row(self.client.get(self.list_url), row)
 
@@ -132,8 +137,8 @@ class OwnReservationsTests(TestCase):
                 Equipment.objects.filter(pk=approved.equipment_id).update(status=state)
                 self.assert_list_row(self.client.get(self.list_url), approved, equipment_status=state)
                 detail = self.client.get(self.result(approved))
-                self.assertContains(detail, f"<dt>设备当前状态</dt><dd>{state.label}</dd>", html=True)
-                self.assertContains(detail, "<dt>预约状态</dt><dd>已批准</dd>", html=True)
+                self.assertContains(detail, f"<dt>设备当前状态</dt><dd>{self.badge(state, state.label)}</dd>", html=True)
+                self.assertContains(detail, f"<dt>预约状态</dt><dd>{self.badge(Status.APPROVED, Status.APPROVED.label)}</dd>", html=True)
                 approved.refresh_from_db()
                 self.assertEqual(approved.status, Status.APPROVED)
         self.assertFalse(OperationHistory.objects.exists())

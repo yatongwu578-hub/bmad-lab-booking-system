@@ -335,9 +335,9 @@ class EquipmentCatalogTests(TestCase):
                 for item in equipment:
                     detail_url = reverse("equipment-detail", args=[item.pk])
                     row = (
-                        f'<tr><th scope="row"><a href="{detail_url}">{item.number}</a></th>'
+                        f'<tr data-equipment-status="{item.status}"><th scope="row"><a href="{detail_url}">{item.number}</a></th>'
                         f"<td>{item.name}</td><td>{item.category}</td><td>{item.location}</td>"
-                        f"<td>{self.STATUS_LABELS[item.status]}</td></tr>"
+                        f'<td><span class="badge {item.status}">{self.STATUS_LABELS[item.status]}</span></td></tr>'
                     )
                     self.assertContains(response, row, count=1, html=True)
                     self.assertNotContains(response, item.description)
@@ -363,10 +363,10 @@ class EquipmentCatalogTests(TestCase):
                         details = (
                             ("设备编号", item.number), ("名称", item.name),
                             ("类别", item.category), ("位置", item.location),
-                            ("说明", item.description), ("当前状态", self.STATUS_LABELS[item.status]),
+                            ("说明", item.description), ("当前状态", f'<span class="badge {item.status}">{self.STATUS_LABELS[item.status]}</span>'),
                         )
                         description_attrs = ' id="equipment-description" style="white-space: pre-wrap"'
-                        html = "<dl>" + "".join(
+                        html = '<dl class="facts">' + "".join(
                             f'<dt>{label}</dt><dd{description_attrs if label == "说明" else ""}>{value}</dd>'
                             for label, value in details
                         ) + "</dl>"

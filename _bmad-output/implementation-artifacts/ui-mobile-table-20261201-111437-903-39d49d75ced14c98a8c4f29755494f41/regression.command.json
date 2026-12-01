@@ -1,0 +1,16 @@
+﻿{
+    "executable":  "F:\\softwork\\SE-Management\\bmad-lab-booking-system\\.venv\\Scripts\\python.exe",
+    "cwd":  "F:\\softwork\\SE-Management\\bmad-lab-booking-system",
+    "argv":  [
+                 "-B",
+                 "manage.py",
+                 "test",
+                 "--keepdb",
+                 "--parallel",
+                 "1",
+                 "-v",
+                 "2",
+                 "reservations.test_admin_reservations.AdminReservationTests.test_full_list_keeps_five_states_with_dual_status_and_persisted_reason"
+             ],
+    "started":  "2026-12-01T11:14:42.6519578+08:00"
+}

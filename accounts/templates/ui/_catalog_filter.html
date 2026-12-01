@@ -1,0 +1,50 @@
+<div class="toolbar" id="catalog-controls" hidden>
+  <div class="field">
+    <label for="catalog-term">搜索当前目录</label>
+    <input id="catalog-term" type="search" autocomplete="off" placeholder="编号、名称、类别或位置">
+  </div>
+  <div class="field">
+    <label for="catalog-status">设备状态</label>
+    <select id="catalog-status">
+      <option value="">全部状态</option>
+      <option value="available">可用</option>
+      <option value="maintenance">维修</option>
+      <option value="disabled">停用</option>
+    </select>
+  </div>
+  <button id="catalog-clear" type="button" class="button secondary">清除筛选</button>
+</div>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const controls = document.getElementById("catalog-controls");
+    const term = document.getElementById("catalog-term");
+    const state = document.getElementById("catalog-status");
+    const empty = document.getElementById("catalog-no-match");
+    const rows = Array.from(document.querySelectorAll("[data-equipment-status]"), row => ({
+      row,
+      status: row.dataset.equipmentStatus,
+      content: Array.from(row.cells).slice(0, 4).map(cell => cell.textContent.trim().toLocaleLowerCase())
+    }));
+    if (!rows.length || !empty) return;
+    const filter = () => {
+      const keyword = term.value.trim().toLocaleLowerCase();
+      let any = false;
+      for (const entry of rows) {
+        entry.row.hidden = (state.value !== "" && entry.status !== state.value) ||
+          (keyword !== "" && !entry.content.some(value => value.includes(keyword)));
+        any ||= !entry.row.hidden;
+      }
+      empty.hidden = any;
+    };
+    term.addEventListener("input", filter);
+    state.addEventListener("change", filter);
+    document.getElementById("catalog-clear").addEventListener("click", () => {
+      term.value = "";
+      state.value = "";
+      filter();
+      term.focus();
+    });
+    controls.hidden = false;
+    filter();
+  });
+</script>

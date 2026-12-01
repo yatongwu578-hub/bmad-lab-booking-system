@@ -1,0 +1,18 @@
+﻿{
+    "executable":  "F:\\softwork\\SE-Management\\bmad-lab-booking-system\\.venv\\Scripts\\python.exe",
+    "cwd":  "F:\\softwork\\SE-Management\\bmad-lab-booking-system",
+    "argv":  [
+                 "-B",
+                 "manage.py",
+                 "test",
+                 "--keepdb",
+                 "--parallel",
+                 "1",
+                 "-v",
+                 "2",
+                 "equipment.tests.EquipmentCatalogTests.test_ac2_catalog_links_and_direct_detail_match_each_target_for_each_role",
+                 "reservations.test_admin_reservations.AdminReservationTests.test_detail_keeps_history_order_actor_identity_and_validated_navigation",
+                 "reservations.tests.ReservationTests.test_ac1_both_roles_follow_detail_submit_with_csrf_and_read_own_result"
+             ],
+    "started":  "2026-12-01T14:54:26.3880054+08:00"
+}

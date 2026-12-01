@@ -38,6 +38,7 @@ class DevTools:
         self.incoming = connection.makefile("rb")
         self.sequence = 0
         self.documents = []
+        self.on_event = None
         key = base64.b64encode(os.urandom(16)).decode()
         self.connection.sendall((
             f"GET {endpoint.path} HTTP/1.1\r\nHost: {endpoint.netloc}\r\nUpgrade: websocket\r\n"
@@ -94,6 +95,8 @@ class DevTools:
                 # Do not echo the request parameters, which can include the fixture session cookie.
                 check("error" not in event, f"Chrome DevTools rejected {method}")
                 return event["result"]
+            if self.on_event is not None:
+                self.on_event(event)
             if event.get("method") == "Network.responseReceived":
                 data = event["params"]
                 if data["type"] == "Document":

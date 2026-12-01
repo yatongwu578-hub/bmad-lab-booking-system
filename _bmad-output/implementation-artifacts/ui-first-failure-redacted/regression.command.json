@@ -1,0 +1,15 @@
+﻿{
+    "executable":  "F:\\softwork\\SE-Management\\bmad-lab-booking-system\\.venv\\Scripts\\python.exe",
+    "cwd":  "F:\\softwork\\SE-Management\\bmad-lab-booking-system",
+    "argv":  [
+                 "-B",
+                 "manage.py",
+                 "test",
+                 "--keepdb",
+                 "--parallel",
+                 "1",
+                 "-v",
+                 "2"
+             ],
+    "started":  "2026-11-30T23:58:01.5329107+08:00"
+}

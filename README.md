@@ -143,6 +143,12 @@ $env:LAB_BOOKING_DB_MODE = 'test'
 & $venvPython manage.py test --keepdb --parallel 1 -v 2
 ```
 
+### 全系统 UI 隔离验证
+
+UI 样式来自仓库模板，无公网 CDN 或前端构建步骤，仍使用原 Windows 启动方式与 `DEBUG=False`。样式支持桌面与移动宽度，设备目录仅在页面内筛已经加载的数据。2026-12-01 负责人查看最终候选截图后通过 **UI 最终人工验收**，三项独立复核阻塞关闭，两项 P3 延期；不代表全项目验收。历史全量是 Django **172/172**，最终候选整改后是 Django **3/3** 定向，两批按原源码和范围分别保留。 [D-069](decision-log.md#d-069-2026-12-01-负责人最终验收全系统-ui-优化) · [证据与源码绑定](_bmad-output/implementation-artifacts/ui-independent-review-handoff.md) · [截图索引](_bmad-output/implementation-artifacts/ui-screenshot-index.html)
+
+[UI 隔离验证入口](_bmad-output/implementation-artifacts/run-ui-isolated.ps1) 只核对和连接 `127.0.0.1:5433/test_lab_booking`，不访问正式库、不运行迁移或授权，不与其他隔离探针并行。定向证据复用模式保留原实施基线及散列守卫，不在提交后的新 HEAD 强行套用；后续项目集成按最终发布候选单独验证。
+
 ## 2026-11-05 老师最新通知
 
 老师取消 M1～M4 阶段性门禁检查和实验 B（需求变更注入），不再下发临时需求变更。团队根据已定需求继续按 BMAD 与敏捷流程完成项目，内部审查和负责人确认后可进入下一工作流，无需等待老师阶段批准。团队最新告知的**最终截止日期为 2026 年 12 月 2 日**，最终只提交本 GitHub 项目仓库链接。 [课程要求基线](docs/course-requirements.md)

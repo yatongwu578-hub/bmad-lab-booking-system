@@ -10,6 +10,8 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.csrf import csrf_exempt, csrf_protect
 from django.views.decorators.http import require_http_methods, require_safe
 
+from lab_booking.error_pages import present_error
+
 from accounts.policies import can_reserve
 
 from .forms import EquipmentCreateForm, EquipmentEditForm, EquipmentStatusForm
@@ -46,7 +48,7 @@ def equipment_catalog(request):
     try:
         equipment_items = list_equipment(request.user)
     except PermissionDenied:
-        return HttpResponseForbidden("无权查看设备资料。")
+        return present_error(HttpResponseForbidden("无权查看设备资料。"))
     return render(
         request,
         "equipment/catalog.html",
@@ -61,7 +63,7 @@ def equipment_detail(request, pk):
     try:
         equipment = get_equipment_detail(request.user, pk)
     except PermissionDenied:
-        return HttpResponseForbidden("无权查看设备资料。")
+        return present_error(HttpResponseForbidden("无权查看设备资料。"))
     if equipment is None:
         return render(request, "equipment/not_found.html", {"account": request.user}, status=404)
     admin = is_equipment_admin(request.user)
@@ -148,7 +150,7 @@ def equipment_status_view(request, pk):
     # request that can reach the status operation goes through csrf_protect.
     if (request.method == "POST" and request.content_type == "application/x-www-form-urlencoded"
             and request.content_params.get("charset", "utf-8").lower() != "utf-8"):
-        return HttpResponseBadRequest("设备状态请求格式无效。")
+        return present_error(HttpResponseBadRequest("设备状态请求格式无效。"))
     return _equipment_status_with_csrf(request, pk)
 
 
@@ -158,7 +160,7 @@ def _equipment_status_with_csrf(request, pk):
     require_equipment_admin(request.user)
     context = {"account": request.user, "equipment_pk": pk}
     if request.GET:
-        return HttpResponseBadRequest("设备状态请求格式无效。")
+        return present_error(HttpResponseBadRequest("设备状态请求格式无效。"))
     if request.method == "GET":
         equipment = get_equipment_detail(request.user, pk)
         if equipment is None:
@@ -169,7 +171,7 @@ def _equipment_status_with_csrf(request, pk):
 
     form = EquipmentStatusForm.from_request(request)
     if form is None or not form.is_valid():
-        return HttpResponseBadRequest("设备状态请求格式无效，或未选择合法的目标状态。")
+        return present_error(HttpResponseBadRequest("设备状态请求格式无效，或未选择合法的目标状态。"))
     try:
         result = change_equipment_status(request.user, pk, form.cleaned_data["status"])
     except EquipmentStatusUnknown:
@@ -200,12 +202,12 @@ def _display_equipment_history(entry):
 def equipment_history_view(request, pk):
     require_equipment_admin(request.user)
     if request.GET:
-        return HttpResponseBadRequest("设备状态历史请求格式无效。")
+        return present_error(HttpResponseBadRequest("设备状态历史请求格式无效。"))
     context = {"account": request.user, "equipment_pk": pk}
     try:
         record = get_equipment_history(request.user, pk)
     except EquipmentStatusFailed:
-        return HttpResponse("暂时无法读取设备状态历史。", status=503)
+        return present_error(HttpResponse("暂时无法读取设备状态历史。", status=503))
     if record is None:
         return render(request, "equipment/not_found.html", context, status=404)
     equipment, history = record

@@ -1,17 +1,18 @@
 {% extends "equipment/catalog_base.html" %}
-
 {% block title %}确认变更设备状态{% endblock %}
 {% block heading %}确认变更设备状态{% endblock %}
-{% block content %}
-    <dl>
+{% block equipment_content %}
+<div class="panel narrow stack">
+<dl class="facts">
         <dt>设备</dt><dd>{{ equipment.number }} · {{ equipment.name }}</dd>
-        <dt>当前状态</dt><dd>{{ equipment.status_label }}</dd>
+        <dt>当前状态</dt><dd>{% include "ui/_badge.html" with kind=equipment.status label=equipment.status_label only %}</dd>
     </dl>
-    <p>变更只影响设备状态，不会自动处理已有预约。</p>
+    <p class="feedback warn">变更只影响设备状态，不会自动处理已有预约。维修或停用后，管理员需要主动核查受影响预约。</p>
     <form method="post" action="{% url 'equipment-status' equipment_pk %}">
         {% csrf_token %}
         <p>{{ form.status.label_tag }} {{ form.status }}</p>
         <button type="submit">确认变更</button>
     </form>
     <p><a href="{% url 'equipment-detail' equipment_pk %}">放弃并返回设备详情</a></p>
+</div>
 {% endblock %}

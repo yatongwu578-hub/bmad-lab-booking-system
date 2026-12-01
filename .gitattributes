@@ -1,0 +1,8 @@
+# Preserve the byte-exact UI evidence covered by the archived SHA-256 receipts.
+/_bmad-output/implementation-artifacts/ui-first-failure-redacted/** -text
+/_bmad-output/implementation-artifacts/ui-run-20261201-001936-406-bd8b8648edfa4af39c251da65d676733/** -text
+/_bmad-output/implementation-artifacts/ui-polish-20261201-090753-142-52edbd080808424e8f85d6ccca5f9fef/** -text
+/_bmad-output/implementation-artifacts/ui-mobile-table-20261201-111437-903-39d49d75ced14c98a8c4f29755494f41/** -text
+/_bmad-output/implementation-artifacts/ui-review-fixes-20261201-145421-839-9b0d0db5dd0a41129915833cd57a626f/** -text
+/_bmad-output/implementation-artifacts/ui-polish-20261201-083408-467-a6e0f4c859094005a170edb264177608/** -text
+/_bmad-output/implementation-artifacts/ui-preview-20261201-004805-875-727e5eae484341dc8d05ecf9f68fc174/** -text

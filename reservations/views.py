@@ -14,6 +14,8 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.csrf import csrf_protect
 from django.views.decorators.http import require_GET, require_POST, require_http_methods
 
+from lab_booking.error_pages import present_error
+
 from equipment.models import EquipmentStatus
 from equipment.services import get_equipment_detail
 
@@ -104,10 +106,11 @@ def _display_record(record):
     )
 
 
-def _render_result(request, record=None, *, created=False, error=None, status=None):
+def _render_result(request, record=None, *, created=False, error=None, status=None, ui_unknown=False):
     return render(
         request, "reservations/result.html",
-        {"record": _display_record(record) if record is not None else None, "created": created, "error": error},
+        {"record": _display_record(record) if record is not None else None, "created": created,
+         "error": error, "ui_unknown": ui_unknown},
         status=status if status is not None else (503 if error else (201 if created else 200)),
     )
 
@@ -127,7 +130,7 @@ def reserve_equipment(request, pk):
         except ReservationFailed:
             return _render_result(request, error="本次申请未成功，数据库事务已回滚。")
         except ReservationUnknown:
-            return _render_result(request, error="结果待核查，请勿重复提交。")
+            return _render_result(request, error="结果待核查，请勿重复提交。", ui_unknown=True)
         if outcome.outcome == "created":
             return _render_result(request, outcome.record, created=True)
         if outcome.outcome == "missing":
@@ -142,7 +145,9 @@ def reserve_equipment(request, pk):
         equipment = get_equipment_detail(request.user, pk)
         if equipment is None:
             raise Http404
-    return render(request, "reservations/form.html", {"form": form, "equipment": equipment, "message": message}, status=status)
+    return render(request, "reservations/form.html", {
+        "form": form, "equipment": equipment, "equipment_pk": pk, "message": message,
+    }, status=status)
 
 
 @never_cache
@@ -152,11 +157,11 @@ def reservation_list(request):
     try:
         records = get_own_reservations(request.user)
     except PermissionDenied:
-        return HttpResponseForbidden(READ_FORBIDDEN)
+        return present_error(HttpResponseForbidden(READ_FORBIDDEN))
     except ReservationFailed:
         return render(request, "reservations/list.html", {"error": READ_FAILED}, status=503)
     except ReservationUnknown:
-        return render(request, "reservations/list.html", {"error": READ_UNKNOWN}, status=503)
+        return render(request, "reservations/list.html", {"error": READ_UNKNOWN, "ui_unknown": True}, status=503)
     displayed = [_display_record(row) for row in records]
     return render(request, "reservations/list.html", {
         "records": displayed,
@@ -171,11 +176,11 @@ def reservation_result(request, pk):
     try:
         record = get_reservation_result(request.user, pk)
     except PermissionDenied:
-        return HttpResponseForbidden(READ_FORBIDDEN)
+        return present_error(HttpResponseForbidden(READ_FORBIDDEN))
     except ReservationFailed:
         return _render_result(request, error=READ_FAILED)
     except ReservationUnknown:
-        return _render_result(request, error=READ_UNKNOWN)
+        return _render_result(request, error=READ_UNKNOWN, ui_unknown=True)
     if record is None:
         return _render_result(request, error=RESULT_NOT_FOUND, status=404)
     return _render_result(request, record)
@@ -211,7 +216,7 @@ def _valid_cancellation_form(request):
 def reservation_cancel(request, pk):
     template = "reservations/cancel.html"
     if request.GET or (request.method == "POST" and not _valid_cancellation_form(request)):
-        return HttpResponseBadRequest("取消预约请求格式无效。")
+        return present_error(HttpResponseBadRequest("取消预约请求格式无效。"))
     try:
         if request.method == "GET":
             record = get_cancellation_candidate(request.user, pk)
@@ -227,13 +232,13 @@ def reservation_cancel(request, pk):
                     "cancelled": success,
                 }, status=200 if success else 409)
     except PermissionDenied:
-        return HttpResponseForbidden("无权取消本人预约。")
+        return present_error(HttpResponseForbidden("无权取消本人预约。"))
     except ReservationFailed:
         message = ("无法读取取消确认信息，预约未更改。" if request.method == "GET"
                    else "本次取消未成功，数据库事务已回滚。")
         return render(request, template, {"error": message}, status=503)
     except ReservationUnknown:
-        return render(request, template, {"error": "取消结果待核查，请勿重复提交。"}, status=503)
+        return render(request, template, {"error": "取消结果待核查，请勿重复提交。", "ui_unknown": True}, status=503)
     return render(request, template, {"error": RESULT_NOT_FOUND}, status=404)
 
 
@@ -250,13 +255,13 @@ def equipment_occupancy(request, pk):
         day = form.cleaned_data["date"]
         result = get_daily_occupancy(request.user, pk, day)
     except PermissionDenied:
-        return HttpResponseForbidden("无权查询设备占用。")
+        return present_error(HttpResponseForbidden("无权查询设备占用。"))
     except ReservationFailed:
         return render(request, "reservations/occupancy.html",
                       {"error": "本次占用查询未成功，数据库事务已回滚。"}, status=503)
     except ReservationUnknown:
         return render(request, "reservations/occupancy.html",
-                      {"error": "本次占用查询结果待核查，暂勿重复查询。"}, status=503)
+                      {"error": "本次占用查询结果待核查，暂勿重复查询。", "ui_unknown": True}, status=503)
     if result is None:
         return render(request, "reservations/occupancy.html", {"error": "设备不存在。"}, status=404)
     return render(request, "reservations/occupancy.html", {**context, "day": day, "result": result})
@@ -299,11 +304,11 @@ def admin_reservation_list(request):
         number = form.cleaned_data["equipment"]
         records = get_admin_reservations(request.user, number)
     except PermissionDenied:
-        return HttpResponseForbidden(ADMIN_FORBIDDEN)
+        return present_error(HttpResponseForbidden(ADMIN_FORBIDDEN))
     except ReservationFailed:
         return render(request, template, {**context, "error": READ_FAILED}, status=503)
     except ReservationUnknown:
-        return render(request, template, {**context, "error": READ_UNKNOWN}, status=503)
+        return render(request, template, {**context, "error": READ_UNKNOWN, "ui_unknown": True}, status=503)
     # UI hints use server time and never affect the existing read transaction or a later POST.
     at, filter_query = timezone.now(), _filter_query(number)
     return render(request, template, {
@@ -327,11 +332,11 @@ def admin_reservation_detail(request, pk):
         back_url += filter_query
         record = get_admin_reservation(request.user, pk)
     except PermissionDenied:
-        return HttpResponseForbidden(ADMIN_FORBIDDEN)
+        return present_error(HttpResponseForbidden(ADMIN_FORBIDDEN))
     except ReservationFailed:
         return render(request, template, {"back_url": back_url, "error": READ_FAILED}, status=503)
     except ReservationUnknown:
-        return render(request, template, {"back_url": back_url, "error": READ_UNKNOWN}, status=503)
+        return render(request, template, {"back_url": back_url, "error": READ_UNKNOWN, "ui_unknown": True}, status=503)
     if record is None:
         return render(request, template, {"back_url": back_url, "error": RESULT_NOT_FOUND}, status=404)
     context = {
@@ -357,7 +362,7 @@ def admin_reservation_approve(request, pk):
     try:
         outcome = approve_reservation(request.user, pk)
     except PermissionDenied:
-        return HttpResponseForbidden("无权批准预约。")
+        return present_error(HttpResponseForbidden("无权批准预约。"))
     except ReservationFailed:
         status, message = 503, APPROVAL_FAILED
     except ReservationUnknown:
@@ -368,6 +373,7 @@ def admin_reservation_approve(request, pk):
             detail_url = None
     return render(request, "reservations/admin_approval_result.html", {
         "detail_url": detail_url, "message": message, "approved": status == 200,
+        "ui_unknown": message == APPROVAL_UNKNOWN,
     }, status=status)
 
 
@@ -392,11 +398,11 @@ def admin_reservation_reject(request, pk):
         if form.is_valid():
             outcome = reject_reservation(request.user, pk, form.cleaned_data["reason"])
     except PermissionDenied:
-        return HttpResponseForbidden("无权拒绝预约。")
+        return present_error(HttpResponseForbidden("无权拒绝预约。"))
     except ReservationFailed:
         return render(request, template, {**context, "error": "本次拒绝未成功，数据库事务已回滚。"}, status=503)
     except ReservationUnknown:
-        return render(request, template, {**context, "error": "拒绝结果待核查，请勿重复提交。"}, status=503)
+        return render(request, template, {**context, "error": "拒绝结果待核查，请勿重复提交。", "ui_unknown": True}, status=503)
     if outcome in ("invalid_form", "reason_required"):
         if outcome == "reason_required":
             form.add_error("reason", form.fields["reason"].error_messages["required"])
@@ -484,14 +490,14 @@ def admin_reservation_cancel(request, pk):
         reason = form.cleaned_data["reason"]
         result = cancel_admin_reservation(request.user, pk, reason)
     except PermissionDenied:
-        return HttpResponseForbidden("无权取消管理员预约记录。")
+        return present_error(HttpResponseForbidden("无权取消管理员预约记录。"))
     except ReservationFailed:
         error = ("无法读取取消确认信息，预约未更改。" if request.method == "GET"
                  else "本次取消未成功，数据库事务已回滚。")
         return render(request, template, {**context, "error": error}, status=503)
     except ReservationUnknown:
         return render(request, template, {
-            **context, "error": "取消结果待核查，请勿重复提交。",
+            **context, "error": "取消结果待核查，请勿重复提交。", "ui_unknown": True,
         }, status=503)
 
     if result.record is not None:

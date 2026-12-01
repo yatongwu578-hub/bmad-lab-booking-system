@@ -221,7 +221,9 @@ class EquipmentOccupancyTests(TestCase):
         for status in EquipmentStatus:
             Equipment.objects.filter(pk=self.dev.pk).update(status=status)
             response = self.get(self.at(10, day=27))
-            self.assertContains(response, f"设备当前状态：{status.label}")
+            self.assertContains(response,
+                                f'<p>设备当前状态：<span class="badge {status.value}">{status.label}</span></p>',
+                                html=True)
             self.assertContains(response, "该日期无有效预约占用。")
             self.assertContains(response, "无占用不等于可预约")
         Equipment.objects.filter(pk=self.dev.pk).update(status=EquipmentStatus.AVAILABLE)

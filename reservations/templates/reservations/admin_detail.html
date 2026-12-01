@@ -1,44 +1,44 @@
-<!doctype html>
-<html lang="zh-CN">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>预约详情 · 实验室设备预约</title>
-</head>
-<body>
-<main>
-    <h1>预约详情</h1>
-    <p><a href="{{ back_url }}">返回预约管理</a></p>
+{% extends "ui/base.html" %}
+{% block title %}预约详情{% endblock %}
+{% block content %}
+<header class="page-head">
+  <span class="kicker">管理工作台</span>
+  <h1>预约详情</h1>
+</header>
+    <p class="backline"><a href="{{ back_url }}">返回预约管理</a></p>
     {% if error %}
-        <p role="alert">{{ error }}</p>
+        <p class="feedback{% if ui_unknown %} warn{% endif %}" role="alert">{{ error }}</p>
     {% else %}
-        <dl>
+        <div class="layout"><section class="panel stack"><h2>预约信息</h2><dl class="facts">
             <dt>预约编号</dt><dd>{{ record.id }}</dd>
             <dt>申请人</dt><dd>{{ record.applicant__username }}</dd>
             <dt>设备</dt><dd>{{ record.equipment__number }} · {{ record.equipment__name }}</dd>
             <dt>日期（北京时间）</dt><dd>{{ record.date_text }}</dd>
             <dt>时段（北京时间）</dt><dd>{{ record.start_text }} 至 {{ record.end_text }}</dd>
-            <dt>预约状态</dt><dd>{{ record.status_label }}</dd>
-            <dt>设备当前状态</dt><dd>{{ record.equipment_status_label }}</dd>
-            <dt>处理原因</dt><dd>{{ record.reason|default_if_none:"" }}</dd>
-        </dl>
-        {% if approval_candidate %}
-            <form method="post" action="{% url 'admin-reservation-approve' record.id %}">
+            <dt>预约状态</dt><dd>{% include "ui/_badge.html" with kind=record.status label=record.status_label only %}</dd>
+            <dt>设备当前状态</dt><dd>{% include "ui/_badge.html" with kind=record.equipment__status label=record.equipment_status_label only %}</dd>
+            <dt>处理原因</dt><dd class="preserve">{{ record.reason|default_if_none:"" }}</dd>
+        </dl></section>
+        {% if approval_candidate or reject_form or cancel_url %}<section class="panel flow"><h2>预约处理</h2>
+{% if approval_candidate %}
+            <p class="hint">确认批准当前预约后，将保留原时段和占用。</p>
+<form method="post" action="{% url 'admin-reservation-approve' record.id %}">
                 {% csrf_token %}
                 <button type="submit">批准预约</button>
             </form>
         {% endif %}
         {% if reject_form %}
-            <h2>拒绝预约</h2>
+            <h3>拒绝预约</h3>
             <p>拒绝原因将对申请人可见。</p>
             {% include "reservations/_reject_form.html" %}
         {% endif %}
         {% if cancel_url %}
-            <p><a href="{{ cancel_url }}">取消预约</a></p>
+            <p><a class="button secondary" href="{{ cancel_url }}">取消预约</a></p>
         {% endif %}
-        <h2>操作历史</h2>
+        </section>{% endif %}</div>
+<section class="panel stack history-panel"><h2>操作历史</h2>
         {% if history %}
-            <table>
+            <div class="table-scroll wide-table" tabindex="0" role="region" aria-label="预约操作历史表"><table>
                 <thead>
                     <tr>
                         <th scope="col">预约编号</th><th scope="col">执行者</th><th scope="col">动作</th>
@@ -53,19 +53,18 @@
                         <td>{{ entry.reservation_id }}</td>
                         <td>{{ entry.actor_label }}{% if entry.actor_id is not None %} · {{ entry.actor_username }}（账号 ID {{ entry.actor_id }}）{% endif %}</td>
                         <td>{{ entry.action_label }}</td>
-                        <td>{{ entry.before_label }}</td>
-                        <td>{{ entry.after_label }}</td>
+                        <td>{% include "ui/_badge.html" with kind=entry.before_status label=entry.before_label only %}</td>
+                        <td>{% include "ui/_badge.html" with kind=entry.after_status label=entry.after_label only %}</td>
                         <td>{{ entry.recorded_text }}</td>
                         <td>{{ entry.decision_text }}</td>
-                        <td>{{ entry.reason }}</td>
+                        <td class="preserve">{{ entry.reason }}</td>
                     </tr>
                 {% endfor %}
                 </tbody>
-            </table>
+            </table></div>
         {% else %}
-            <p>暂无操作记录。</p>
+            <p class="empty">暂无操作记录。</p>
         {% endif %}
-    {% endif %}
-</main>
-</body>
-</html>
+</section>
+{% endif %}
+{% endblock %}

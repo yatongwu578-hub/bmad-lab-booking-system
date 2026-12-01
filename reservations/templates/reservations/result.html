@@ -1,21 +1,29 @@
-<!doctype html>
-<html lang="zh-CN">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>预约结果 · 实验室设备预约</title></head>
-<body><main>
-    {% if error %}
-        <h1>预约结果</h1>
-        <p role="alert">{{ error }}</p>
-    {% else %}
-        <h1>{% if created %}预约申请提交成功{% else %}我的预约结果{% endif %}</h1>
-        <dl>
+{% extends "ui/base.html" %}
+{% block title %}预约结果{% endblock %}
+{% block content %}
+{% if error %}
+<header class="page-head">
+  <span class="kicker">个人预约</span>
+  <h1>预约结果</h1>
+</header>
+<div class="panel narrow stack">
+        <p class="feedback{% if ui_unknown %} warn{% endif %}" role="alert">{{ error }}</p>
+    </div>{% else %}
+<header class="page-head">
+  <span class="kicker">个人预约</span>
+  <h1>{% if created %}预约申请提交成功{% else %}我的预约结果{% endif %}</h1>
+</header>
+<div class="panel narrow stack">
+{% if created %}<p class="feedback good" role="status">申请已提交，当前待审核。</p>{% endif %}
+        <dl class="facts">
             <dt>记录编号</dt><dd>{{ record.id|stringformat:"d" }}</dd>
             <dt>设备</dt><dd>{{ record.equipment__number }} · {{ record.equipment__name }}</dd>
             {% if not created %}<dt>预约日期（北京时间）</dt><dd>{{ record.date_text }}</dd>{% endif %}
             <dt>时段（北京时间）</dt><dd>{{ record.start_text }} 至 {{ record.end_text }}</dd>
-            <dt>{% if created %}提交时状态{% else %}预约状态{% endif %}</dt><dd>{{ record.status_label }}</dd>
+            <dt>{% if created %}提交时状态{% else %}预约状态{% endif %}</dt><dd>{% include "ui/_badge.html" with kind=record.status label=record.status_label only %}</dd>
             {% if not created %}
-                <dt>设备当前状态</dt><dd>{{ record.equipment_status_label }}</dd>
-                {% if record.reason %}<dt>处理原因</dt><dd>{{ record.reason }}</dd>{% endif %}
+                <dt>设备当前状态</dt><dd>{% include "ui/_badge.html" with kind=record.equipment__status label=record.equipment_status_label only %}</dd>
+                {% if record.reason %}<dt>处理原因</dt><dd class="preserve">{{ record.reason }}</dd>{% endif %}
             {% endif %}
         </dl>
         {% if created %}<p><a href="{% url 'reservation-result' record.id %}">查看本人预约结果</a></p>{% endif %}
@@ -23,6 +31,5 @@
             <p><a href="{% url 'reservation-cancel' record.id %}">取消预约</a>（仅限开始前）</p>
         {% endif %}
         <p><a href="{% url 'reservation-list' %}">{% if created %}我的预约{% else %}返回我的预约{% endif %}</a></p>
-    {% endif %}
-</main></body>
-</html>
+</div>{% endif %}
+{% endblock %}

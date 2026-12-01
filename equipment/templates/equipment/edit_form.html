@@ -1,11 +1,11 @@
 {% extends "equipment/catalog_base.html" %}
-
 {% block title %}编辑设备基础信息{% endblock %}
 {% block heading %}编辑设备基础信息{% endblock %}
-{% block content %}
-    <dl>
+{% block equipment_content %}
+<div class="panel narrow stack">
+<dl class="facts">
         <dt>设备编号（不可修改）</dt><dd>{{ equipment.number }}</dd>
-        <dt>当前状态（不可在此修改）</dt><dd>{{ equipment.status_label }}</dd>
+        <dt>当前状态（不可在此修改）</dt><dd>{% include "ui/_badge.html" with kind=equipment.status label=equipment.status_label only %}</dd>
     </dl>
     <form method="post">
         {% csrf_token %}
@@ -17,4 +17,5 @@
         <button type="submit">保存基础信息</button>
     </form>
     <p><a href="{% url 'equipment-detail' equipment_pk %}">返回设备详情</a></p>
+</div>
 {% endblock %}

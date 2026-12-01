@@ -1,17 +1,24 @@
-<!doctype html>
-<html lang="zh-Hans">
-<meta charset="utf-8">
-<title>新增设备</title>
-<h1>新增具体设备档案</h1>
+{% extends "ui/base.html" %}
+{% block title %}新增设备{% endblock %}
+{% block content %}
+<header class="page-head">
+  <span class="kicker">设备管理</span>
+  <h1>新增具体设备档案</h1>
+  <p>设备编号对应一件实物。新设备初始为可用，状态需在独立页面变更。</p>
+</header>
+<section class="panel narrow">
 <form method="post">
   {% csrf_token %}
   {{ form.non_field_errors }}
-  <label>设备编号 {{ form.number }}{{ form.number.errors }}</label>
-  <label>名称 {{ form.name }}{{ form.name.errors }}</label>
-  <label>类别 {{ form.category }}{{ form.category.errors }}</label>
-  <label>位置 {{ form.location }}{{ form.location.errors }}</label>
-  <label>说明 {{ form.description }}{{ form.description.errors }}</label>
-  <p>初始状态：{{ initial_status }}</p>
-  <button type="submit">新增设备</button>
+  <div class="form-grid">
+    <div class="field"><label for="{{ form.number.id_for_label }}">设备编号</label>{{ form.number }}{{ form.number.errors }}</div>
+    <div class="field"><label for="{{ form.name.id_for_label }}">名称</label>{{ form.name }}{{ form.name.errors }}</div>
+    <div class="field"><label for="{{ form.category.id_for_label }}">类别</label>{{ form.category }}{{ form.category.errors }}</div>
+    <div class="field"><label for="{{ form.location.id_for_label }}">位置</label>{{ form.location }}{{ form.location.errors }}</div>
+    <div class="field full"><label for="{{ form.description.id_for_label }}">说明</label>{{ form.description }}{{ form.description.errors }}</div>
+  </div>
+  <p class="feedback">初始状态：{{ initial_status }}</p>
+  <div class="actions"><button type="submit">新增设备</button><a href="{% url 'equipment-catalog' %}">放弃并返回设备目录</a></div>
 </form>
-</html>
+</section>
+{% endblock %}
