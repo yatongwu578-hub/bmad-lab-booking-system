@@ -1,5 +1,7 @@
 # Sprint 2 启动准备与实验 A 预登记
 
+> 本文记录当时的启动和实验预登记，不改写既有实验条件或当时计划。现行交付的配置、启动与使用见 [README](../../README.md#windows-本地运行)。
+
 **2026-11-27（北京时间）完成准备，不是启动日或实验执行日。** 批准计划窗口仍为 11 月 27～29 日，实际启动未发生或未提供证据，不按计划首日倒填。保持原 8／5，五条仍为 backlog。准备结论 **CONCERNS**，沿用已批准技术方案；尚需实际启动记录、实验隔离／可比性确认和第二台 Windows 集成证据，不把就绪判为 PASS。 [Sprint 1 验收](../implementation-artifacts/sprint-1-final-acceptance-2026-11-27.md) · [原 Sprint 计划](sprint-plan.md) · [就绪原证](implementation-readiness.md)
 
 安装版配置解析已使用批准的 BMAD 独立解释器完成，两技能无额外注入步骤。deterministic validate 的离线依赖 ruamel-yaml 未缓存，未下载安装或重写状态文件，按流程回退为逐项只读比对正式 Epics 与现有看板的 13 个键和值。不是业务测试。本次按回顾流程整理 Sprint 范围证据与待团队处分，不对仍有未完故事的 Epic 2 执行完成回写。

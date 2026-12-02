@@ -63,7 +63,7 @@ flowchart TD
 | 时区数据 | zoneinfo使用的tzdata | Windows IANA数据来源须验证；AI建议显式记录并锁定tzdata依赖 |
 | 页面 | Django Templates、HTML/CSS、必要JavaScript | 不增加前端构建平台，不引入React/Vue |
 
-官方核验是兼容性文档核对，不等于本机环境验证。安装时记录Python完整版本、Windows版本与架构、PostgreSQL服务器版本、Django/psycopg/tzdata及实际依赖版本。不得把3.13.x或3.x直接当作可复现锁文件；依赖文件及后续project-context应固定同一组实测补丁。Windows安装包、wheel可用性、连接、迁移和第二台机器复现均待后续授权执行。
+官方核验是兼容性文档核对，不等于本机环境验证。安装时记录Python完整版本、Windows版本与架构、PostgreSQL服务器版本、Django/psycopg/tzdata及实际依赖版本。不得把3.13.x或3.x直接当作可复现锁文件；依赖文件及后续project-context应固定同一组实测补丁。定稿时尚未执行安装、连接和迁移。现行配置、启动和使用以 [README](../../README.md#windows-本地运行) 为准。
 
 计划部署：Windows本地Python虚拟环境运行Django，以本地回环连接PostgreSQL；浏览器访问本机runserver。runserver仅用于开发与本机演示，不宣称生产部署。数据库与浏览器不需云服务。无Docker、Redis、Celery、消息队列、微服务、后台扫描和额外部署平台。
 
@@ -81,12 +81,12 @@ flowchart TD
 
 ### ADR-001 / AD-1：技术栈与本机部署
 
-- **背景、关联：** 约58名计划用户、三人课程项目，要求易部署、测试和评审机复现；关联全部FR、NFR-001/002及课程启动要求。
+- **背景、关联：** 约58名计划用户、三人课程项目，要求易部署、测试和按 README 启动；关联全部FR、NFR-001/002及课程启动要求。
 - **真实候选：** Django模板+PostgreSQL；Spring Boot服务端页面；独立前后端；SQLite；Docker/云部署；无Docker本机服务。
 - **采用方案：** 用户初步确定Python3.13.x、Django5.2LTS、PostgreSQL17.x、psycopg3.x、模块化单体，Windows+venv，本机runserver限演示；补丁后续实测锁定。
 - **被否决方案及理由：** Spring Boot对当前项目没有明显收益；独立前后端增加接口、认证与联调；SQLite不作为本项目正式或并发测试数据库；Docker/云及额外服务增加无需求支撑的部署成本。不是断言这些方案一般不可靠。
-- **影响：** 每台评审机需安装和初始化PostgreSQL；不能通过切换SQLite规避部署失败；实际依赖须可复现。binary发行及初始化流程属延期AI实现建议，在环境初始化前确认，见R-03。
-- **可验证性：** 后续按README在另一台Windows机器安装、迁移、初始化、启动；保存完整版本与输出。当前仅官方文档兼容性核验。
+- **影响：** Windows 本地需要配置 PostgreSQL；不能通过切换SQLite规避部署失败；实际依赖须可复现。binary发行及初始化流程属延期AI实现建议，在环境初始化前确认，见R-03。
+- **可验证性：** 按 [README](../../README.md#windows-本地运行) 核对依赖、初始化、迁移、启动和使用步骤；已取得的运行证据另行链接。架构定稿时仅核对官方文档兼容性。
 - **来源：** 用户技术栈初步方向及本轮Windows版本组合消息；memlog对应direction/version条目。
 
 ### ADR-002 / AD-2：会话、业务角色与单一业务入口

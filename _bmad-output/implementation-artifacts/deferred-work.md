@@ -15,7 +15,7 @@
 
 负责人依据 D-022 决定将以下未编号 Medium 事项保留在项目环境交接与测试工具链加固节点，不作为 Story 1.1 的 AC 阻塞，不扩大本 Story 范围。原始评审条目仍保存在 [Story 1.1 实施规格](spec-1-1-preset-account-login.md) 的 Review Findings。
 
-- **新机的预建隔离库缺少首迁和权限准备说明**：README／R-03 尚未形成从全新 Windows 实例准备两库、三角色及隔离库首迁的完整可复现指引。风险是后续新环境交接可能依赖口头步骤。已完成环境的实际准备记录见 [R-03](../../docs/team/sprint-1-environment-preparation.md#r-03-批准后执行记录)；第二台 Windows 机器复现仍留在项目级集成验证，不虚构已完成。Story 1.1 已满足其获准本机 AC-7 验证，故此项不阻塞当前 Story。
+- **新机的预建隔离库缺少首迁和权限准备说明**：原发现是 README／R-03 缺少连续的两库、三角色及隔离库首迁指引，交接可能依赖口头步骤。现行操作统一见 [README](../../README.md#windows-本地运行)，说明不等同新执行的测试。既有环境实证见 [R-03](../../docs/team/sprint-1-environment-preparation.md#r-03-批准后执行记录)。Story 1.1 已满足其获准本机 AC-7 验证，故此项不阻塞当前 Story。
 - **PowerShell 迁移失败会被后续命令覆盖**：在连贯执行原生 PowerShell 命令时，原生命令的非零退出码可能不自动停止后续语句。风险是未来全新数据库初始化时可能在迁移失败后继续执行后续操作。当前 README 将迁移、目标复核和授权分为独立步骤，并要求负责人复核／批准；此前初始化已成功完成。建议在下一次全新环境操作前完善逐条 `$LASTEXITCODE` 中止检查。本项是操作说明硬化，不阻塞已实际完成的 Story 1.1 环境验收。
 - **测试运行器可接纳未封入回滚事务的数据库测试类**：声明数据库访问的 `SimpleTestCase` 可进入当前隔离运行器。风险是未来新增非事务测试可能在测试库留下状态。当前 32 项套件使用回滚式 `TestCase`，独立测试前后核对 9 张表、16 条迁移、0 个账号和 0 条会话；测试角色不能连接业务库。建议在扩展测试类型或项目级测试工具链加固时收紧守卫。本项不否定本轮真实执行的 AC 回归，不阻塞 Story 1.1。
 
@@ -41,7 +41,7 @@
 ## Story 1.2 最终验收后继续跟踪（2026-11-25）
 
 - R6～R11 继续按 D-025 所列节点延期。F4、F5、F10 沿用独立复审的处置及触发条件。
-- **第二台 Windows 机器复现仍待执行。** 在项目级环境交接时，按 README 和环境准备记录复核独立 PostgreSQL 实例、业务迁移及运行角色的列级权限，并记录第二台机器上实际启动和角色验证结果。已具备的证据来自当前验证机器。 [环境准备](../../docs/team/sprint-1-environment-preparation.md) · [业务库运行证据](story-1-2-runtime-evidence.md) · [最终验收](story-1-2-final-acceptance.md)
+- **环境配置与使用指引。** [README](../../README.md#windows-本地运行) 统一说明独立 PostgreSQL、两库迁移、运行角色最小列级权限及实际登录和三角色操作。已具备的运行证据来自本机。 [环境准备](../../docs/team/sprint-1-environment-preparation.md) · [业务库运行证据](story-1-2-runtime-evidence.md) · [最终验收](story-1-2-final-acceptance.md)
 
 ## Deferred from: code review of spec-1-3-view-equipment-catalog (2026-11-25)
 
@@ -184,8 +184,8 @@ BMAD 6.12.4 `full` Step 4。按负责人实际处置，保留原 R2/R8，R3–R7
 - **2.8-D01（Low，未知结果导航）**。延期理由：未改变 AC-8 的未知结果提示和禁止重试，管理员可清空筛选查历史。 残余风险：当前筛选可能隐藏已实际取消的记录，增加核查步数。 后续节点：下次调整取消结果页或正式导航回归时，加安全的单条详情核查入口，不加重试表单。 位置 `reservations/views.py:477`。
 - **2.8-D02（Low，并发详情断言精度）**。延期理由：当前实际主状态可结合原始页面和独立回读核对。 残余风险：未来主状态出错，全文断言可能误用历史表的相同文字过关。 后续节点：下次维护对应并发探针时，改为精确断言当前状态字段。 位置 `reservations/management/commands/verify_admin_cancellation.py:164`。
 - **2.8-D03（Low，待审核取消与设备状态交叉测试）**。延期理由：现实现不以设备状态为取消闸口，已有已批准维修／停用正例与待审核边界证据。 残余风险：未来若只对非可用设备的待审核分支误加限制，既有矩阵可能漏检。 后续节点：随下次设备状态相关隔离回归补两种待审核正例，不提前启动 3.1。 位置 `reservations/test_admin_cancellation.py:145`。
-- **2.8-D04（Medium，隔离入口检出路径可移植性）**。延期理由：本轮指定原机检出与硬编码 F: 路径相符。 残余风险：其他检出可能启动失败或误测原工作树。 后续节点：迁移到第二台 Windows、换检出或做交付复现时，先验证运行目录，按当前脚本定位。 位置 `_bmad-output/implementation-artifacts/run-story-2-8-isolated.ps1:2`。
-- **2.8-D05（Low，可选 Chrome 与预检依赖）**。延期理由：本轮已确认现有 Chrome 可执行文件存在，旧可选检查不作为 2.8 验收门槛。 残余风险：没有 Chrome 的机器仍可能在预检被拦。 后续节点：下次维护跨机预检时，同步 Chrome 依赖与可选回归开关。 位置 `_bmad-output/implementation-artifacts/preflight-story-2-1.ps1:39`。
+- **2.8-D04（Medium，隔离入口检出路径可移植性）**。延期理由：本轮指定原机检出与硬编码 F: 路径相符。 残余风险：其他检出可能启动失败或误测原工作树。 后续节点：更换检出或维护此历史验证工具时，先确认实际运行目录；产品配置与启动按 [README](../../README.md#windows-本地运行)。 位置 `_bmad-output/implementation-artifacts/run-story-2-8-isolated.ps1:2`。
+- **2.8-D05（Low，可选 Chrome 与预检依赖）**。延期理由：本轮已确认现有 Chrome 可执行文件存在，旧可选检查不作为 2.8 验收门槛。 残余风险：没有 Chrome 的机器仍可能在预检被拦。 后续节点：下次维护该隔离预检时，同步 Chrome 依赖与可选回归开关。 位置 `_bmad-output/implementation-artifacts/preflight-story-2-1.ps1:39`。
 - **2.8-D06（Medium，执行及复用依赖散列）**。延期理由：当前复用辅助文件未相对基线变化，通过批的 13 个非文档输入已独立复算。 残余风险：若复用辅助文件跨批变更，现清单不能完整证明执行依赖一致。 后续节点：打包最终交付验证或更换共享依赖时，将入口、预检、W01 与探针辅助输入纳入清单。 位置 `_bmad-output/implementation-artifacts/run-story-2-8-isolated.ps1:14`。
 - **2.8-D07（Low，预期探针名与唯一性门禁）**。延期理由：当前 34 个场景名均唯一且与 completed 逐项、同序匹配，已独立复算。 残余风险：以后仅凭行数的汇总可能掩盖漏跑和重名。 后续节点：下次增强批次汇总时加入实际与预期场景名及唯一性门禁；本轮 P02 回执由独立评审核对实际新增双序名称。 位置 `_bmad-output/implementation-artifacts/run-story-2-8-isolated.ps1:74`。
 - **2.8-D08（Low，进行中已批准的页面入口回归）**。延期理由：当前页面链接条件正确，已批准进行中的直接取消有独立读码和开发实证支持。 残余风险：未来可能只隐藏列表或详情入口而直达 POST 仍通过。 后续节点：下次管理员导航回归时断言进行中已批准的入口及筛选保留。 位置 `reservations/test_admin_cancellation.py:75`。

@@ -1,5 +1,7 @@
 # Sprint 1 环境准备记录
 
+> 本文保留当时的环境取证与命令。交付使用时的配置、启动与操作统一见 [README](../../README.md#windows-本地运行)，不要重放本文中的原机命令。
+
 检查日期为 2026-11-21（Asia/Shanghai）。负责人在本次会话批准 R-01 自定义用户模型及 R-03 目标栈。环境记录来自本机 PowerShell 执行结果。Sprint 1 的范围依据现有 8 条 Story（1.1～1.4、2.1、2.2、2.3、2.5）。[R-01 决策 D-015](../../decision-log.md#d-015-2026-11-21-负责人批准-r-01-自定义账号模型) · [Sprint 计划](../../_bmad-output/planning-artifacts/sprint-plan.md)
 
 ## Python、依赖和时区

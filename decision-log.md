@@ -648,3 +648,9 @@
 3. **负责人真实决定及依据。** 负责人明确表示已查看最终候选截图，同意通过本轮 UI 最终人工验收，确认独立复核的三个阻塞项均已关闭，两项 P3 按非阻塞延期保留。仅授权 UI 的文档记录和本地提交，不同于 Sprint 2 或全项目最终验收，不授权推送，不代签组员。
 4. **结果。** 冻结候选源输入清单 SHA-256 为 `0A0C8FE3D3721091F6469E79171CC528C1FA3272B9B03689C1A3C155F5DB65B5`。原 13 条 Story、3 个 Epic、Sprint 8/5、实验 A 封账与历史验收不变。 [验收、复核及证据](_bmad-output/implementation-artifacts/ui-independent-review-handoff.md) · [公开脱敏副本](_bmad-output/implementation-artifacts/ui-first-failure-redacted/README.md)
 5. **事后验证。** 00:19 为历史全量批次（Django 172/172、Chrome 73 用例和 81 个响应）；14:54 为最终候选定向批次（Django 3/3、Chrome 17 个用例和 21 个用例响应），四阶段退出 0，隔离快照一致且已清理。两批不混算，未在验收登记时新增测试、访问正式库或重写旧回执。 [历史全量](_bmad-output/implementation-artifacts/ui-run-20261201-001936-406-bd8b8648edfa4af39c251da65d676733/regression-counts.json) · [最终候选定向](_bmad-output/implementation-artifacts/ui-review-fixes-20261201-145421-839-9b0d0db5dd0a41129915833cd57a626f/archive.sha256) · [最终截图索引](_bmad-output/implementation-artifacts/ui-screenshot-index.html)
+
+## D-070 2026-12-01 负责人确认 Sprint 2 整体验收通过
+
+1. **依据。** 组长吴亚彤在本会话确认已核对 Sprint 2 五条 Story 的验收记录、三名组员统一确认的复盘定稿，以及候选 `69321fd` 的项目集成和两项 NFR 证据。 [Sprint 2 验收及证据索引](_bmad-output/implementation-artifacts/sprint-2-final-acceptance-2026-12-01.md) · [复盘确认](retrospective.md#三名成员统一确认与历史反馈)
+2. **决定。** 2026-12-01（北京时间），吴亚彤确认 Sprint 2 整体验收通过，同意进入最终交付收尾。本次不代表全项目最终验收通过。
+3. **处置。** 保留五条 Story 原验收、开放延期和行动状态。保留复盘定稿及实验 A 封账，不重跑既验测试或实验，不提交或推送。全项目技术证据和负责人验收状态继续分别记录。 [最终验收草稿](docs/final-acceptance-draft-69321fd.md)

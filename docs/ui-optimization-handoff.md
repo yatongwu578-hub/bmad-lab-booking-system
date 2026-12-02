@@ -33,7 +33,7 @@ Story 3.1 验收后开始的独立工作。本次仅盘点当前代码，不修�
 ## 模板、资源与设计方向
 
 - `equipment/catalog_base.html` 提供设备目录系的标题、`main` 和返回身份。`equipment/_create_link.html` 由目录与身份页复用。`reservations/_reject_form.html` 由管理员详情和拒绝结果复用。其余应用大多各自输出 HTML 壳。下一步先统一基布局、角色导航、页头层级与组件，再覆盖表格、表单、结果及错误状态，不只改登录或设备目录。
-- 现有项目没有应用自有 CSS、JS、字体、图标或图片，也未启用 `django.contrib.staticfiles`、`STATIC_URL` 或 `STATIC_ROOT`。仅设备详情 `#equipment-description` 有 `white-space: pre-wrap`，管理员列表 `.reservation-actions` 有 `white-space: nowrap`。原始 Chrome `.mjs` 是测试工具，不是前端资源。下一会话选定本地静态策略，验证 `DEBUG=False` 下的启动与静态文件返回，更新 README 及跨机步骤。不要依赖公网 CDN 才能演示。
+- 现有项目没有应用自有 CSS、JS、字体、图标或图片，也未启用 `django.contrib.staticfiles`、`STATIC_URL` 或 `STATIC_ROOT`。仅设备详情 `#equipment-description` 有 `white-space: pre-wrap`，管理员列表 `.reservation-actions` 有 `white-space: nowrap`。原始 Chrome `.mjs` 是测试工具，不是前端资源。下一会话选定本地静态策略，验证 `DEBUG=False` 下的启动与静态文件返回，以 [README](../README.md#windows-本地运行) 为统一配置和启动入口。不要依赖公网 CDN 才能演示。
 - 建议用浅色中性色、深蓝或蓝绿色主色和节制的状态色，使用可商用且本地可用的字型和图标。建立语义色、字号、间距、边框、焦点及组件样式。设备状态与预约状态分别命名，不只靠颜色。桌面优先清晰表格和扫读，移动优先可操作的筛选、表格横向可访问及长字段断行。登录、空态、错误和结果页也使用同一语言。先定设计，再实施。
 - 核心交互契约不变。原生表单与 `csrfmiddlewaretoken`、现有字段名和 `GET/POST`、安全 `next`、`equipment` 筛选、`date`、`status`、`start_at` / `end_at`、`reason`、回链及权限门槛都须保留。放弃不发写请求，提交未知不可自动重试。不要用预取、后台自动请求或 UI 轮询打开可能触发 FR-018 的预约入口。
 
@@ -47,4 +47,4 @@ Story 3.1 验收后开始的独立工作。本次仅盘点当前代码，不修�
 | `reservations/test_admin_reservations.py`、`test_admin_approval.py`、`test_admin_rejection.py`、`test_admin_cancellation.py` | 管理列表、筛选与回链、真实历史、两类状态、操作资格、POST 和原因、已提交/不可用/回滚/未知、权限负例。 |
 | [Story 2.5 W01 的浏览器适配层](../_bmad-output/implementation-artifacts/story-2-5-review-support/capture-story-2-5-browser.mjs)及[Story 3.1 驱动](../_bmad-output/implementation-artifacts/story-3-1-formal-browser-drive.mjs) | 现有选择器依赖 `main`、`dt/dd`、`tbody tr`、设备编号/业务角色标签、无表单的只读页、有关动作的准确 `href` 等。若视觉重构必须改变结构，显式同步活跃断言，不改历史原件，不削弱任一语义断言。旧正式脚本只作契约参考，项目验证用隔离环境。 |
 
-下一会话交付标准是先覆盖上表全量，浏览器核对桌面和窄屏、键盘焦点、错误与未知结果、表格长内容、三角色完整路径，再跑最终集成。现有 171/0/1、45/45、50/50 是本 Story 封存基线，不是 UI 后新结果。本轮不实施这些变更、不跑新测试。仍保留 NFR-002 教师持有效 CSRF 直达拒绝补证及 NFR-001 最终版本核验。第二台 Windows、实验 A 交付分析、真实 Sprint 2 回顾、根 `retrospective.md`、最终 AI 使用声明与约 10 分钟录屏按[交付清单](final-acceptance-prep.md)续办。截止 2026-12-02。
+下一会话交付标准是先覆盖上表全量，浏览器核对桌面和窄屏、键盘焦点、错误与未知结果、表格长内容、三角色完整路径，再跑最终集成。现有 171/0/1、45/45、50/50 是本 Story 封存基线，不是 UI 后新结果。本轮不实施这些变更、不跑新测试。仍保留 NFR-002 教师持有效 CSRF 直达拒绝补证及 NFR-001 最终版本核验。环境配置、启动与使用以 [README](../README.md#windows-本地运行) 为准。实验 A 交付分析、真实 Sprint 2 回顾、根 `retrospective.md`、最终 AI 使用声明与约 10 分钟录屏按[交付清单](final-acceptance-prep.md)续办。截止 2026-12-02。

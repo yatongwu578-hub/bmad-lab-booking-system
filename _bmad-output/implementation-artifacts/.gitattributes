@@ -25,3 +25,21 @@ story-2-8-sandbox-preflight/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-a
 
 # Keep Story 3.1 isolated run archives byte-exact across Windows checkouts.
 story-3-1-run-*/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+
+# Preserve the selected, hashed 69321fd final-delivery evidence and verifier bytes.
+/final-acceptance-reuse.receipt.json -text whitespace=cr-at-eol
+/nfr002-closeout-reconciliation.receipt.json -text whitespace=cr-at-eol
+/check-final-acceptance-reuse.py -text whitespace=cr-at-eol
+/final-acceptance-head.py -text whitespace=cr-at-eol
+/final-acceptance-probe.py -text whitespace=cr-at-eol
+/reconcile-nfr002-closeout.py -text whitespace=cr-at-eol
+/run-final-acceptance-isolated.ps1 -text whitespace=cr-at-eol
+/run-nfr002-closeout.ps1 -text whitespace=cr-at-eol
+/verify-nfr002-closeout.py -text whitespace=cr-at-eol
+/verify-nfr002-closeout-initial-frozen.py -text whitespace=cr-at-eol
+/verify-nfr002-closeout-supplement-frozen.py -text whitespace=cr-at-eol
+/final-acceptance-run-20261201-160127-239-b1936def95fb466dbe0ca47c02bbfcbd/** -text whitespace=cr-at-eol
+/final-acceptance-head-20261201-160935-994-f92a5afebd0041e8be0cf06307c59a57/** -text whitespace=cr-at-eol
+/nfr002-closeout-run-20261201-162136-582-2e5f49567b6c4477ad5e2635b027b6bc/** -text whitespace=cr-at-eol
+/nfr002-closeout-run-20261201-162757-583-ed02a3326e0a4d59b317e3683e1ea074/** -text whitespace=cr-at-eol
+/nfr002-closeout-run-20261201-163546-478-8f1ae858feda470baa264b125f616a5c/** -text whitespace=cr-at-eol

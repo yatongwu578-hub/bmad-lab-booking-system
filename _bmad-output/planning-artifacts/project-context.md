@@ -34,7 +34,7 @@ review_status: 负责人已人工审核最终检查结果并正式批准Finalize
 | 页面 | Django Templates、HTML/CSS、必要JavaScript | 同源服务端页面，不增加React/Vue或前端构建平台 |
 | 架构与运行 | 分层模块化单体；Windows、venv、本机PostgreSQL、runserver | runserver仅限开发和本机演示；不是已验证的生产部署 |
 
-技术栈依据 ADR-001／007／008 及 Architecture 第 3 节。本机为 Windows 11 专业版 25H2、64 位。安装来源、检查命令及数据库待办见 [Sprint 1 环境准备记录](../../docs/team/sprint-1-environment-preparation.md)，已核验的 Python 包补丁见 [requirements.txt](../../requirements.txt)。第二台机器复现待验证。
+技术栈依据 ADR-001／007／008 及 Architecture 第 3 节。本机为 Windows 11 专业版 25H2、64 位。安装来源、检查命令及数据库待办见 [Sprint 1 环境准备记录](../../docs/team/sprint-1-environment-preparation.md)，已核验的 Python 包补丁见 [requirements.txt](../../requirements.txt)。现行配置、启动与使用统一见 [README](../../README.md#windows-本地运行)。
 
 ## 3. 具体开发约束
 
@@ -43,8 +43,8 @@ review_status: 负责人已人工审核最终检查结果并正式批准Finalize
 ### PC-001 本地部署边界
 
 - **禁止／必须：** 不引入Docker、云端必需服务、Redis、Celery、消息队列、微服务或独立前端；采用Windows本地venv、Django模板和本机PostgreSQL，runserver仅用于开发演示。
-- **依据与理由：** ADR-001/AD-1、Architecture第3节；三人课程项目优先控制部署和集成成本，并满足评审机器按README启动的要求。
-- **检查：** 核对依赖、配置及启动说明；后续在另一台Windows机器按README安装、迁移、初始化并启动，保存完整版本与实际输出。当前未验证。
+- **依据与理由：** ADR-001/AD-1、Architecture第3节；三人课程项目优先控制部署和集成成本，并满足按 [README](../../README.md#windows-本地运行) 配置和启动的课程要求。
+- **检查：** 核对依赖、配置及启动说明；按 [README](../../README.md#windows-本地运行) 准备本地环境，首次配置与日常启动分开。执行时保留实际版本与输出。
 
 ### PC-002 真实PostgreSQL及测试隔离
 
@@ -136,7 +136,7 @@ review_status: 负责人已人工审核最终检查结果并正式批准Finalize
 | --- | --- | --- |
 | R-01 模块与角色 | 负责人批准 `accounts.User` 与唯一业务角色字段，见[决策日志 D-015](../../decision-log.md#d-015-2026-11-21-负责人批准-r-01-自定义账号模型) | 按 PC-008 实现，首次迁移前核对模型依赖，随后验证必填角色、预置账号与业务权限 |
 | R-02 查询候选 | 本次负责人有条件接受；PC-005保留完整条件 | Story验收须覆盖初始待审核候选不遗漏、已结束收尾、先授权、锁后重读、范围声明、并发新增下次可见及提交独立冲突重检；尚未实现验证，不承诺全局快照，不增加分页 |
-| R-03 环境与初始化 | 负责人批准环境方案，独立 17.12 集群与项目库已初始化，连接及隔离已验证。见 [Sprint 1 环境准备记录](../../docs/team/sprint-1-environment-preparation.md#r-03-批准后执行记录) | 应用迁移和预置账号写入按各自节点确认。保存迁移、初始化与第二台机器复现证据，初始化保留已有密码、角色及历史 |
+| R-03 环境与初始化 | 负责人批准环境方案，独立 17.12 集群与项目库已初始化，连接及隔离已验证。见 [Sprint 1 环境准备记录](../../docs/team/sprint-1-environment-preparation.md#r-03-批准后执行记录) | 应用迁移和预置账号写入按各自节点确认。按 [README](../../README.md#windows-本地运行) 核对迁移、初始化和启动步骤；已有环境启动不覆盖密码、角色或历史 |
 | R-04 历史设计 | 继承D-012及ADR-006，不重复决策 | 数据模型实现前选定可靠关联和数据库约束机制；实现后真实验证PC-009/014的关联完整性、原子性、重复失效及回滚，尚无结果 |
 | R-05 Admin入口 | 本次负责人接受首版不挂载Admin URL；PC-008执行 | 实现后核对路由清单、无业务直写旁路及专用页面权限；初始化创建预置账号，不增加账号管理 |
 

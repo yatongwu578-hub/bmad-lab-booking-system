@@ -5,7 +5,7 @@
 | FR | ADR | Story／AC 证据入口 | 具体 Test／运行断言 |
 | --- | --- | --- | --- |
 | FR-001 预置账号登录 | 001、002 | 1.1 [AC 与负责人验收](team/story-1-1-review-disposition.md) | [accounts/tests.py](../accounts/tests.py) 三角色有效、错误凭据、无效会话、拒绝注册路径与账号完整性。 |
-| FR-002 服务端权限 | 002、005 | 各 Story 相关权限 AC，[统一去重权限矩阵](nfr-002-permission-matrix.md) | 既有发起者、对象归属、授权前无读写、锁后撤权与合法对照；项目级尚有一项明示缺口。 |
+| FR-002 服务端权限 | 002、005 | 各 Story 相关权限 AC，[权限逐例台账](final-nfr-002-case-ledger-69321fd.md) | 既有发起者、对象归属、授权前无读写、锁后撤权与合法对照；项目级核验为 175/175，历史复用与收尾实测分列。 |
 | FR-003 设备列表详情 | 001、002 | 1.3 [AC-1～6](../_bmad-output/implementation-artifacts/story-1-3-final-acceptance.md)，3.1 AC-7 | [equipment/tests.py](../equipment/tests.py) 三状态及字段、角色与可选 Chrome，3.1 保持普通设备视图。 |
 | FR-004 日期占用 | 003、005、007 | 2.2 [AC-1～8](../_bmad-output/implementation-artifacts/story-2-2-final-acceptance.md)，3.1 AC-7/8 | [test_occupancy.py](../reservations/test_occupancy.py) 当日、相邻、无申请者信息、已结束待审收尾及锁序；3.1 两序和固定候选。 |
 | FR-005 提交申请 | 002、003、004 | 2.1 [正式验收](../_bmad-output/implementation-artifacts/story-2-1-final-acceptance.md)，3.1 AC-5/7 | [reservations/tests.py](../reservations/tests.py) 201 关联本人及占用、非法拒绝，3.1 不可用先后与恢复。 |
@@ -23,8 +23,11 @@
 | FR-017 维修停用恢复 | 003、006 | 3.1 [AC-1～8／T-01～04](../_bmad-output/implementation-artifacts/story-3-1-independent-run-result.md) · [最终验收](../_bmad-output/implementation-artifacts/story-3-1-final-acceptance.md) | 45 个真实隔离探针及 Django 用例证明状态/历史原子、禁后续申请或批准、保留原预约、人工处置、恢复不复活。正式范围仅为权限及受守卫的页面取证，不执行业务变更。 |
 | FR-018 按需失效 | 003～008 | 2.1～2.8 的各入口相应 AC，3.1 AC-4/6～8 | [2.1](../_bmad-output/implementation-artifacts/story-2-1-final-acceptance.md)、[2.2](../_bmad-output/implementation-artifacts/story-2-2-final-acceptance.md)、[2.3](../_bmad-output/implementation-artifacts/story-2-3-final-acceptance.md)、[2.5](../_bmad-output/implementation-artifacts/story-2-5-final-acceptance.md) 及后续竞争，受控等点、真实跨界、未授权不失效、历史不重复。 |
 
-**可抽查的两条完整链。** FR-017 → ADR-003/006 → 3.1 AC-5/6/7 → 独立批 `submit/approve-*status-first`、反向及恢复用例。FR-018 → ADR-004/005/006 → 2.2 AC-2/7、2.8 AC-4/8、3.1 AC-6/7/8 → `*-frozen-candidates`、`real-start-*`、预约回滚与系统历史原件。
+**可抽查的两条完整链。**
+
+- [PRD FR-017](../_bmad-output/planning-artifacts/PRD.md) → [ADR-003/006](../_bmad-output/planning-artifacts/architecture.md) → [3.1 AC-5/6/7](../_bmad-output/implementation-artifacts/story-3-1-checkpoint-1.md) → [设备状态自动化测试](../equipment/test_equipment_status.py)及[独立批原始 JSONL](../_bmad-output/implementation-artifacts/story-3-1-run-20261130-170421-398-139772ea01dd433dbd36c6d2a958d00e/probe.jsonl)的 `submit-maintenance-status-first`、`approve-disabled-status-first`、反向与恢复用例。
+- [PRD FR-018](../_bmad-output/planning-artifacts/PRD.md) → [ADR-004/005/006](../_bmad-output/planning-artifacts/architecture.md) → [2.2 AC-2/7](../_bmad-output/implementation-artifacts/story-2-2-final-acceptance.md)、[2.8 AC-4/8](../_bmad-output/implementation-artifacts/story-2-8-final-acceptance.md)、[3.1 AC-6/7/8](../_bmad-output/implementation-artifacts/story-3-1-checkpoint-1.md) → [占用自动化测试](../reservations/test_occupancy.py)、[2.8 独立原件](../_bmad-output/implementation-artifacts/story-2-8-run-20261128-220430-872/probe.jsonl)及[3.1 独立原件](../_bmad-output/implementation-artifacts/story-3-1-run-20261130-170421-398-139772ea01dd433dbd36c6d2a958d00e/probe.jsonl)的 `*-frozen-candidates`、`real-start-*`、回滚与历史案例。
 
 **NFR-001 达到正式技术阈值。** [标准原档](../_bmad-output/implementation-artifacts/story-2-1-recheck-2ee949f8d8014388a2d9792c86a4978c/story-2-1-run-20261126-173610-155-37026c15/nfr001-standard.jsonl) 各轮实际 20 个独立连接，10/10 每轮 1 成功、19 明确冲突、1 条有效待审，零无应答，夹具清理。现版未修改申请竞争核心。T-01/T-02 补充由 2.4、2.6/2.7、2.8、3.1 的隔离原件支持，真锁等待、等待后跨开始/结束、先判定后跨界提交分别验证，精确等点来自受控时间，不计入标准组。不证明响应时间；不因 NFR-001 达标就提前关 Story 或整体验收。
 
-**项目级 NFR 验收仍开放。** NFR-001 历史 20×10 证据待绑定最终 UI 后交付版本。NFR-002 的 Story 3.1 权限拒绝原始证据为 50/50，不当作项目总分母。[项目去重矩阵](nfr-002-permission-matrix.md)继续跟踪教师持有效 CSRF 直达拒绝的缺口。
+**候选技术结论。** NFR-001 历史 20×10 已 [绑定最终 UI 候选](../_bmad-output/implementation-artifacts/final-acceptance-reuse.receipt.json)，未重跑；NFR-002 完成逐例去重，为 **175/175（163 例复用、12 例收尾实测）**。Story 3.1 自身的 50/50 不当作项目总分母。见 [NFR-002 收尾](final-nfr-002-closeout-69321fd.md) 和 [最终验收草稿](final-acceptance-draft-69321fd.md)，技术结论不代替负责人签收。配置、启动与使用参见 [README](../README.md#windows-本地运行)。

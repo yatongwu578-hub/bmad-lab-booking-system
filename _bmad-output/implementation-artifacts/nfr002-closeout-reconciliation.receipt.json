@@ -1,0 +1,118 @@
+{
+  "candidate": "69321fdefe7a109dd15e15f2e7ec9bbdab0bba66",
+  "ledger_rows": 303,
+  "route_count": 19,
+  "category_counts": {
+    "CSRF": {
+      "历史": 20,
+      "本轮": 2,
+      "缺证": 0,
+      "不适用": 0
+    },
+    "会话": {
+      "历史": 32,
+      "本轮": 6,
+      "缺证": 0,
+      "不适用": 0
+    },
+    "凭据": {
+      "历史": 2,
+      "本轮": 0,
+      "缺证": 0,
+      "不适用": 0
+    },
+    "匿名": {
+      "历史": 36,
+      "本轮": 1,
+      "缺证": 0,
+      "不适用": 0
+    },
+    "合法": {
+      "历史": 57,
+      "本轮": 0,
+      "缺证": 0,
+      "不适用": 0
+    },
+    "同形对照": {
+      "历史": 7,
+      "本轮": 0,
+      "缺证": 0,
+      "不适用": 0
+    },
+    "异主": {
+      "历史": 8,
+      "本轮": 0,
+      "缺证": 0,
+      "不适用": 0
+    },
+    "方法": {
+      "历史": 7,
+      "本轮": 0,
+      "缺证": 0,
+      "不适用": 3
+    },
+    "格式": {
+      "历史": 32,
+      "本轮": 0,
+      "缺证": 0,
+      "不适用": 0
+    },
+    "角色": {
+      "历史": 71,
+      "本轮": 3,
+      "缺证": 0,
+      "不适用": 0
+    },
+    "锁后撤权": {
+      "历史": 14,
+      "本轮": 2,
+      "缺证": 0,
+      "不适用": 0
+    }
+  },
+  "missing": [],
+  "final": {
+    "numerator": 175,
+    "denominator": 175,
+    "proportion": 1.0
+  },
+  "input_sha256": {
+    "_bmad-output/implementation-artifacts/ui-run-20261201-001936-406-bd8b8648edfa4af39c251da65d676733/regression.stderr.txt": "333acd7d747b526290302e5e92e818266c90d9051e1a29c15d07e100a2636586",
+    "accounts/tests.py": "8c1410e37d3185f72d0b96298fcd89f2a5d7e3944d881455d2b48b08a3f69885",
+    "_bmad-output/implementation-artifacts/final-acceptance-run-20261201-160127-239-b1936def95fb466dbe0ca47c02bbfcbd/chrome.jsonl": "e4c803bd0160efa8b67c675f13b498444393c5d76481de11e5536595ae2c02df",
+    "equipment/tests.py": "ec61ddd51609a643d33953b6c350a75a8ce57ba7a0f034cc62e0075405c974f1",
+    "equipment/test_edit.py": "ac32ff72770c54289047b24dfb347ce87c512a02674b88b4a8886ccb8a8b1c78",
+    "_bmad-output/implementation-artifacts/story-1-4-remediation-run-20261126-103027-319/raw.txt": "e050acee0261604971c068bdf7ecaccc90716552b12371facb7e8b30364b4c27",
+    "_bmad-output/implementation-artifacts/story-2-1-remediation-run-20261126-205236-052-255e13d05b24/permissions.jsonl": "66bfbf4c3fdf42c6d16faa3dd8d3d9d8543b1136c58afd522ff9ba49172d9c2c",
+    "_bmad-output/implementation-artifacts/story-2-1-remediation-run-20261126-205236-052-255e13d05b24/interleavings.jsonl": "8918b89460cde60916e861b6bdd50a3c7ca0961fa20bee9ea243853a612ba42e",
+    "_bmad-output/implementation-artifacts/story-2-2-review-run-50b9a0bc1f4746b59dae49cc5f2ebe44/story-2-2-run-20261126-232700-557-c6cf7cc2/independent.jsonl": "df364d912567c2a866a57afd51ecd7b1d0f3ca42bad8b09cefbc777b1ea3d0fa",
+    "_bmad-output/implementation-artifacts/story-2-3-independent-run-20261127-114813-950-de7b7f2c/independent.jsonl": "d147ae0fa5dc30f62e4f323d2fdc8ead6b22aba3e98653b0b01fd8a77cb01d60",
+    "_bmad-output/implementation-artifacts/final-acceptance-run-20261201-160127-239-b1936def95fb466dbe0ca47c02bbfcbd/permissions.jsonl": "4e91406d036d5f934e5b047d1ce98751e12d4397d03decf4cf1519b17fcf887d",
+    "_bmad-output/implementation-artifacts/story-2-4-independent-run-20261128-094455/independent.jsonl": "55400168148fe5b935c394e9eb9c175dff4574c2795e160a63fb3aa4746a1d24",
+    "F:/softwork/outputs/story-2-5-isolated-review-20261127-205155-201-532c39d28e5240d286211a51b403131f/story-2-5-run-20261127-205155-298-776c5f4004c44734b4b250578a781884/independent.jsonl": "c42594a45beacd20516f92d7296b3c1813fa676eaaee1f1d9b31f115b3080855",
+    "F:/softwork/outputs/experiment-a-preparation-10c193e/r1-native-R1-A-attempt-20261128-062026-894-fd8ab713/independent-db-supplement-04/postgres-cases.jsonl": "5b4c491e4dd031ef73433f654e5ea3714b591df46e7a761e1ce25e95e49356f1",
+    "F:/softwork/experiment-a-y-10c193e/y-r1-remediation-20261128-182508-908/postgres-cases.jsonl": "67fd97ffcea745878778e4524720beb91c3f2abddf20e6708a0300ec1614b621",
+    "reservations/test_admin_rejection.py": "88aa3257ff13676fbd3a23e9ebd29d3ec60996e7516c32ce8d05e1bc2044380a",
+    "_bmad-output/implementation-artifacts/story-2-8-run-20261128-234855-694/probe.jsonl": "73af3c96e2ef6300efce4a6a78d4713a20fcf8cc7762c448515fff5ef59a8192",
+    "_bmad-output/implementation-artifacts/story-3-1-run-20261130-170421-398-139772ea01dd433dbd36c6d2a958d00e/probe.jsonl": "ac58584c116a1ce8e48d15192c7210dbeb796c7010cf88590b9b62e527a9ab1f",
+    "_bmad-output/implementation-artifacts/final-acceptance-head-20261201-160935-994-f92a5afebd0041e8be0cf06307c59a57/head.jsonl": "e47ea440066216fd26525e76057df301bc54346a66d9ba45c235ed09fd19b9d2",
+    "_bmad-output/implementation-artifacts/nfr002-closeout-run-20261201-162136-582-2e5f49567b6c4477ad5e2635b027b6bc/archive.sha256": "2e615dd6f120ea4d754d811b0cb36889432715f63b52b9078b614f49a2108459",
+    "_bmad-output/implementation-artifacts/nfr002-closeout-run-20261201-162136-582-2e5f49567b6c4477ad5e2635b027b6bc/probe.receipt.json": "7dbe103cb623b60c670da8253caa8dbcc594b9a2f4f1c049e0aa800583574dc5",
+    "_bmad-output/implementation-artifacts/nfr002-closeout-run-20261201-162136-582-2e5f49567b6c4477ad5e2635b027b6bc/cases.jsonl": "24c8c2eb3611122254cc86dd168faeabc805b4162f3f25e6e37a4365d4d4c579",
+    "_bmad-output/implementation-artifacts/nfr002-closeout-run-20261201-162757-583-ed02a3326e0a4d59b317e3683e1ea074/archive.sha256": "ea3b9c8feac44f1ee2a6ef31a5197fbf649f0507e2f8a8da4eca1bb42c167cde",
+    "_bmad-output/implementation-artifacts/nfr002-closeout-run-20261201-162757-583-ed02a3326e0a4d59b317e3683e1ea074/probe.receipt.json": "7dbe103cb623b60c670da8253caa8dbcc594b9a2f4f1c049e0aa800583574dc5",
+    "_bmad-output/implementation-artifacts/nfr002-closeout-run-20261201-162757-583-ed02a3326e0a4d59b317e3683e1ea074/cases.jsonl": "1aa8f812e9787ca8e4f787c57e2ca71c359d6fd30bb275f6c9dcdf141f971e5a",
+    "_bmad-output/implementation-artifacts/nfr002-closeout-run-20261201-163546-478-8f1ae858feda470baa264b125f616a5c/archive.sha256": "d3eb2127bcba3b5a5f77ffd50916c663a77122045d7071d5daad569ffcf61576",
+    "_bmad-output/implementation-artifacts/nfr002-closeout-run-20261201-163546-478-8f1ae858feda470baa264b125f616a5c/probe.receipt.json": "7dbe103cb623b60c670da8253caa8dbcc594b9a2f4f1c049e0aa800583574dc5",
+    "_bmad-output/implementation-artifacts/nfr002-closeout-run-20261201-163546-478-8f1ae858feda470baa264b125f616a5c/cases.jsonl": "535b5c19cab5ec289f0bfdf9ccfb8276cb6e53a54e3be814f2c57e3267217114",
+    "_bmad-output/implementation-artifacts/ui-review-fixes-20261201-145421-839-9b0d0db5dd0a41129915833cd57a626f/chrome.jsonl": "b4b1abb6c8de482e8bb4f4417c92f9fa10167c20b21a1d414ed9203c5229467a"
+  },
+  "dedup_examples": {
+    "story31_existing_filter_vs_story25": "existing filter per actor uses Story 2.5",
+    "story31_regular_students": "second active student merged, explicit flagged student retained",
+    "teacher_foreign_detail": "matching candidate HTTP denial supersedes older history, missing stays control",
+    "story21_old_result_wait": "superseded by LockRead because Story 2.3 changed result query implementation",
+    "story27_anonymous": "matching candidate HTTP denial, not counted twice with older Django",
+    "guards_and_positive": "separate from authorization denominator"
+  }
+}

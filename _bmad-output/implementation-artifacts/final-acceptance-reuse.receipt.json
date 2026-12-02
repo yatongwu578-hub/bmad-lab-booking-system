@@ -1,0 +1,342 @@
+{
+  "candidate": "69321fdefe7a109dd15e15f2e7ec9bbdab0bba66",
+  "standard_group": {
+    "archive_source": "_bmad-output/implementation-artifacts/story-2-1-recheck-2ee949f8d8014388a2d9792c86a4978c/story-2-1-run-20261126-173610-155-37026c15/nfr001-standard.jsonl",
+    "archive_sha256": "3364EDF809D5F11C2E865C6608636C6A80FA16736D16C74CA4E1C759D9A7AEC1",
+    "manifest_sha256": "B0DA21E2B06806981243A0BA4FA3B0DCEF5C7702E115F07E18D62E0048B815D6",
+    "representative_commit": "930d3cb1c6ce02a934a93295b850c9109165dcf1",
+    "matching_blobs": {
+      "reservations/services.py": true,
+      "reservations/models.py": true,
+      "reservations/migrations/0001_initial.py": true,
+      "equipment/services.py": true,
+      "audit/services.py": true,
+      "lab_booking/settings.py": true,
+      "lab_booking/database_config.py": true,
+      "requirements.txt": true
+    },
+    "unchanged_core_nodes": {
+      "reservations/services.py": [
+        "BEIJING",
+        "LOCAL_INPUT",
+        "COMMIT_CANCELLATION_STATES",
+        "ReservationFailed",
+        "ReservationUnknown",
+        "Submission",
+        "require_applicant",
+        "_recheck_applicant",
+        "_decision_time",
+        "_parse_local",
+        "valid_window",
+        "_expire",
+        "_durable_operation",
+        "submit_reservation"
+      ],
+      "equipment/services.py": [
+        "lock_equipment"
+      ],
+      "accounts/policies.py": [
+        "can_reserve",
+        "RESERVATION_ROLES"
+      ],
+      "audit/services.py": [
+        "append_reservation_expiry",
+        "EXPIRY_REASON"
+      ],
+      "reservations/forms.py": [
+        "ReservationForm"
+      ]
+    },
+    "unchanged_db_files": [
+      "reservations/models.py",
+      "reservations/migrations",
+      "equipment/models.py",
+      "equipment/migrations",
+      "audit/models.py",
+      "audit/migrations",
+      "accounts/models.py",
+      "lab_booking/database_config.py",
+      "lab_booking/postgresql",
+      "lab_booking/transactions.py",
+      "requirements.txt"
+    ],
+    "host": "YatongWu",
+    "os": "Windows-11-10.0.26200-SP0",
+    "python": "3.13.17",
+    "database": [
+      "test_lab_booking",
+      "lab_booking_test",
+      "lab_booking_test",
+      "127.0.0.1",
+      5433,
+      "170012",
+      "read committed",
+      false,
+      false
+    ],
+    "cleanup": true,
+    "rounds": [
+      {
+        "round": 1,
+        "responses": {
+          "409": 19,
+          "201": 1
+        },
+        "distinct_backends": 20,
+        "start_offset_min_ns": 237500,
+        "start_offset_max_ns": 4472800,
+        "start_spread_ns": 4235300,
+        "observed_lock_overlaps": 10
+      },
+      {
+        "round": 2,
+        "responses": {
+          "409": 19,
+          "201": 1
+        },
+        "distinct_backends": 20,
+        "start_offset_min_ns": 168100,
+        "start_offset_max_ns": 4957300,
+        "start_spread_ns": 4789200,
+        "observed_lock_overlaps": 9
+      },
+      {
+        "round": 3,
+        "responses": {
+          "409": 19,
+          "201": 1
+        },
+        "distinct_backends": 20,
+        "start_offset_min_ns": 146300,
+        "start_offset_max_ns": 4546200,
+        "start_spread_ns": 4399900,
+        "observed_lock_overlaps": 8
+      },
+      {
+        "round": 4,
+        "responses": {
+          "201": 1,
+          "409": 19
+        },
+        "distinct_backends": 20,
+        "start_offset_min_ns": 196800,
+        "start_offset_max_ns": 4169100,
+        "start_spread_ns": 3972300,
+        "observed_lock_overlaps": 7
+      },
+      {
+        "round": 5,
+        "responses": {
+          "409": 19,
+          "201": 1
+        },
+        "distinct_backends": 20,
+        "start_offset_min_ns": 160100,
+        "start_offset_max_ns": 3882400,
+        "start_spread_ns": 3722300,
+        "observed_lock_overlaps": 7
+      },
+      {
+        "round": 6,
+        "responses": {
+          "409": 19,
+          "201": 1
+        },
+        "distinct_backends": 20,
+        "start_offset_min_ns": 178400,
+        "start_offset_max_ns": 4507000,
+        "start_spread_ns": 4328600,
+        "observed_lock_overlaps": 9
+      },
+      {
+        "round": 7,
+        "responses": {
+          "409": 19,
+          "201": 1
+        },
+        "distinct_backends": 20,
+        "start_offset_min_ns": 161200,
+        "start_offset_max_ns": 4238900,
+        "start_spread_ns": 4077700,
+        "observed_lock_overlaps": 4
+      },
+      {
+        "round": 8,
+        "responses": {
+          "409": 19,
+          "201": 1
+        },
+        "distinct_backends": 20,
+        "start_offset_min_ns": 154200,
+        "start_offset_max_ns": 3662300,
+        "start_spread_ns": 3508100,
+        "observed_lock_overlaps": 10
+      },
+      {
+        "round": 9,
+        "responses": {
+          "409": 19,
+          "201": 1
+        },
+        "distinct_backends": 20,
+        "start_offset_min_ns": 191300,
+        "start_offset_max_ns": 3791300,
+        "start_spread_ns": 3600000,
+        "observed_lock_overlaps": 8
+      },
+      {
+        "round": 10,
+        "responses": {
+          "409": 19,
+          "201": 1
+        },
+        "distinct_backends": 20,
+        "start_offset_min_ns": 201100,
+        "start_offset_max_ns": 3857500,
+        "start_spread_ns": 3656400,
+        "observed_lock_overlaps": 8
+      }
+    ]
+  },
+  "later_boundary_batches": [
+    {
+      "path": "_bmad-output/implementation-artifacts/story-2-8-run-20261128-234855-694",
+      "members": 35,
+      "sha256": "6A7D9F1332B8FF35AD2F90A4552A16386F83A3A3611092E7A855D203AB417001",
+      "representative_commit": "850d5fee8cbbfbdd72b11af84da187622b219c40",
+      "core_manifest_matches": [
+        "audit/services.py",
+        "reservations/services.py",
+        "lab_booking/settings.py",
+        "lab_booking/database_config.py"
+      ],
+      "cases": [
+        "permissions",
+        "invalid-requests",
+        "revoke-role",
+        "revoke-active",
+        "cancel-cancel-first",
+        "approve-other-first",
+        "reject-other-first",
+        "submit-other-first",
+        "admin-detail-other-first",
+        "own-detail-other-first",
+        "admin-detail-other-first-due",
+        "own-detail-other-first-due",
+        "approve-cancel-first",
+        "reject-cancel-first",
+        "submit-cancel-first",
+        "admin-detail-cancel-first",
+        "own-detail-cancel-first",
+        "admin-detail-cancel-first-due",
+        "own-detail-cancel-first-due",
+        "wait-crosses-pending",
+        "commit-crosses-pending",
+        "wait-crosses-approved",
+        "commit-crosses-approved",
+        "approve-first-wait-crosses-end",
+        "cancel-status",
+        "cancel-F1-history",
+        "cancel-F2",
+        "cancel-F3",
+        "cancel-F4",
+        "expire-status",
+        "expire-F1-history",
+        "expire-F2",
+        "expire-F3",
+        "expire-F4",
+        "owner-cancel-admin-first",
+        "owner-cancel-owner-first"
+      ],
+      "native_probe_exit": 0,
+      "cleanup": true
+    },
+    {
+      "path": "_bmad-output/implementation-artifacts/story-3-1-run-20261130-170421-398-139772ea01dd433dbd36c6d2a958d00e",
+      "members": 44,
+      "sha256": "8E013FE0634E84786B92285A7A47A07909277F662CE0C9D3487D88C875F611BA",
+      "representative_commit": "49f0b94b236a70073e20e5fe10f883ed6e11f62c",
+      "core_manifest_matches": [
+        "audit/services.py",
+        "equipment/services.py",
+        "reservations/services.py",
+        "lab_booking/settings.py",
+        "lab_booking/database_config.py"
+      ],
+      "cases": [
+        "history-and-access",
+        "status-same",
+        "edit-status-first",
+        "submit-maintenance-status-first",
+        "approve-maintenance-status-first",
+        "reject-maintenance-status-first",
+        "owner-cancel-maintenance-status-first",
+        "admin-cancel-maintenance-status-first",
+        "own-list-maintenance-status-first",
+        "admin-list-maintenance-status-first",
+        "occupancy-maintenance-status-first",
+        "submit-disabled-status-first",
+        "approve-disabled-status-first",
+        "admin-cancel-disabled-status-first",
+        "wait-revoke-active",
+        "status-different",
+        "edit-basic-first",
+        "submit-maintenance-booking-first",
+        "approve-maintenance-booking-first",
+        "reject-maintenance-booking-first",
+        "owner-cancel-maintenance-booking-first",
+        "admin-cancel-maintenance-booking-first",
+        "own-list-maintenance-booking-first",
+        "admin-list-maintenance-booking-first",
+        "occupancy-maintenance-booking-first",
+        "submit-disabled-booking-first",
+        "approve-disabled-booking-first",
+        "admin-cancel-disabled-booking-first",
+        "wait-revoke-role",
+        "own-list-frozen-candidates",
+        "admin-list-frozen-candidates",
+        "occupancy-frozen-candidates",
+        "own-list-no-pending",
+        "admin-list-no-pending",
+        "occupancy-no-pending",
+        "real-start-status-first",
+        "real-start-booking-first",
+        "real-end-status-first",
+        "real-end-booking-first",
+        "fault-status-write",
+        "fault-F1-history",
+        "fault-F2",
+        "fault-F3",
+        "fault-F4",
+        "client-only-disconnect"
+      ],
+      "native_probe_exit": 0,
+      "cleanup": true
+    }
+  ],
+  "ui_batches": [
+    {
+      "path": "_bmad-output/implementation-artifacts/ui-run-20261201-001936-406-bd8b8648edfa4af39c251da65d676733",
+      "members": 65,
+      "sha256": "95F6F20E6C3C837B12DF0E9BB5F0C0D3E409B4B45833D6B12D1F901DE4634484",
+      "source_count": 115,
+      "different_from_candidate_worktree": [
+        "_bmad-output/implementation-artifacts/run-ui-isolated.ps1",
+        "accounts/templates/accounts/login.html",
+        "accounts/templates/ui/_styles.html",
+        "equipment/templates/equipment/detail.html",
+        "reservations/management/commands/verify_ui.py",
+        "reservations/templates/reservations/admin_detail.html",
+        "reservations/templates/reservations/admin_list.html",
+        "reservations/templates/reservations/list.html"
+      ]
+    },
+    {
+      "path": "_bmad-output/implementation-artifacts/ui-review-fixes-20261201-145421-839-9b0d0db5dd0a41129915833cd57a626f",
+      "members": 36,
+      "sha256": "D58779EDB72D66678422EBDC31B28266AC11421B4EE4228E416B6108969DC343",
+      "source_count": 115,
+      "different_from_candidate_worktree": []
+    }
+  ]
+}

@@ -11,10 +11,11 @@
 
 ## 收尾顺序
 
-1. [全系统 UI 优化](ui-optimization-handoff.md)已于 2026-12-01 通过负责人最终人工验收，仅限 UI。独立复核的三项阻塞关闭，两项 P3 非阻塞延期。仍须在最终发布候选提交上单独做项目集成验证，保留真实桌面与移动尺寸和三角色路径证据。Story 3.1 正式冒烟已经完成，原机不重放授权或正式冒烟。 [UI 最终验收与证据](../_bmad-output/implementation-artifacts/ui-independent-review-handoff.md)
-2. [FR/ADR/Story/AC/Test](project-traceability.md) 已整理 18 条及两条可抽查链。NFR-001 历史技术证据达标，须对最终版本核对核心实现、依赖、环境和测试口径，发现实质差异再决定必要补测。按 [NFR-002 去重矩阵](nfr-002-permission-matrix.md) 补教师持有效 CSRF 直达拒绝的原证，并在项目级登记主键口径和三重断言，不累加各 Story 分母。仅用隔离库。
-3. 第二台 Windows 按 README 与 [环境准备](team/sprint-1-environment-preparation.md) 从将交付的同一 Git 版本准备独立两库/三角色、固定 Python 3.13.17、PostgreSQL 17.12/5433 和 requirements 锁定依赖。创建本机专有演示账号及受保护凭据，不能复制正式账号、密码、原预约库或已激活虚拟环境。先校验实际角色、19 条迁移与已有列权基准，再按各已验收 Story 权限记录补复现机差集，包含 3.1 的两列。原机绝不能据此重放初始授权。保留机器/版本、提交 SHA、各阶段退出、启动、三角色及一条备妥演示样本的安全最小导航证据。不要求在第二台重跑 20×10。
-4. 负责人以真实回执决定 Sprint 2 及项目最终验收。基于已封账原件补齐实验 A 报告三问及局限，不重算五项度量。完成根目录 [复盘](../retrospective.md) 的团队实际发言、实绩、行动所有者与结果，不把本文准备视为回顾已发生。更新最终 AI 使用声明。录制约 10 分钟演示，覆盖运行、风险分支、两次迭代、真实人类取舍、实验 A 指标和局限，不录密钥、Cookie 或真实个人数据。保留开放延期。将脱敏摘要和录屏入口纳入同一仓库，经负责人授权提交推送，最终只交唯一 GitHub 项目链接。**截止 2026-12-02**。
+1. [全系统 UI 优化](ui-optimization-handoff.md) 已于 2026-12-01 通过负责人最终人工验收，仅限 UI。三项独立复核阻塞关闭，两项 P3 非阻塞延期。发布候选已完成本机桌面和移动尺寸三角色集成验证。原机不重放历史正式授权或正式冒烟。 [UI 验收证据](../_bmad-output/implementation-artifacts/ui-independent-review-handoff.md) · [本机集成报告](final-integration-and-nfr-evidence-69321fd.md)
+2. [FR/ADR/Story/AC/Test](project-traceability.md) 可追溯 18 条 FR。NFR-001 历史 20×10 与相关核心源码已绑定；NFR-002 逐例去重后 175/175，163 例复用，12 例收尾实测。三项技术结论不替代负责人决定。 [最终验收草稿](final-acceptance-draft-69321fd.md) · [权限逐例台账](final-nfr-002-case-ledger-69321fd.md)
+3. [README](../README.md#windows-本地运行) 提供新环境从克隆到三角色操作及已有环境启动的路径。演示使用本机合成数据，覆盖运行、风险分支、两次迭代、真实人类取舍，以及实验 A 指标和局限，不录密钥、Cookie 或个人信息。不把操作说明当成实测记录。
+4. 负责人核对交付版本及待入库脚本、文档和证据。现工作树 README 引用的 `docs/setup-windows.ps1` 不在已测 `69321fd` 的 Git 树中。以 README 为唯一启动入口，从干净克隆实际核对交付版首次配置、启动及三角色关键流程，留脱敏回执。已有原机批次和本轮静态核对均不算作该路径的新结果。
+5. 负责人已按 [D-070](../decision-log.md#d-070-2026-12-01-负责人确认-sprint-2-整体验收通过) 确认 Sprint 2 整体验收通过。全项目验收仍待负责人另作决定。实验 A 依据封账原件，不重算五项度量。根目录 [复盘](../retrospective.md#三名成员统一确认与历史反馈) 已于 2026-12-01 获三名组员统一确认并定稿，未新增认领行动，不代替验收。保留开放延期及 AI 使用声明，将脱敏证据和真实约十分钟录屏入口纳入同一仓库。最终只交唯一 GitHub 项目链接。**截止 2026-12-02**，具体时刻及提交入口待负责人核实。
 
 ## 课程第 20～39 页适用性核对
 
@@ -26,8 +27,8 @@
 | 25、26 | 3 Epic、13 Story、103 条编号 AC 是正式规划的可验收拆分；8 条 ADR 含被否决备选及理由，project-context 14 条具体规则。保留实施就绪 CONCERNS 和负责人继续的实际决定，不改写为无顾虑。 |
 | 27、28 | 两轮真实 Story 状态、独立评审、自测/独立/正式回执分开。3.1 有实施、送审、独立接受及正式恢复链，不把完成状态当作回顾已经举行。28 原页无法直接确认。 |
 | 29、30、34 | [实验 A 五项度量、三问及局限](team/experiment-a-implementation-evidence.md) 已按原 C 封账，保留真实快照和上下文偏差。30 原页无法直接确认。 |
-| 31～33 | 三人真实分工、选题、十类产物。软件原机已有业务证据，第二台复现和完整录屏尚待。根目录 README、decision-log 与 retrospective 均在。 |
+| 31～33 | 三人真实分工、选题、十类产物。软件有本机业务证据，完整录屏以实际交付为准。根目录 README、decision-log 与 retrospective 均在。 |
 | 35、38 | 11-05 最新通知取消实验 B 与教师分阶段验收，不取消内部质量门槛。不虚构变更，不给旧实验评分自分配分数。最后期限按团队转述为 2026-12-02，具体时刻与入口按老师指示。 |
-| 36、37、39 | [D-001～D-067](../decision-log.md) 保存真实人类判断，D-001/003/005/007/017 可直接展示具有实质修改的记录，不等同条目计数即质量合格。FR-017、FR-018 可抽查到原始 Test，README 公开 AI 使用、真实 Git 历史、未完事项及证据局限。 |
+| 36、37、39 | [D-001～D-070](../decision-log.md) 保存真实人类判断，D-001/002/004/005/007 可供抽核实质修改及后验证据，条目计数不代替质量核对。FR-017、FR-018 可抽查到原始 Test，README 公开 AI 使用、真实 Git 历史、未完事项及证据局限。 |
 
 [Sprint 1 已验收及回顾](../_bmad-output/implementation-artifacts/sprint-1-final-acceptance-2026-11-27.md) · [Sprint 计划](../_bmad-output/planning-artifacts/sprint-plan.md) · [Sprint 实况](../_bmad-output/implementation-artifacts/sprint-status.yaml) · [2.8 Git 基线](https://github.com/yatongwu578-hub/bmad-lab-booking-system/commit/850d5fee8cbbfbdd72b11af84da187622b219c40)
