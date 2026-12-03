@@ -117,9 +117,9 @@ if (-not $env:LAB_BOOKING_SECRET_KEY) {
 
 | 成员 | 实际分工与贡献 |
 | --- | --- |
-| 吴亚彤 | 组长和 Codex 主操作者，负责组织、环境与集成、取舍及阶段验收。 [人工决定](decision-log.md) |
-| 罗思婕 | 需求覆盖和业务边界审核，提供 PRD、Epic/Story 和 Sprint 范围意见。 [需求审核](docs/team/round2-requirements-review.md) · [Sprint 业务审核](docs/team/sprint-planning-business-review.md) |
-| 周何馨 | 质量与风险审核，检查架构、并发、权限和实验取证方案。 [架构质量审核](docs/team/m2-architecture-quality-review.md) · [Sprint 质量审核](docs/team/sprint-planning-quality-review.md) |
+| 吴亚彤 | 组长和 Codex 主操作者，负责组织、环境与集成、取舍及阶段验收。|
+| 罗思婕 | 需求覆盖和业务边界审核，提供 PRD、Epic/Story 和 Sprint 范围意见。|
+| 周何馨 | 质量与风险审核，检查架构、并发、权限和实验取证方案。|
 
 ### AI 使用声明
 
