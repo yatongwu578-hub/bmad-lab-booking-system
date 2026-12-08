@@ -4,6 +4,8 @@
 
 学生、教师可以查询设备及占用、提交预约、查看本人结果或取消本人预约。管理员可以维护设备、按设备筛选预约、审核和取消、确认设备状态及查看历史。预约以具体设备和北京时间时段为准，申请成功不等于批准。
 
+[项目说明文档（Word）](readMe.docx)
+
 ## Windows 本地运行
 
 使用 **64 位 Windows、Windows PowerShell 5.1、Python 3.13.17 x64、PostgreSQL 17.12 x64、Git 和浏览器**。准备依赖时需能访问项目所用的 Python 包索引，`Connect` 可选步骤需 `curl.exe`。PostgreSQL 的 `127.0.0.1:5433` 是 [应用连接配置](lab_booking/database_config.py) 固定值，不是历史测试临时端口；README 启动路径使用本机 `127.0.0.1:8000`。依赖锁定于 [requirements.txt](requirements.txt)，包含 Django 5.2.19、psycopg 3.3.9。页面样式随项目交付，不需要 Docker、SQLite、前端构建或公网 CDN。 [工具安装来源及版本依据](docs/team/sprint-1-environment-preparation.md)
@@ -105,7 +107,7 @@ if (-not $env:LAB_BOOKING_SECRET_KEY) {
 
 ## 课程交付与团队
 
-课程要求以 [2026-11-05 通知和课程基线](docs/course-requirements.md) 为准。M1～M4 仅作内部管理，取消阶段性教师验收和实验 B。实验 A 保留。最终提交唯一 GitHub 项目链接，团队转述的截止日期为 2026-12-02。
+课程要求以[老师最新通知和课程基线](docs/course-requirements.md)为准。M1～M4 仅作内部管理，取消阶段性教师验收和实验 B，保留实验 A。两轮 Sprint 属于同一个系统的迭代开发。本作业最终提交唯一 GitHub 项目仓库链接，截止日期为 **2026 年 12 月 12 日**。
 
 | 交付内容 | 入口与实际状态 |
 | --- | --- |

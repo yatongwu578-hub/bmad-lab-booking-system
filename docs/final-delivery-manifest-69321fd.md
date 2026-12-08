@@ -80,8 +80,22 @@ _bmad-output/implementation-artifacts/verify-nfr002-closeout-initial-frozen.py
 _bmad-output/implementation-artifacts/verify-nfr002-closeout-supplement-frozen.py
 ```
 
+## 当前待交付项目
+
+老师确认最终截止日期为 **2026 年 12 月 12 日**。截至本轮整理核对，GitHub `main` 为 `aefd196`。以下文件已在本地准备，本轮未暂存、提交或推送。交付前逐文件核对，不将原始日志或缓存混入提交。
+
+- `readMe.docx`
+- `README.md`
+- `docs/course-requirements.md`
+- `docs/team/experiment-a-implementation-evidence.md`
+- `retrospective.md`
+- `docs/final-acceptance-prep.md`
+- `docs/final-acceptance-draft-69321fd.md`
+- `docs/final-delivery-audit-69321fd.md`
+- `docs/final-delivery-manifest-69321fd.md`
+
 ## 不随本次交付纳入
 
 - 不纳入 Story 1.4 已跟踪日志 `story-1-4-runtime-run-20261126-112028-249/server-stderr.txt` 的当前本机差异。历史提交和本机原件均保留。
 - 不整批添加未跟踪的历史 `story-2-*` 运行文件、首次失败批次、本机 UI 预览与草稿日志、锁文件、环境目录、数据库数据、会话原件或凭据。若确需引用其中的证据，逐文件选择脱敏副本。旧专用启动手册和脚本不纳入，通用入口以 [README](../README.md#windows-本地运行) 为准。
-- 当前未发现约 10 分钟的正式演示录屏文件或已登记的可播放入口。待有真实链接后加入。交付版首次配置与启动也仍缺少实际回执，不用原机 Connect 或候选技术证据替代。负责人保留最终验收决定。 [课程基线](course-requirements.md) · [最终验收草稿](final-acceptance-draft-69321fd.md)
+- 本机已有约 10 分钟录屏候选，正式版本及仓库可播放入口仍待负责人确认。试录与其他剪辑不随交付纳入；确认选片并发布后再登记真实入口。交付版首次配置与启动也仍缺少实际回执，不用原机 Connect 或候选技术证据替代。负责人保留最终验收决定。 [课程基线](course-requirements.md) · [最终验收草稿](final-acceptance-draft-69321fd.md)
