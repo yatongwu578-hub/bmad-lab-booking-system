@@ -8,44 +8,87 @@
 
 ## Windows 本地运行
 
-使用 **64 位 Windows、Windows PowerShell 5.1、Python 3.13.17 x64、PostgreSQL 17.12 x64、Git 和浏览器**。准备依赖时需能访问项目所用的 Python 包索引，`Connect` 可选步骤需 `curl.exe`。PostgreSQL 的 `127.0.0.1:5433` 是 [应用连接配置](lab_booking/database_config.py) 固定值，不是历史测试临时端口；README 启动路径使用本机 `127.0.0.1:8000`。依赖锁定于 [requirements.txt](requirements.txt)，包含 Django 5.2.19、psycopg 3.3.9。页面样式随项目交付，不需要 Docker、SQLite、前端构建或公网 CDN。 [工具安装来源及版本依据](docs/team/sprint-1-environment-preparation.md)
+使用 **64 位 Windows、Windows PowerShell 5.1、Python 3.13.17 x64、PostgreSQL 17.12 x64、Git 和浏览器**。首次配置需要访问 GitHub 和 Python 包索引。可选的 `Connect` 检查使用 `curl.exe`。依赖锁定于 [requirements.txt](requirements.txt)，包含 Django 5.2.19、psycopg 3.3.9。页面样式随项目交付，不需要 Docker、SQLite、前端构建或公网 CDN。
 
 ### 1. 首次配置
 
-在普通 Windows PowerShell 运行。先安装指定 Python 版本，以及提供 `postgres.exe`、`initdb.exe`、`pg_ctl.exe`、`pg_isready.exe`、`psql.exe` 的 PostgreSQL 二进制。可以只解包 PostgreSQL，不需要让安装器在 5433 启动服务。**首次配置只用于新的本地演示环境**。如 5433 或 8000 已有监听，先核对归属。不要停止无关实例，不要在已有库上重跑首次配置。
+**首次配置只用于新的本地演示环境。** 已配置的环境请跳到「2. 已有环境启动」。在同一个普通 Windows PowerShell 窗口按顺序执行以下步骤。
+
+#### 准备工具并检查版本
+
+- 安装 [Python 3.13.17 x64](https://www.python.org/downloads/release/python-31317/) 的 Windows 安装版（保留 `pip`），以及 [Git for Windows](https://git-scm.com/install/windows)。
+- 从 [EDB 官方二进制下载页](https://www.enterprisedb.com/download-postgresql-binaries) 获取 **PostgreSQL 17.12 Windows x86-64**。可以只解压，不需要预先创建数据库或启动服务。解压时保留完整目录结构，包括 `bin`、`lib`、`share`，不要只复制 `bin` 或几个 EXE。如果工具报缺少 `VCRUNTIME140.dll` 等错误，从 [Microsoft Visual C++ Redistributable 官方页](https://learn.microsoft.com/zh-cn/cpp/windows/latest-supported-vc-redist) 安装 **x64** 运行库，再重试版本检查。 [工具安装来源及版本依据](docs/team/sprint-1-environment-preparation.md)
+
+以下使用脚本的默认安装位置。若安装在其他位置，先修改 `$basePython` 为 `python.exe` 的完整路径，修改 `$pgBin` 为 PostgreSQL 的 `bin` 目录（不是安装根目录，也不是 `psql.exe`）。路径有空格时保留引号。
 
 ```powershell
-git clone https://github.com/yatongwu578-hub/bmad-lab-booking-system.git
-if ($LASTEXITCODE -ne 0) { throw '克隆失败，不使用可能已存在的同名目录继续。' }
-Set-Location -LiteralPath '.\bmad-lab-booking-system'
-git rev-parse HEAD
-
-& powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\docs\setup-windows.ps1 -Phase Prepare
-if ($LASTEXITCODE -ne 0) { throw "首次配置退出 $LASTEXITCODE，先核对日志，不继续启动。" }
-
-& powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\docs\setup-windows.ps1 -Phase Serve
+$basePython = Join-Path $env:LOCALAPPDATA 'Programs\Python\Python313\python.exe'
+$pgBin = 'C:\Program Files\PostgreSQL\17\bin'
+$PSVersionTable.PSVersion
+Get-Command git.exe -CommandType Application -ErrorAction Stop | Out-Null
+git --version
+if ($LASTEXITCODE -ne 0) { throw '无法运行 Git，请确认已安装 Git for Windows。' }
+if (-not (Test-Path -LiteralPath $basePython -PathType Leaf)) { throw '找不到 Python，请核对 $basePython。' }
+& $basePython -c 'import struct, sys; assert sys.version_info[:3] == (3, 13, 17) and struct.calcsize(chr(80)) == 8; print(sys.version.split()[0], struct.calcsize(chr(80))*8)'
+if ($LASTEXITCODE -ne 0) { throw '需要 Python 3.13.17 x64，请核对安装路径与版本。' }
+foreach ($pgTool in 'postgres.exe', 'initdb.exe', 'pg_ctl.exe', 'pg_isready.exe', 'psql.exe') {
+    $pgToolPath = Join-Path $pgBin $pgTool
+    if (-not (Test-Path -LiteralPath $pgToolPath -PathType Leaf)) { throw "找不到 $pgTool，请核对 PostgreSQL 的 bin 目录。" }
+    $pgVersion = & $pgToolPath --version
+    if ($LASTEXITCODE -ne 0 -or $pgVersion -notmatch '\(PostgreSQL\) 17\.12\s*$') { throw "$pgTool 无法运行或版本不是 17.12。" }
+    $pgVersion
+}
 ```
 
-脚本默认从当前用户的 `%LOCALAPPDATA%\Programs\Python\Python313\python.exe` 找 Python，从标准安装位置 `C:\Program Files\PostgreSQL\17\bin` 找 PostgreSQL。安装位置不同时，向 Prepare 传入 `-BasePython` 和 `-PgBin`，分别指向你机器上的解释器文件及 PostgreSQL 的 `bin` 目录。Serve 和 Stop 继续使用相同的 `-PgBin`。脚本如提示 `PGHOST`、`PGPORT`、`PGPASSWORD` 等变量冲突，请只在当前专用 PowerShell 移除提示的变量，不覆盖固定连接目标。 [本地配置与启动脚本](docs/setup-windows.ps1)
+首次配置要求 `5433` 和 `8000` 都未被占用。[应用连接配置](lab_booking/database_config.py) 固定使用 `127.0.0.1:5433`，Web 服务使用 `127.0.0.1:8000`。可运行下列命令检查；如有输出，先核对 `OwningProcess`，不要停止无关服务或在已有库上执行 Prepare。
 
-Prepare 按以下顺序执行。它记录阶段与原生命令退出码，失败时停止，不需要去旧 Story 文档逐条重放授权。
+```powershell
+Get-NetTCPConnection -State Listen -ErrorAction Stop | Where-Object { $_.LocalPort -in @(5433, 8000) } | Select-Object LocalAddress, LocalPort, OwningProcess
+```
 
-1. **安装依赖并建库建角色。** 新建项目 `.venv`、独立 SCRAM PostgreSQL 集群和本机凭据，集群只监听环回地址。两库撤销 PUBLIC 的库级权限，三个角色均无集群级特权。
-2. **分别迁移两库。** 按下表核对两次提示中的实际库、登录角色、服务版本和迁移计划，确认后输入对应库名。运行检查、迁移及回读后，每库应有 **19 条迁移记录、12 张公共表**，且无待执行迁移。
-3. **一次性补齐新库最小权限。** 演示库迁移后，由库所有者在一个事务中授予完整的运行权限，再由应用角色独立复核。预期两次出现 `LOCAL_ACL_EXACT`。权限含账号认证、会话、设备新增及编辑、设备状态单列写入、预约读取／创建／状态更新和处理历史读／追加；不授业务表整表写入、历史修改删除、序列权或转授权。 [预约基础 ACL](_bmad-output/implementation-artifacts/story-2-1-targeted-independent-recheck/d041-authorization-reviewed.sql) · [审核历史 ACL](_bmad-output/implementation-artifacts/story-2-5-review-support/story-2-5-w01-grant.sql) · [设备状态两列差集](_bmad-output/implementation-artifacts/story-3-1-formal-acl.sql)
-4. **预置本地演示账号。** 使用迁移角色读取本机新生成的受保护 JSON。预期新增 4、跳过 0；独立测试库不写演示账号或会话。不要拷贝正式凭据、数据库或虚拟环境。
+#### 克隆项目
 
-| 模式 | 库／角色 | 用途 |
+选一个较短、可写的父目录，例如 `D:\LabBooking`。下例默认用当前用户目录下的 `LabBooking`，可将 `$cloneParent` 改为实际可用的目录。长路径设置只写入这份克隆，不影响全局 Git 配置。
+
+```powershell
+$cloneParent = Join-Path $env:USERPROFILE 'LabBooking'
+New-Item -ItemType Directory -Path $cloneParent -Force -ErrorAction Stop | Out-Null
+Set-Location -LiteralPath $cloneParent -ErrorAction Stop
+git clone --config core.longpaths=true --branch main --single-branch https://github.com/yatongwu578-hub/bmad-lab-booking-system.git
+if ($LASTEXITCODE -ne 0) { throw '克隆失败，不使用可能已存在的同名目录继续。' }
+Set-Location -LiteralPath '.\bmad-lab-booking-system' -ErrorAction Stop
+git rev-parse HEAD
+```
+
+#### 初始化数据库并启动
+
+在克隆后的仓库根目录执行 [本地配置与启动脚本](docs/setup-windows.ps1)。Prepare 会安装锁定依赖、新建专用 PostgreSQL 集群和数据库、完成迁移与最小权限检查，并预置演示账号，不必手工执行 SQL。
+
+```powershell
+& powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\docs\setup-windows.ps1 -Phase Prepare -BasePython $basePython -PgBin $pgBin
+if ($LASTEXITCODE -ne 0) { throw "首次配置退出 $LASTEXITCODE，先核对日志，不继续启动。" }
+```
+
+脚本两次提示 `Type … to migrate it` 时，先核对库名、登录角色、服务版本和迁移计划，再输入以下对应库名并回车。
+
+| 提示顺序 | 要输入的库名 | 核对的登录角色 |
 | --- | --- | --- |
-| `migration` | `lab_booking`／`lab_booking_migrator` | 演示库所有者，迁移与预置 |
-| `runtime` | `lab_booking`／`lab_booking_app` | 实际网页登录及操作，只获运行权限 |
-| `test` | `test_lab_booking`／`lab_booking_test` | 预建空隔离库，仅用于独立自动化，不用于启动 Web |
+| 第一次 | `lab_booking` | `lab_booking_migrator`，演示库迁移与账号预置 |
+| 第二次 | `test_lab_booking` | `lab_booking_test`，隔离测试库，不用于启动 Web |
 
-Prepare 的日志在 `%LOCALAPPDATA%\LabBooking\SetupLogs`。本地新凭据、演示账号清单及集群数据在受保护的 `%LOCALAPPDATA%\LabBooking\LocalSetup`，不在仓库内。按用户名在该目录的 `accounts.json` 私下查找口令，不输出或录屏。脚本无法检查端口、发现已有监听或目录、不匹配自己创建的 PostgreSQL 数据目录或进程时会停止。若首次配置中途失败，保留日志并核对当前阶段，不清空路径、不把整套命令直接重放到已部分初始化的库。
+配置成功的预期结果为每库 **19 条迁移记录、12 张 `public` 表**，演示库运行角色 `lab_booking_app` 的权限检查两次显示 `LOCAL_ACL_EXACT`，新增 4 个演示账号，测试库无演示账号和会话。 [预约基础 ACL](_bmad-output/implementation-artifacts/story-2-1-targeted-independent-recheck/d041-authorization-reviewed.sql) · [审核历史 ACL](_bmad-output/implementation-artifacts/story-2-5-review-support/story-2-5-w01-grant.sql) · [设备状态两列差集](_bmad-output/implementation-artifacts/story-3-1-formal-acl.sql)
+
+Prepare 成功后运行 Serve，并保持该窗口开启。在浏览器访问 [本机登录页](http://127.0.0.1:8000/login/)，按「3. 登录和演示路线」验证。
+
+```powershell
+& powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\docs\setup-windows.ps1 -Phase Serve -PgBin $pgBin
+```
+
+若中途失败，查看 `%LOCALAPPDATA%\LabBooking\SetupLogs` 中最新的 Prepare 日志，保留现场，不清空目录或对已部分初始化的库直接重跑。
 
 ### 2. 已有环境启动
 
-**由上述脚本配置的环境**，以后从仓库根目录只运行 Serve。它要求首次配置完成，再核对本机监听、连接、迁移账本和权限。必要时启动自己的 PostgreSQL 集群，不会再建库、迁移、授权或预置。
+**由上述脚本配置的环境**，以后从仓库根目录只运行 Serve。它会核对本机监听、数据库、迁移和权限，必要时只启动自己管理的 PostgreSQL 集群，不会重新初始化。若当时使用非默认 PostgreSQL 路径，仍要传入相同的 `-PgBin`；下例使用默认路径。
 
 ```powershell
 & powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\docs\setup-windows.ps1 -Phase Serve
@@ -66,9 +109,15 @@ if (-not $env:LAB_BOOKING_SECRET_KEY) {
 
 运行服务时保持前台窗口打开。若 8000 已有监听，核对归属，不启动重复进程。重新生成应用密钥后需重新登录。运行只允许 `runtime`，不使用迁移角色、测试库或公网监听。 [启动守卫](accounts/management/commands/runserver.py) · [应用配置](lab_booking/settings.py)
 
-### 3. 实际登录和演示路线
+### 3. 登录和演示路线
 
-打开 [本机登录页](http://127.0.0.1:8000/login/)。可在另一个窗口运行 `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\docs\setup-windows.ps1 -Phase Connect` 核对登录页 HTTP 200。**能打开页面不等于登录成功**。使用本地准备的账号登录，在「我的身份」核对角色。切换角色时先退出或使用独立浏览器会话。
+打开 [本机登录页](http://127.0.0.1:8000/login/)。首次配置生成的账号和口令只保存在本机。把 `%LOCALAPPDATA%\LabBooking\LocalSetup` 粘贴到文件资源管理器地址栏，在 `accounts.json` 中按下表用户名私下查阅口令。已有环境使用自己的演示账号，不需要重跑 Prepare。不要提交、共享或录制口令。
+
+可另开一个 PowerShell 窗口，切换到同一仓库根目录后运行以下命令。**HTTP 200 只代表登录页可访问。** 请分别实际登录，在「我的身份」核对角色。切换角色前先退出，或使用独立浏览器会话。
+
+```powershell
+& powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\docs\setup-windows.ps1 -Phase Connect
+```
 
 | 顺序 | 角色 | 可操作路径 |
 | --- | --- | --- |
@@ -79,15 +128,18 @@ if (-not $env:LAB_BOOKING_SECRET_KEY) {
 
 使用**未来的北京时间整点**，同日、至少一小时、最晚 23:00。以合成数据演示，不显示密码、令牌、会话标识或个人数据。示范时可将「同一时段冲突」「批准保留占用」「拒绝或取消释放占用」与两次 Sprint 的范围、真实人机取舍及实验 A 的方法和局限一起说明。
 
-结束应用用前台 Ctrl+C。仅需停止由本脚本管理的 PostgreSQL 时，应用关闭后运行 `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\docs\setup-windows.ps1 -Phase Stop`；不会删除数据。自动化测试不属于启动步骤。如确需另行测试，使用预迁移且无账号、会话的 `test_lab_booking` 与 `LAB_BOOKING_DB_MODE=test`，不得切换正式或演示库执行。
+在 Serve 窗口按 Ctrl+C 关闭 Web 服务。如需停止由本脚本管理的 PostgreSQL，关闭 Web 后运行 `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\docs\setup-windows.ps1 -Phase Stop`，不会删除数据。非默认 PostgreSQL 安装同样传入 Prepare 使用的 `-PgBin`。自动化测试不属于启动步骤。如确需另行测试，使用预迁移且无账号、会话的 `test_lab_booking` 与 `LAB_BOOKING_DB_MODE=test`，不得切换正式或演示库执行。
 
 ### 常见启动问题
 
 | 现象 | 先检查什么 |
 | --- | --- |
+| 克隆报 `Filename too long` | 在可写的短父目录内用上面的 `--config core.longpaths=true` 命令，选择新的目标目录，不进入检出失败的副本。 |
 | 找不到 Python 或 PostgreSQL，或版本校验失败 | 检查 Python 补丁版本和位数、`psql --version` 以及 PostgreSQL 服务端版本。用 `-BasePython`、`-PgBin` 指定正确安装，别复制别人已有的 `.venv`。 |
+| PostgreSQL 报缺少 DLL 或 `initdb` 找不到初始化文件 | 检查 x64 Visual C++ 运行库，以及 PostgreSQL 发行包的 `bin`、`lib`、`share` 是否完整且位于同一安装根目录。 |
 | pip 安装失败 | 查看 Prepare 日志中首个失败阶段，核对包索引连通性及锁定版本能否取得 Windows x64 wheel。不要为了绕过错误改依赖版本。 |
 | 5433 或 8000 已占用，或 Serve 报配置不完整 | 先核对监听进程和 Prepare 日志。脚本不会杀掉其他进程。只在环境完全新建时执行 Prepare，部分初始化后不要直接重跑或清空目录。 |
+| 脚本提示 `PGHOST`、`PGPORT` 等变量冲突 | 只在本次部署的 PowerShell 窗口清除脚本列出的冲突变量，不覆盖应用的固定连接目标。 |
 | 数据库认证、迁移或权限核对失败 | 核对既有库确为本应用的 `lab_booking`、应用角色为 `lab_booking_app`，并检查受保护的 `PGPASSFILE`、19 项迁移及预期 ACL。不要以迁移账号启动 Web，也不要手工扩大权限绕过检查。 |
 | 页面打不开或能打开却无法登录 | 确认 Serve 窗口仍在运行，打开带末尾斜杠的 `/login/`，不是 Django 的 `/admin/`。HTTP 200 只说明登录页可访问。由 Prepare 安装的环境，在生成的 `accounts.json` 核对账号和口令；已有环境使用该环境的账号。 |
 
