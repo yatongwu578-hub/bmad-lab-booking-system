@@ -48,17 +48,19 @@
 
 > **不满足选题硬性门槛：不予评分。**以下全部为【课程硬性】。
 
-- [ ] 选题为**真实可用的小系统**，且有明确的真实使用者。
-- [ ] 可合理拆为**至少 3 个 Epic** 和 **至少 12 个 Story**。
+- [x] 选题为**真实可用的小系统**，且有明确的真实使用者。[正式 PRD](../_bmad-output/planning-artifacts/PRD.md)明确师生与设备管理人员，[本机集成证据](final-integration-and-nfr-evidence-69321fd.md)覆盖三类角色。不声称已在真实校内环境部署或完成用户试用。
+- [x] 可合理拆为**至少 3 个 Epic** 和 **至少 12 个 Story**。[正式拆分](../_bmad-output/planning-artifacts/epics.md)为 3 Epic、13 Story。
 - [x] 至少 **2 条可测量的 NFR**，可以是性能、并发、安全、可运维性等。
 - [x] 至少 **1 个具有并发或数据一致性风险的功能点**，能支撑真正的架构取舍。
-- [ ] 技术栈自由选择，但**必须在评审机器上依照 README 能够启动**。
+- [ ] 技术栈自由选择，但**必须在评审机器上依照 README 能够启动**。已核验交付版可完整克隆，独立 Windows 环境首次部署及三角色登录仍待实测，详见[验收草稿](final-acceptance-draft-69321fd.md)。
 
 **PPT 明确不接受**：纯静态页面、纯爬虫脚本、算法题集合、把现成开源项目换皮改名。
 
 **选题登记**：第 1 周周三前由组长完成登记。【PPT 第32、38页】
 
 ### 当前已确定选题【团队确认】
+
+> 下列三项保留选题登记阶段的原始状态，不是当前待办。实际拆分见[正式 Epic 与 Story](../_bmad-output/planning-artifacts/epics.md)，并发及权限测试结果见[集成与 NFR 证据](final-integration-and-nfr-evidence-69321fd.md)。
 
 - 名称：实验室设备预约管理系统。
 - 用户、痛点、业务边界及18条FR、2条可测NFR已由简报、正式PRD及人工决定记录确认；未将需求场景冒充实际用户访谈。选题登记已通过（团队2026-11-05确认，未提供独立登记附件或通过日期）。
@@ -91,13 +93,15 @@
 | 1 | 分析 | `product-brief.md` | 问题陈述、目标用户、成功度量、明确不做的范围。 | [x] [产品简报](../_bmad-output/planning-artifacts/product-brief.md) |
 | 2 | 规划 | `PRD.md` | 带编号的 FR；至少 2 条可测量 NFR；明确范围边界。 | [x] [正式PRD](../_bmad-output/planning-artifacts/PRD.md) |
 | 3 | 方案 | `architecture.md` | **至少 5 条 ADR**；每条必须写被否决的备选方案和否决理由。 | [x] [正式架构](../_bmad-output/planning-artifacts/architecture.md) |
-| 4 | 方案 | `epics.md` + `stories` | **至少 12 个故事**、**至少 3 个史诗**；故事验收标准能直接翻译成测试断言。 | [ ] |
-| 5 | 方案 | `project-context.md` | 技术栈及版本；**至少 8 条**具体、有约束力的开发规则。 | [ ] |
-| 6 | 方案/实施 | `sprint-status.yaml` | Git 版本控制；有**多次真实状态变化记录**，不是一笔改成 done。 | [ ] |
-| 7 | 实施 | 源码 + 测试 | 按 README 可运行；**每条 NFR 都有相应测试证据**。 | [ ] |
-| 8 | 实施 | 根目录 `decision-log.md` | **至少 15 条真实决策**；其中**至少 5 条否决或实质修改 AI 输出**。 | [ ] |
-| 9 | 实施 | 根目录 `retrospective.md` | 度量表、实验 A 的数据和结论。原要求还含实验 B 影响分析与复盘，**已被2026-11-05老师最新通知覆盖**，不再要求。 | [ ] |
-| 10 | 交付 | `README.md` + 演示录屏 | 启动步骤、团队分工、AI 使用声明；**10 分钟演示录屏**。 | [ ] |
+| 4 | 方案 | `epics.md` + `stories` | **至少 12 个故事**、**至少 3 个史诗**；故事验收标准能直接翻译成测试断言。 | [x] [3 Epic、13 Story 及验收标准](../_bmad-output/planning-artifacts/epics.md) · [需求追踪表](project-traceability.md) |
+| 5 | 方案 | `project-context.md` | 技术栈及版本；**至少 8 条**具体、有约束力的开发规则。 | [x] [正式技术栈及 14 条开发规则](../_bmad-output/planning-artifacts/project-context.md) |
+| 6 | 方案/实施 | `sprint-status.yaml` | Git 版本控制；有**多次真实状态变化记录**，不是一笔改成 done。 | [x] [Sprint 状态](../_bmad-output/implementation-artifacts/sprint-status.yaml) · [状态变化与两轮验收](final-delivery-audit-69321fd.md#评阅者可抽查的证据) |
+| 7 | 实施 | 源码 + 测试 | 按 README 可运行；**每条 NFR 都有相应测试证据**。 | [ ] 源码、测试及[两项 NFR 证据](final-integration-and-nfr-evidence-69321fd.md)已入库，交付版按 README 在独立环境首次启动仍待实测。 |
+| 8 | 实施 | 根目录 `decision-log.md` | **至少 15 条真实决策**；其中**至少 5 条否决或实质修改 AI 输出**。 | [x] [决策日志](../decision-log.md)。D-001、D-002、D-004、D-005、D-007 可抽核实质修改。 |
+| 9 | 实施 | 根目录 `retrospective.md` | 度量表、实验 A 的数据和结论。原要求还含实验 B 影响分析与复盘，**已被2026-11-05老师最新通知覆盖**，不再要求。 | [x] [项目复盘](../retrospective.md) · [实验 A 封账、分析与偏差](team/experiment-a-implementation-evidence.md) |
+| 10 | 交付 | `README.md` + 演示录屏 | 启动步骤、团队分工、AI 使用声明；**10 分钟演示录屏**。 | [ ] [README](../README.md)已入库，本机约 10 分钟的录屏候选尚待定稿并发布可播放入口。 |
+
+教师新增的根目录 [Word 项目说明](../readMe.docx)已随 [3f43f5f](https://github.com/yatongwu578-hub/bmad-lab-booking-system/commit/3f43f5ff72e2bef3fecaef3ba8bc5236146abd08) 入库，提供成员分工、BMAD 人机交互过程及项目结构，不替代 README。完整交付入口见[逐项核查](final-delivery-audit-69321fd.md)。
 
 ### 4.1 FR 到 Test 的可追溯性【PPT 第11、23–26、37页】
 
@@ -133,6 +137,10 @@
 - 保存 X、Y 的真实输入、会话日志、完成产物、审查结果、测试与指标。
 
 ### 五项必需度量【PPT 第29页】
+
+实验 A 已按原口径封账。X／Y 依次为独立会话 ID 数 `3/3`、首评通过率 `0%/0%`、项目规则命中 `0/2`、ADR 实现偏离 `0/2`、done 后返工故事数 `0/0`。补充的人工消息与助手回合另计，不替代 `3/3`。实验控制偏差、适用范围和公开脱敏证据见[实验 A 正式记录](team/experiment-a-implementation-evidence.md)，结题分析见[项目复盘](../retrospective.md#实验-a-封账分析)。
+
+> 下表保留原始登记模板。「待测」是模板占位，不是现行实验状态。
 
 | 度量项 | X 数值 | Y 数值 | 采集方法/证据 |
 | --- | --- | --- | --- |
@@ -253,6 +261,8 @@
 
 ## 12. README 的推荐“作业要求验收索引”【团队建议】
 
+> 下表保留早期索引模板。正式公开入口见根目录 [README](../README.md)、[十类产物核查](final-delivery-audit-69321fd.md)及[逐项交付清单](final-delivery-manifest-69321fd.md)。“待填”不表示现行交付缺失。
+
 在根目录 README 增加可直接跳转的链接，不要让老师自行逐级搜索：
 
 | 作业要求 | 对应路径（项目生成后填入） | 完成状态 |
@@ -273,6 +283,8 @@
 | M1/M2/M3/M4 Git tag 或对应 commit | 待填 | [ ] |
 
 ## 13. 每阶段进入/退出核对单【团队建议，检查项对应课程要求】
+
+> 以下为原团队内部阶段核对单，保留当时的状态和计划，不是现行待办。已执行的就绪检查、两轮 Sprint 和结项缺口见[正式就绪记录](../_bmad-output/planning-artifacts/implementation-readiness.md)及[项目收尾准备](final-acceptance-prep.md)。教师阶段性验收与实验 B 均已取消。
 
 ### M0：启动前准备
 
@@ -319,7 +331,7 @@
 1. 最终截止日期为 2026 年 12 月 12 日，具体截止时刻与仓库链接提交入口仍待确认。M1～M4 内部日期由团队安排。
 2. 已确认：M1～M4老师阶段性验收全部取消；内部文档审查、负责人确认和BMAD就绪检查仍保留。
 3. 实验 B 已取消，不再等待变更内容或影响分析提交入口；原 PPT 实验 B 评分占比如何处理待老师明确，不自行重分配。
-4. 三名成员、仓库URL及最终选题已记录在[README](../README.md)；技术栈尚未选择，Codex客户端/模型实际版本仍待记录。
+4. 已核实三名成员、仓库和选题详见 [README](../README.md)。交付环境为 Windows x64、Python 3.13.17 x64、Django 5.2.19、PostgreSQL 17.12 x64 和 psycopg 3.3.9，依据 [project-context](../_bmad-output/planning-artifacts/project-context.md)与[锁定依赖](../requirements.txt)。实验 A 六个会话的 Codex TUI 0.172.0／`gpt-6.2-sol` 及 BMAD 6.12.4 见 [AI 使用声明](../README.md#ai-使用声明)，不外推到未经同样核对的历史会话。
 5. 是否还有老师新增的评分补充通知；每次取得新通知都要更新本文件并写清来源。
 
 ---
@@ -339,3 +351,4 @@
 | 2026-11-21 | 登记最终截止日期 2026 年 11 月 30 日及唯一 GitHub 仓库链接提交方式。具体时刻和入口待确认。 | 负责人吴亚彤在本次会话补充的课程信息 | 截止日期由负责人提供，Codex 同步到课程基线 |
 | 2026-11-30 | 将当前最终截止日期同步为 2026 年 12 月 2 日。保留原登记、唯一仓库链接要求及既有验收和过程证据。 | 团队在 Story 3.1 正式验证恢复会话提供的新日期 | 日期由团队告知，Codex 同步到课程基线和 README |
 | 2026-12-07 | 同步最终截止日期 2026 年 12 月 12 日及根目录 Word 说明的新增要求。历史日期、唯一仓库链接和既有验收要求不变。 | 团队在本次交付整理对话转述的教师通知 | Codex 按团队提供的信息同步，待负责人核对修订文本 |
+| 2026-12-08 | 对照已发布文件与实际证据更新交付核对表，标明历史模板、实验 A 封账、已核实技术栈及尚待实测和发布的事项。 | [课业交付核查](final-delivery-audit-69321fd.md)及[验收草稿](final-acceptance-draft-69321fd.md) | 按负责人授权由 Codex 核查，不代替人工验收 |

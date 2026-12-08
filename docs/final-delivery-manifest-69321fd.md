@@ -1,12 +1,12 @@
 # 最终交付 Git 文件清单 · 69321fd
 
-以 `69321fdefe7a109dd15e15f2e7ec9bbdab0bba66` 为已验业务候选。此清单区分本轮开始时已跟踪、经核查应纳入、以及只保留在本机的文件。本轮只整理及暂存选定内容，不是发布授权或全项目验收记录。 [十类产物核查](final-delivery-audit-69321fd.md) · [Sprint 2 验收](../_bmad-output/implementation-artifacts/sprint-2-final-acceptance-2026-12-01.md) · [全项目验收草稿](final-acceptance-draft-69321fd.md)
+`69321fdefe7a109dd15e15f2e7ec9bbdab0bba66` 是本机技术证据绑定的业务候选，不是当前交付文档版本。前两节保留 2026-12-02 打包清单的分类，所列纳入项已随 [`e282656`](https://github.com/yatongwu578-hub/bmad-lab-booking-system/commit/e2826565a52cec03ab47fcbb3013081f8dd11b27) 打包入库，不是本轮待暂存清单。本页不代替发布授权或全项目验收。 [十类产物核查](final-delivery-audit-69321fd.md) · [Sprint 2 验收](../_bmad-output/implementation-artifacts/sprint-2-final-acceptance-2026-12-01.md) · [全项目验收草稿](final-acceptance-draft-69321fd.md)
 
 ## 已跟踪，随交付版本保留
 
 - **代码和正式基线**：保留候选的 `accounts/`、`equipment/`、`reservations/`、`audit/`、`lab_booking/`、`manage.py`、`requirements.txt`、迁移及测试。保留课程基线、Product Brief、正式 PRD、Architecture/ADR、project-context、Epics、Story 规格和验收、Sprint 1 验收、实验 A 脱敏封账索引及相关已入库证据。它们已在 Git 内，无须作为新文件添加。 [课程基线](course-requirements.md) · [项目追溯](project-traceability.md) · [实验 A 封账](team/experiment-a-implementation-evidence.md)
 - **已有文档修改**：`README.md`、`decision-log.md`、`retrospective.md`、`docs/final-acceptance-prep.md`、`docs/nfr-002-permission-matrix.md`、`docs/project-traceability.md`，以及 `_bmad-output/implementation-artifacts/sprint-status.yaml`。一并纳入已完成的交付口径、复盘和验收更新，不改动原证据或行动状态。另纳入 `_bmad-output/implementation-artifacts/.gitattributes` 的窄范围规则，防止选定回执与取证工具的原始字节受 Git 换行转换。
-- **已有交接与指引的修改**：工作树还有以下已跟踪文件的交付指引或链接更新。如沿用当前整理后的交付文档版本，应一起纳入这些修改，避免旧指引回到交付树。以下不是新验收或新状态变更。
+- **交接与指引**：当时打包的已跟踪文件如下。此次核对不改变其中的历史验收或状态。
 
 ```text
 _bmad-output/implementation-artifacts/deferred-work.md
@@ -26,9 +26,9 @@ docs/team/sprint-1-environment-preparation.md
 docs/ui-optimization-handoff.md
 ```
 
-## 本轮开始时未跟踪，经核对应纳入
+## 原打包核查时未跟踪，现已入库
 
-上一版指出的 21 个直引文件，本轮开始时仍全部未跟踪，文件均存在。下列第一组 7 项与第二组「现有链接所需文件」14 项，**逐项结论均为纳入**。辅助回执、工具和本轮新增索引另外列出，不混入 21 项。
+原打包核查确认 21 个直引文件均存在且当时未跟踪。下列第一组 7 项与第二组「现有链接所需文件」14 项已入库。辅助回执、工具和当时新增的索引另列，不计入 21 项。
 
 ### 交付入口与验收材料
 
@@ -80,9 +80,9 @@ _bmad-output/implementation-artifacts/verify-nfr002-closeout-initial-frozen.py
 _bmad-output/implementation-artifacts/verify-nfr002-closeout-supplement-frozen.py
 ```
 
-## 当前待交付项目
+## 已发布的交付文档与剩余事项
 
-老师确认最终截止日期为 **2026 年 12 月 12 日**。截至本轮整理核对，GitHub `main` 为 `aefd196`。以下文件已在本地准备，本轮未暂存、提交或推送。交付前逐文件核对，不将原始日志或缓存混入提交。
+截至 2026-12-08（北京时间）核对，公开 GitHub `main` 为 [`24093f9`](https://github.com/yatongwu578-hub/bmad-lab-booking-system/commit/24093f981d84e864302f124568937e72b0088c35)。此前的整理快照以 `aefd196` 为对照，下列 9 个文件的本批变更当时尚未提交，现已随 [`3f43f5f`](https://github.com/yatongwu578-hub/bmad-lab-booking-system/commit/3f43f5ff72e2bef3fecaef3ba8bc5236146abd08) 推送，包括负责人确认的 Word 版本及实验 A 补充证据。`24093f9` 另只修订 README 的 Windows 首次部署说明，按新命令重新克隆已验证成功。本次四份交付文档的状态同步仅在本地，未暂存、提交或推送。
 
 - `readMe.docx`
 - `README.md`
@@ -94,8 +94,10 @@ _bmad-output/implementation-artifacts/verify-nfr002-closeout-supplement-frozen.p
 - `docs/final-delivery-audit-69321fd.md`
 - `docs/final-delivery-manifest-69321fd.md`
 
+**剩余事项**：本机已有约 10 分钟录屏候选，仍需核定正式版本并在同一公开仓库提供可播放入口。独立环境首次部署和三角色登录尚无实证，全项目最终验收仍由负责人决定。最终仅提交唯一 GitHub 项目链接，截止日期为 **2026 年 12 月 12 日**，具体时刻和入口以老师通知为准。 [课程基线](course-requirements.md) · [最终验收草稿](final-acceptance-draft-69321fd.md)
+
 ## 不随本次交付纳入
 
 - 不纳入 Story 1.4 已跟踪日志 `story-1-4-runtime-run-20261126-112028-249/server-stderr.txt` 的当前本机差异。历史提交和本机原件均保留。
 - 不整批添加未跟踪的历史 `story-2-*` 运行文件、首次失败批次、本机 UI 预览与草稿日志、锁文件、环境目录、数据库数据、会话原件或凭据。若确需引用其中的证据，逐文件选择脱敏副本。旧专用启动手册和脚本不纳入，通用入口以 [README](../README.md#windows-本地运行) 为准。
-- 本机已有约 10 分钟录屏候选，正式版本及仓库可播放入口仍待负责人确认。试录与其他剪辑不随交付纳入；确认选片并发布后再登记真实入口。交付版首次配置与启动也仍缺少实际回执，不用原机 Connect 或候选技术证据替代。负责人保留最终验收决定。 [课程基线](course-requirements.md) · [最终验收草稿](final-acceptance-draft-69321fd.md)
+- 试录与非正式剪辑不纳入交付。只为确认的正式录屏登记可播放入口。

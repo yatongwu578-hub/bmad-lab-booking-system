@@ -14,9 +14,9 @@
 
 | 项目 | 当前状态 | 下一步 |
 | --- | --- | --- |
-| 交付版按 README 启动 | **现行首次配置尚无交付版运行回执。** [已有 Connect 回执](team/final-delivery-evidence-notes-69321fd.md#已有-connect-回执)仅证明原机 `GET /login/` 为 HTTP 200。[启动脚本](setup-windows.ps1)不在 `69321fd` 的 Git 树中。 | 在包含 README 和脚本的交付快照中，从干净克隆实际完成 Prepare、Serve 和三角色登录及关键路径，再保存版本和脱敏回执。 |
+| 交付版按 README 启动 | **Windows 长路径克隆修正已推送，独立首次部署仍未实测。** `24093f9` 已通过独立克隆核对，[启动脚本](setup-windows.ps1)已在 GitHub `main`，但不在已测业务候选 `69321fd` 的 Git 树中。[已有 Connect 回执](team/final-delivery-evidence-notes-69321fd.md#已有-connect-回执)仅证明原机 `GET /login/` 为 HTTP 200。 | 用独立 Windows 环境从干净克隆完成 Prepare、Serve、Connect 和三角色登录，保存交付提交及脱敏回执。 |
 | 三人回顾与开放事项 | **复盘已定稿。** 2026-12-01 三名组员统一确认 Sprint 2 复盘结论。未新增认领行动。 [统一确认记录](../retrospective.md#三名成员统一确认与历史反馈) | 开放事项与已登记行动维持原编号、处置及状态，后续变化以实际决定为准。 |
-| 演示与提交包 | **本机已有约 10 分钟录屏候选，正式版本与可播放入口待确认。** [Word 项目说明](../readMe.docx)及本轮文件整理已在本地完成，尚未提交或推送。 [十类产物核查](final-delivery-audit-69321fd.md)和[逐项文件清单](final-delivery-manifest-69321fd.md)记录本轮交付范围；本轮不提交或推送。 | 补真实录屏入口并核对可播放；最终截止日期为 2026 年 12 月 12 日，具体时刻与提交入口仍待确认，只交唯一 GitHub 项目链接。 |
+| 演示与提交包 | [Word 项目说明](../readMe.docx)、实验 A 补充证据及交付文档已随 `3f43f5f` 推送，本轮状态更新另见[交付清单](final-delivery-manifest-69321fd.md#已发布的交付文档与剩余事项)。**本机已有约 10 分钟录屏候选，正式版本与可播放入口待确认。** | 发布选定录屏并核对评阅者可播放。最终截止日期为 2026 年 12 月 12 日，具体时刻与提交入口仍待确认，只交唯一 GitHub 项目链接。 |
 | 全项目最终验收决定 | **待负责人另行确认。** Sprint 2 的通过和 D-069 的 UI 专项签收均不代替全项目签收。 | 负责人依据本机实证、交付版实际启动回执、开放事项及 [课程基线](course-requirements.md) 记录实际决定。 |
 
 从干净克隆启动的操作说明见 [README](../README.md#windows-本地运行)。操作说明不计作实际执行证据。
