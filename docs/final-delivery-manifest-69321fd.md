@@ -82,7 +82,7 @@ _bmad-output/implementation-artifacts/verify-nfr002-closeout-supplement-frozen.p
 
 ## 已发布的交付文档与剩余事项
 
-截至 2026-12-08（北京时间）核对，公开 GitHub `main` 为 [`24093f9`](https://github.com/yatongwu578-hub/bmad-lab-booking-system/commit/24093f981d84e864302f124568937e72b0088c35)。此前的整理快照以 `aefd196` 为对照，下列 9 个文件的本批变更当时尚未提交，现已随 [`3f43f5f`](https://github.com/yatongwu578-hub/bmad-lab-booking-system/commit/3f43f5ff72e2bef3fecaef3ba8bc5236146abd08) 推送，包括负责人确认的 Word 版本及实验 A 补充证据。`24093f9` 另只修订 README 的 Windows 首次部署说明，按新命令重新克隆已验证成功。本次四份交付文档的状态同步仅在本地，未暂存、提交或推送。
+2026-12-08（北京时间）的核查快照以公开 GitHub `main` [`24093f9`](https://github.com/yatongwu578-hub/bmad-lab-booking-system/commit/24093f981d84e864302f124568937e72b0088c35) 为准。更早的 `aefd196` 是下列 9 项变更提交前的对照，下列文件随后随 [`3f43f5f`](https://github.com/yatongwu578-hub/bmad-lab-booking-system/commit/3f43f5ff72e2bef3fecaef3ba8bc5236146abd08) 入库。`24093f9` 修正 README 的 Windows 克隆命令，独立克隆已验证。交付文档状态同步已随 [`90410e2`](https://github.com/yatongwu578-hub/bmad-lab-booking-system/commit/90410e26a1fc0e63e3c30ed51a7d6da67544cca8) 推送，负责人最新确认的 Word 和实验 A 文字整理见 [`e5db931`](https://github.com/yatongwu578-hub/bmad-lab-booking-system/commit/e5db9314ebcb074afc5a362595383e9ffc49e468)。
 
 - `readMe.docx`
 - `README.md`
@@ -94,10 +94,12 @@ _bmad-output/implementation-artifacts/verify-nfr002-closeout-supplement-frozen.p
 - `docs/final-delivery-audit-69321fd.md`
 - `docs/final-delivery-manifest-69321fd.md`
 
-**剩余事项**：本机已有约 10 分钟录屏候选，仍需核定正式版本并在同一公开仓库提供可播放入口。独立环境首次部署和三角色登录尚无实证，全项目最终验收仍由负责人决定。最终仅提交唯一 GitHub 项目链接，截止日期为 **2026 年 12 月 12 日**，具体时刻和入口以老师通知为准。 [课程基线](course-requirements.md) · [最终验收草稿](final-acceptance-draft-69321fd.md)
+**正式演示录屏**：[实验室设备预约管理系统-演示视.mp4](demo/实验室设备预约管理系统-演示视.mp4)，10:00，1920 × 1080，30 FPS，中文字幕、无音轨，33,312,313 字节。SHA-256 为 `6d2f8fcec812d5d29c6ad46239124c97901724764acca9e9175dd04456c1267e`。从 [README 交付入口](../README.md#项目交付材料)可直接获取 MP4。
+
+**剩余事项**：独立环境首次部署和三角色登录尚无实证，全项目最终验收仍由负责人决定。最终仅提交唯一 GitHub 项目链接，截止日期为 **2026 年 12 月 12 日**，具体时刻和入口以老师通知为准。 [课程基线](course-requirements.md) · [最终验收草稿](final-acceptance-draft-69321fd.md)
 
 ## 不随本次交付纳入
 
 - 不纳入 Story 1.4 已跟踪日志 `story-1-4-runtime-run-20261126-112028-249/server-stderr.txt` 的当前本机差异。历史提交和本机原件均保留。
 - 不整批添加未跟踪的历史 `story-2-*` 运行文件、首次失败批次、本机 UI 预览与草稿日志、锁文件、环境目录、数据库数据、会话原件或凭据。若确需引用其中的证据，逐文件选择脱敏副本。旧专用启动手册和脚本不纳入，通用入口以 [README](../README.md#windows-本地运行) 为准。
-- 试录与非正式剪辑不纳入交付。只为确认的正式录屏登记可播放入口。
+- 试录、字幕源文件、剪辑工程及其他制作素材不纳入交付。

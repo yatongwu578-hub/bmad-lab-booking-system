@@ -99,7 +99,7 @@
 | 7 | 实施 | 源码 + 测试 | 按 README 可运行；**每条 NFR 都有相应测试证据**。 | [ ] 源码、测试及[两项 NFR 证据](final-integration-and-nfr-evidence-69321fd.md)已入库，交付版按 README 在独立环境首次启动仍待实测。 |
 | 8 | 实施 | 根目录 `decision-log.md` | **至少 15 条真实决策**；其中**至少 5 条否决或实质修改 AI 输出**。 | [x] [决策日志](../decision-log.md)。D-001、D-002、D-004、D-005、D-007 可抽核实质修改。 |
 | 9 | 实施 | 根目录 `retrospective.md` | 度量表、实验 A 的数据和结论。原要求还含实验 B 影响分析与复盘，**已被2026-11-05老师最新通知覆盖**，不再要求。 | [x] [项目复盘](../retrospective.md) · [实验 A 封账、分析与偏差](team/experiment-a-implementation-evidence.md) |
-| 10 | 交付 | `README.md` + 演示录屏 | 启动步骤、团队分工、AI 使用声明；**10 分钟演示录屏**。 | [ ] [README](../README.md)已入库，本机约 10 分钟的录屏候选尚待定稿并发布可播放入口。 |
+| 10 | 交付 | `README.md` + 演示录屏 | 启动步骤、团队分工、AI 使用声明；**10 分钟演示录屏**。 | [x] [README 交付入口](../README.md#项目交付材料)及[正式演示录屏](demo/实验室设备预约管理系统-演示视.mp4)随仓库交付。 |
 
 教师新增的根目录 [Word 项目说明](../readMe.docx)已随 [3f43f5f](https://github.com/yatongwu578-hub/bmad-lab-booking-system/commit/3f43f5ff72e2bef3fecaef3ba8bc5236146abd08) 入库，提供成员分工、BMAD 人机交互过程及项目结构，不替代 README。完整交付入口见[逐项核查](final-delivery-audit-69321fd.md)。
 

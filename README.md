@@ -4,7 +4,12 @@
 
 学生、教师可以查询设备及占用、提交预约、查看本人结果或取消本人预约。管理员可以维护设备、按设备筛选预约、审核和取消、确认设备状态及查看历史。预约以具体设备和北京时间时段为准，申请成功不等于批准。
 
-[项目说明文档（Word）](readMe.docx)
+## 项目交付材料
+
+- [项目说明文档（Word）](readMe.docx)
+- [系统演示视频（10 分钟，中文字幕）](docs/demo/实验室设备预约管理系统-演示视.mp4) · [直接下载 MP4](https://raw.githubusercontent.com/yatongwu578-hub/bmad-lab-booking-system/main/docs/demo/%E5%AE%9E%E9%AA%8C%E5%AE%A4%E8%AE%BE%E5%A4%87%E9%A2%84%E7%BA%A6%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F-%E6%BC%94%E7%A4%BA%E8%A7%86.mp4)
+
+视频无音轨。如 GitHub 文件页不提供预览，请下载后用本地播放器观看。
 
 ## Windows 本地运行
 
