@@ -1,6 +1,6 @@
 # 人机决策日志
 
-2026-10-29 的首批 6 项决策依据真实会话及 [BMAD 记忆日志](_bmad-output/planning-artifacts/briefs/brief-bmad-lab-booking-system-2026-10-29/.memlog.md)整理。各条记录保留决策当时的项目状态，最终落实情况见[结项追溯补注](#结项追溯补注2026-12-09)、[正式源码与需求追踪](docs/project-traceability.md)及[两轮 Sprint 验收记录](docs/final-acceptance-prep.md)。
+2026-10-29 的首批 6 项决策依据真实会话及 [BMAD 记忆日志](_bmad-output/planning-artifacts/briefs/brief-bmad-lab-booking-system-2026-10-29/.memlog.md)整理。各条记录保留决策当时的项目状态，最终落实情况见[结项追溯补注](#结项追溯补注2026-12-09)、[正式源码与需求追踪](docs/project-traceability.md)及[两轮 Sprint 验收记录](docs/final-acceptance-prep.md)。 经团队讨论形成的意见由负责人汇总后与智能体交互，确定的修改主要由负责人落实和提交。条目分别记录当时的共同确认、成员审核意见，以及负责人承担的技术审批和验收，不以提交人替代实际判断主体。
 
 ## D-001 2026-10-29 纠正业务现状和痛点分类
 

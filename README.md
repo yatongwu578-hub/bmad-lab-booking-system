@@ -184,6 +184,12 @@ if (-not $env:LAB_BOOKING_SECRET_KEY) {
 | 罗思婕 | 需求覆盖和业务边界审核，提供 PRD、Epic/Story 和 Sprint 范围意见。|
 | 周何馨 | 质量与风险审核，检查架构、并发、权限和实验取证方案。|
 
+### 团队协作与提交方式
+
+三名成员按分工独立审核，团队共同讨论重要需求、架构取舍和实施风险。讨论确定的修改主要由负责人吴亚彤汇总，通过 Codex 统一落实、集成，并使用负责人账号提交。罗思婕和周何馨也分别使用各自的 GitHub 账号提交了署名审核材料。
+
+[罗思婕的业务审核](docs/team/sprint-planning-business-review.md) · [周何馨的质量审核](docs/team/sprint-planning-quality-review.md) · [PRD 审核意见处置](docs/team/round2-review-disposition.md) · [Sprint 计划审核意见处置](docs/team/sprint-planning-review-disposition.md) · [人机决策日志](decision-log.md) · [三名成员对复盘定稿的确认](retrospective.md#三名成员统一确认与历史反馈)
+
 ### AI 使用声明
 
 项目使用 ChatGPT Plus 下的 Codex，配合安装版 BMAD-Method **6.12.4**，协助规划、设计、编码、独立评审、测试与证据整理。2026-11-28 实验 A 的 X/Y 开发、独立首评及复核共六个会话，元数据均记录 **Codex TUI 0.172.0 / `gpt-6.2-sol`**。这一版本声明不外推到未经同样核对的历史会话。AI 输出、实际测试、组员意见与人工决定分开保存。 [BMAD 安装清单](_bmad/_config/manifest.yaml) · [脱敏会话元数据与阶段证据索引](docs/team/final-delivery-evidence-notes-69321fd.md#ai-会话及版本) · [实验 A 封账](docs/team/experiment-a-implementation-evidence.md)
