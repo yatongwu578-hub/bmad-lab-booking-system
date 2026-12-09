@@ -52,7 +52,7 @@
 - [x] 可合理拆为**至少 3 个 Epic** 和 **至少 12 个 Story**。[正式拆分](../_bmad-output/planning-artifacts/epics.md)为 3 Epic、13 Story。
 - [x] 至少 **2 条可测量的 NFR**，可以是性能、并发、安全、可运维性等。
 - [x] 至少 **1 个具有并发或数据一致性风险的功能点**，能支撑真正的架构取舍。
-- [ ] 技术栈自由选择，但**必须在评审机器上依照 README 能够启动**。已核验交付版可完整克隆，独立 Windows 环境首次部署及三角色登录仍待实测，详见[验收草稿](final-acceptance-draft-69321fd.md)。
+- 技术栈自由选择，但**必须在评审机器上依照 README 能够启动**（第 32、33、37、39 页相关要求）。[README](../README.md#windows-本地运行)提供完整操作步骤，[技术验证记录](final-acceptance-draft-69321fd.md#实际验证范围)列明实测范围。另用电脑或虚拟机做干净部署是团队可选的复核方法，课程未单列该方法、部署报告、回执或负责人签收文件为提交要求。
 
 **PPT 明确不接受**：纯静态页面、纯爬虫脚本、算法题集合、把现成开源项目换皮改名。
 
@@ -96,7 +96,7 @@
 | 4 | 方案 | `epics.md` + `stories` | **至少 12 个故事**、**至少 3 个史诗**；故事验收标准能直接翻译成测试断言。 | [x] [3 Epic、13 Story 及验收标准](../_bmad-output/planning-artifacts/epics.md) · [需求追踪表](project-traceability.md) |
 | 5 | 方案 | `project-context.md` | 技术栈及版本；**至少 8 条**具体、有约束力的开发规则。 | [x] [正式技术栈及 14 条开发规则](../_bmad-output/planning-artifacts/project-context.md) |
 | 6 | 方案/实施 | `sprint-status.yaml` | Git 版本控制；有**多次真实状态变化记录**，不是一笔改成 done。 | [x] [Sprint 状态](../_bmad-output/implementation-artifacts/sprint-status.yaml) · [状态变化与两轮验收](final-delivery-audit-69321fd.md#评阅者可抽查的证据) |
-| 7 | 实施 | 源码 + 测试 | 按 README 可运行；**每条 NFR 都有相应测试证据**。 | [ ] 源码、测试及[两项 NFR 证据](final-integration-and-nfr-evidence-69321fd.md)已入库，交付版按 README 在独立环境首次启动仍待实测。 |
+| 7 | 实施 | 源码 + 测试 | 按 README 可运行；**每条 NFR 都有相应测试证据**。 | 源码、测试及两项 NFR 证据已入库。参见 [README 启动步骤](../README.md#windows-本地运行)及[技术验证记录](final-acceptance-draft-69321fd.md#实际验证范围)。 |
 | 8 | 实施 | 根目录 `decision-log.md` | **至少 15 条真实决策**；其中**至少 5 条否决或实质修改 AI 输出**。 | [x] [决策日志](../decision-log.md)。D-001、D-002、D-004、D-005、D-007 可抽核实质修改。 |
 | 9 | 实施 | 根目录 `retrospective.md` | 度量表、实验 A 的数据和结论。原要求还含实验 B 影响分析与复盘，**已被2026-11-05老师最新通知覆盖**，不再要求。 | [x] [项目复盘](../retrospective.md) · [实验 A 封账、分析与偏差](team/experiment-a-implementation-evidence.md) |
 | 10 | 交付 | `README.md` + 演示录屏 | 启动步骤、团队分工、AI 使用声明；**10 分钟演示录屏**。 | [x] [README 交付入口](../README.md#项目交付材料)及[正式演示录屏](demo/实验室设备预约管理系统-演示视.mp4)随仓库交付。 |

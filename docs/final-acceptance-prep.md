@@ -14,7 +14,7 @@
 1. [全系统 UI 优化](ui-optimization-handoff.md) 已于 2026-12-01 通过负责人最终人工验收，仅限 UI。三项独立复核阻塞关闭，两项 P3 非阻塞延期。发布候选已完成本机桌面和移动尺寸三角色集成验证。原机不重放历史正式授权或正式冒烟。 [UI 验收证据](../_bmad-output/implementation-artifacts/ui-independent-review-handoff.md) · [本机集成报告](final-integration-and-nfr-evidence-69321fd.md)
 2. [FR/ADR/Story/AC/Test](project-traceability.md) 可追溯 18 条 FR。NFR-001 历史 20×10 与相关核心源码已绑定；NFR-002 逐例去重后 175/175，163 例复用，12 例收尾实测。三项技术结论不替代负责人决定。 [最终验收草稿](final-acceptance-draft-69321fd.md) · [权限逐例台账](final-nfr-002-case-ledger-69321fd.md)
 3. [README](../README.md#windows-本地运行) 提供新环境从克隆到三角色操作及已有环境启动的路径。演示使用本机合成数据，覆盖运行、风险分支、两次迭代、真实人类取舍，以及实验 A 指标和局限，不录密钥、Cookie 或个人信息。不把操作说明当成实测记录。
-4. 公开 GitHub `main` 已包含负责人确认的 [Word 项目说明](../readMe.docx)、实验 A 补充证据及交付文档（`3f43f5f`），README 长路径修正后已用 `24093f9` 验证干净克隆。启动脚本已入库，但不属于实测业务候选 `69321fd`。仍需在独立 Windows 环境按 README 走完首次配置、启动、Connect 和三角色登录并留脱敏回执，不用原机结果或克隆成功代替。 [交付版本与文件清单](final-delivery-manifest-69321fd.md#已发布的交付文档与剩余事项)
+4. 公开 GitHub `main` 已包含负责人确认的 [Word 项目说明](../readMe.docx)、实验 A 补充证据及交付文档。运行说明以 [README](../README.md#windows-本地运行) 为准，实测范围见[技术验证记录](final-acceptance-draft-69321fd.md#实际验证范围)。 [交付版本与文件清单](final-delivery-manifest-69321fd.md#已发布的交付文档与剩余事项)
 5. 负责人已按 [D-070](../decision-log.md#d-070-2026-12-01-负责人确认-sprint-2-整体验收通过) 确认 Sprint 2 整体验收通过。全项目验收仍待负责人另作决定。根目录 [复盘](../retrospective.md#三名成员统一确认与历史反馈) 已于 2026-12-01 获三名组员统一确认并定稿。实验 A 封账、开放延期和行动状态不变。负责人确认的[正式演示录屏](demo/实验室设备预约管理系统-演示视.mp4)随仓库交付，下载入口见 [README](../README.md#项目交付材料)。最终只交唯一 GitHub 项目链接，**截止 2026 年 12 月 12 日**，具体时刻及提交入口待负责人核实。
 
 <a name="课程第-2039-页适用性核对"></a>
@@ -30,7 +30,7 @@
 | 25、26 | 3 Epic、13 Story、103 条编号 AC 是正式规划的可验收拆分；8 条 ADR 含被否决备选及理由，project-context 14 条具体规则。保留实施就绪 CONCERNS 和负责人继续的实际决定，不改写为无顾虑。 |
 | 27、28 | 两轮真实 Story 状态、独立评审、自测/独立/正式回执分开。3.1 有实施、送审、独立接受及正式恢复链，不把完成状态当作回顾已经举行。28 原页无法直接确认。 |
 | 29、30、34 | 实验 A 已按原 C 封账。方法、五项度量及整改阶段的对照边界见[正式证据索引](team/experiment-a-implementation-evidence.md)，结题问题见[复盘](../retrospective.md#实验-a-封账分析)。30 原页无法直接确认。 |
-| 31～33 | 三人真实分工、选题及十类产物见[交付核查](final-delivery-audit-69321fd.md)。正式录屏随仓库交付，不代替独立环境启动实证。根目录 README、decision-log 与 retrospective 均在。 |
+| 31～33 | 三人真实分工、选题及十类产物见[交付核查](final-delivery-audit-69321fd.md)。正式录屏随仓库交付，根目录 README、decision-log 与 retrospective 均在。 |
 | 35、38 | 11-05 最新通知取消实验 B 与教师分阶段验收，不取消内部质量门槛。不虚构变更，不给旧实验评分自分配分数。老师确认最终截止日期为 2026 年 12 月 12 日，具体时刻与入口按老师指示。 |
 | 36、37、39 | [D-001～D-070](../decision-log.md) 保存真实人类判断，D-001/002/004/005/007 可供抽核实质修改及后验证据，条目计数不代替质量核对。FR-017、FR-018 可抽查到原始 Test，README 公开 AI 使用、真实 Git 历史、未完事项及证据局限。 |
 

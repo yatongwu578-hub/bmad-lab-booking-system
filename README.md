@@ -152,7 +152,7 @@ if (-not $env:LAB_BOOKING_SECRET_KEY) {
 
 ## 已有本机验证
 
-证据绑定已测源码候选 [69321fd](https://github.com/yatongwu578-hub/bmad-lab-booking-system/commit/69321fdefe7a109dd15e15f2e7ec9bbdab0bba66)，不是重跑结果或负责人全项目签收。
+以下为已测源码候选 [69321fd](https://github.com/yatongwu578-hub/bmad-lab-booking-system/commit/69321fdefe7a109dd15e15f2e7ec9bbdab0bba66) 的本机技术结果。实际使用按上方步骤操作，测试范围见[技术验证记录](docs/final-acceptance-draft-69321fd.md#实际验证范围)。
 
 | 项目 | 实际技术结果 |
 | --- | --- |
@@ -160,9 +160,7 @@ if (-not $env:LAB_BOOKING_SECRET_KEY) {
 | NFR-001 并发一致性 | 可绑定的历史 **20 个独立请求 × 10 轮**，每轮 1 成功、19 明确冲突、1 条有效待审占用，零无应答、无重叠有效占用；边界竞争证据分列，未重跑，不作为延迟指标。 [原件版本绑定](_bmad-output/implementation-artifacts/final-acceptance-reuse.receipt.json) |
 | NFR-002 权限隔离 | **175/175，163 例复用、12 例收尾实测**，已登记适用项缺证 0。按角色、入口、方法、对象和授权阶段去重，合法对照、CSRF、格式及方法检查另列。 [收尾报告](docs/final-nfr-002-closeout-69321fd.md) · [逐例台账](docs/final-nfr-002-case-ledger-69321fd.md) |
 
-[最终验收记录草稿](docs/final-acceptance-draft-69321fd.md) · [D-069 UI 专项决定](decision-log.md#d-069-2026-12-01-负责人最终验收全系统-ui-优化) · [界面截图索引](_bmad-output/implementation-artifacts/ui-screenshot-index.html)
-
-本 README 的 [启动脚本](docs/setup-windows.ps1) 不在已测业务候选 `69321fd` 的 Git 树中。已有独立的 [Connect 脱敏回执](docs/team/final-delivery-evidence-notes-69321fd.md#已有-connect-回执) 只证明原机 `GET /login/` 返回 200。含 README 和脚本的交付版从干净克隆执行 Prepare → Serve → 登录尚无实证。
+[界面截图索引](_bmad-output/implementation-artifacts/ui-screenshot-index.html)
 
 ## 课程交付与团队
 

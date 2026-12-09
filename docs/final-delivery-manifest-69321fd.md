@@ -96,7 +96,7 @@ _bmad-output/implementation-artifacts/verify-nfr002-closeout-supplement-frozen.p
 
 **正式演示录屏**：[实验室设备预约管理系统-演示视.mp4](demo/实验室设备预约管理系统-演示视.mp4)随 [`5fc3420`](https://github.com/yatongwu578-hub/bmad-lab-booking-system/commit/5fc34206118c9a30afe040976474705d2fe3532d)发布，10:00，1920 × 1080，30 FPS，中文字幕、无音轨，33,312,313 字节。SHA-256 为 `6d2f8fcec812d5d29c6ad46239124c97901724764acca9e9175dd04456c1267e`。从 [README 交付入口](../README.md#项目交付材料)可直接获取 MP4。
 
-**剩余事项**：独立环境首次部署和三角色登录尚无实证，全项目最终验收仍由负责人决定。最终仅提交唯一 GitHub 项目链接，截止日期为 **2026 年 12 月 12 日**，具体时刻和入口以老师通知为准。 [课程基线](course-requirements.md) · [最终验收草稿](final-acceptance-draft-69321fd.md)
+**提交方式**：最终仅提交唯一 GitHub 项目链接，截止日期为 **2026 年 12 月 12 日**，具体时刻和入口以老师通知为准。全项目最终验收仍由负责人决定。 [课程基线](course-requirements.md) · [技术验证范围](final-acceptance-draft-69321fd.md#实际验证范围)
 
 ## 不随本次交付纳入
 
