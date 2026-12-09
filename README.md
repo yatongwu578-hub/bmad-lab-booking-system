@@ -11,6 +11,8 @@
 
 视频无音轨。如 GitHub 文件页不提供预览，请下载后用本地播放器观看。
 
+<a name="windows-本地启动"></a>
+
 ## Windows 本地运行
 
 使用 **64 位 Windows、Windows PowerShell 5.1、Python 3.13.17 x64、PostgreSQL 17.12 x64、Git 和浏览器**。首次配置需要访问 GitHub 和 Python 包索引。可选的 `Connect` 检查使用 `curl.exe`。依赖锁定于 [requirements.txt](requirements.txt)，包含 Django 5.2.19、psycopg 3.3.9。页面样式随项目交付，不需要 Docker、SQLite、前端构建或公网 CDN。
@@ -165,6 +167,8 @@ if (-not $env:LAB_BOOKING_SECRET_KEY) {
 ## 课程交付与团队
 
 课程要求以[老师最新通知和课程基线](docs/course-requirements.md)为准。M1～M4 仅作内部管理，取消阶段性教师验收和实验 B，保留实验 A。两轮 Sprint 属于同一个系统的迭代开发。本作业最终提交唯一 GitHub 项目仓库链接，截止日期为 **2026 年 12 月 12 日**。
+
+规划及过程文档保留各阶段形成时的状态。`project-context.md`、PRD 和 Sprint 计划中的迁移待办、未开发或未提交等属于当时的记录。当前进度以 [Sprint 状态](_bmad-output/implementation-artifacts/sprint-status.yaml)和下表两轮验收为准，配置、启动及使用以本 README 为准。历史证据与当前交付版本的区别见[交付文件清单](docs/final-delivery-manifest-69321fd.md#已发布的交付文档与剩余事项)。
 
 | 交付内容 | 入口与实际状态 |
 | --- | --- |

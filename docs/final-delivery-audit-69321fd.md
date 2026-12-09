@@ -1,6 +1,6 @@
 # 最终交付核查 · 69321fd
 
-按[课程要求基线对 PPT 第 29、32、33、34、36、37、38、39 页的记录](course-requirements.md)核对。当前仓库未见原 PPT，不声称复查原页。11-05 通知取消实验 B 和教师阶段验收，同一系统的两个 Sprint 与实验 A 仍保留。老师确认最终截止日期为 **2026 年 12 月 12 日**。本页不是项目最终验收决定。
+按[课程要求基线](course-requirements.md)与负责人转述的第 12 页讲者备注核对，未取得课件原件，不声称逐页核对。11-05 通知取消实验 B 和教师阶段验收，同一系统的两个 Sprint 与实验 A 仍保留。老师确认最终截止日期为 **2026 年 12 月 12 日**。本页不是项目最终验收决定。
 
 已测业务证据仍绑定 `69321fd`。2026-12-08 的核查快照以公开 GitHub `main`（`24093f9`）为准，下表同步正式录屏发布后的交付状态。版本关系见[交付文件清单](final-delivery-manifest-69321fd.md#已发布的交付文档与剩余事项)。
 
@@ -15,9 +15,9 @@
 | 5 | [project-context.md](../_bmad-output/planning-artifacts/project-context.md) | 有技术栈及版本、PC-001～014 共 14 条开发规则。 |
 | 6 | [sprint-status.yaml](../_bmad-output/implementation-artifacts/sprint-status.yaml) | 13 条 Story 和 3 个 Epic 均为 done。历史保留初始与中间流转，Retro 行动仍开放。 |
 | 7 | [源码与测试入口](project-traceability.md) · [集成与 NFR 证据](final-integration-and-nfr-evidence-69321fd.md) | 候选原机已有集成和两项 NFR 证据。当前交付版已重新完整克隆，独立环境首次安装、启动及三角色登录仍无实证。 |
-| 8 | [根目录决策日志](../decision-log.md) | D-001～D-070 供核对。D-001／002／004／005／007 已足以定位五项对 AI 输出的实质修订，不把 D-006 的定稿确认计入这五项。 |
+| 8 | [根目录决策日志](../decision-log.md) | D-001～D-070 供核对。[结项追溯补注](../decision-log.md#结项追溯补注2026-12-09)区分五项实质修改、后续技术取舍和单纯流程批准，不把 D-006 的定稿确认计作实质修改。 |
 | 9 | [根目录复盘](../retrospective.md) · [实验 A 封账](team/experiment-a-implementation-evidence.md) | 两轮 Sprint 回顾、五项度量、比较结论和局限均有记录。复盘和实验 A 的补充证据已随 `3f43f5f` 推送。三人原确认、封账值和行动状态不变。 |
-| 10 | [README](../README.md#项目交付材料) 与[正式演示录屏](demo/实验室设备预约管理系统-演示视.mp4) | README 提供启动、分工、AI 使用和视频下载入口。正式录屏为 10 分钟、中文字幕、无音轨。另按教师新增要求，根目录提供[负责人确认的 Word 说明](../readMe.docx)，现行版本见 `e5db931`。 |
+| 10 | [README](../README.md#项目交付材料) 与[正式演示录屏](demo/实验室设备预约管理系统-演示视.mp4) | README 提供启动、分工、AI 使用和视频下载入口。正式录屏为 10 分钟、中文字幕、无音轨。另按教师新增要求，根目录提供[Word 说明](../readMe.docx)，正文以负责人确认的 `e5db931` 为基础，第三章同步最终项目结构。 |
 
 ## 评阅者可抽查的证据
 

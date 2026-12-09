@@ -1,6 +1,6 @@
 # 最终交付 Git 文件清单 · 69321fd
 
-`69321fdefe7a109dd15e15f2e7ec9bbdab0bba66` 是本机技术证据绑定的业务候选，不是当前交付文档版本。前两节保留 2026-12-02 打包清单的分类，所列纳入项已随 [`e282656`](https://github.com/yatongwu578-hub/bmad-lab-booking-system/commit/e2826565a52cec03ab47fcbb3013081f8dd11b27) 打包入库，不是本轮待暂存清单。本页不代替发布授权或全项目验收。 [十类产物核查](final-delivery-audit-69321fd.md) · [Sprint 2 验收](../_bmad-output/implementation-artifacts/sprint-2-final-acceptance-2026-12-01.md) · [全项目验收草稿](final-acceptance-draft-69321fd.md)
+`69321fdefe7a109dd15e15f2e7ec9bbdab0bba66` 是本机技术证据绑定的业务候选，不是当前交付文档版本。前两节保留 2026-12-02 打包清单的分类，所列纳入项已随 [`e282656`](https://github.com/yatongwu578-hub/bmad-lab-booking-system/commit/e2826565a52cec03ab47fcbb3013081f8dd11b27) 打包入库。本页不代替发布授权或全项目验收。 [十类产物核查](final-delivery-audit-69321fd.md) · [Sprint 2 验收](../_bmad-output/implementation-artifacts/sprint-2-final-acceptance-2026-12-01.md) · [全项目验收草稿](final-acceptance-draft-69321fd.md)
 
 ## 已跟踪，随交付版本保留
 
@@ -82,7 +82,7 @@ _bmad-output/implementation-artifacts/verify-nfr002-closeout-supplement-frozen.p
 
 ## 已发布的交付文档与剩余事项
 
-2026-12-08（北京时间）的核查快照以公开 GitHub `main` [`24093f9`](https://github.com/yatongwu578-hub/bmad-lab-booking-system/commit/24093f981d84e864302f124568937e72b0088c35) 为准。更早的 `aefd196` 是下列 9 项变更提交前的对照，下列文件随后随 [`3f43f5f`](https://github.com/yatongwu578-hub/bmad-lab-booking-system/commit/3f43f5ff72e2bef3fecaef3ba8bc5236146abd08) 入库。`24093f9` 修正 README 的 Windows 克隆命令，独立克隆已验证。交付文档状态同步已随 [`90410e2`](https://github.com/yatongwu578-hub/bmad-lab-booking-system/commit/90410e26a1fc0e63e3c30ed51a7d6da67544cca8) 推送，负责人最新确认的 Word 和实验 A 文字整理见 [`e5db931`](https://github.com/yatongwu578-hub/bmad-lab-booking-system/commit/e5db9314ebcb074afc5a362595383e9ffc49e468)。
+2026-12-08（北京时间）的核查快照以公开 GitHub `main` [`24093f9`](https://github.com/yatongwu578-hub/bmad-lab-booking-system/commit/24093f981d84e864302f124568937e72b0088c35) 为准。更早的 `aefd196` 是下列 9 项变更提交前的对照，下列文件随后随 [`3f43f5f`](https://github.com/yatongwu578-hub/bmad-lab-booking-system/commit/3f43f5ff72e2bef3fecaef3ba8bc5236146abd08) 入库。`24093f9` 修正 README 的 Windows 克隆命令，独立克隆已验证。[`90410e2`](https://github.com/yatongwu578-hub/bmad-lab-booking-system/commit/90410e26a1fc0e63e3c30ed51a7d6da67544cca8) 同步了交付状态，[`e5db931`](https://github.com/yatongwu578-hub/bmad-lab-booking-system/commit/e5db9314ebcb074afc5a362595383e9ffc49e468) 记录当时确认的 Word 正文和实验 A 文字整理。现行 Word 第三章见[根目录项目说明](../readMe.docx)，规划深度与结项决策追溯分别见[复盘](../retrospective.md#规划深度选择与依据)和[决策日志](../decision-log.md#结项追溯补注2026-12-09)。
 
 - `readMe.docx`
 - `README.md`
@@ -94,7 +94,7 @@ _bmad-output/implementation-artifacts/verify-nfr002-closeout-supplement-frozen.p
 - `docs/final-delivery-audit-69321fd.md`
 - `docs/final-delivery-manifest-69321fd.md`
 
-**正式演示录屏**：[实验室设备预约管理系统-演示视.mp4](demo/实验室设备预约管理系统-演示视.mp4)，10:00，1920 × 1080，30 FPS，中文字幕、无音轨，33,312,313 字节。SHA-256 为 `6d2f8fcec812d5d29c6ad46239124c97901724764acca9e9175dd04456c1267e`。从 [README 交付入口](../README.md#项目交付材料)可直接获取 MP4。
+**正式演示录屏**：[实验室设备预约管理系统-演示视.mp4](demo/实验室设备预约管理系统-演示视.mp4)随 [`5fc3420`](https://github.com/yatongwu578-hub/bmad-lab-booking-system/commit/5fc34206118c9a30afe040976474705d2fe3532d)发布，10:00，1920 × 1080，30 FPS，中文字幕、无音轨，33,312,313 字节。SHA-256 为 `6d2f8fcec812d5d29c6ad46239124c97901724764acca9e9175dd04456c1267e`。从 [README 交付入口](../README.md#项目交付材料)可直接获取 MP4。
 
 **剩余事项**：独立环境首次部署和三角色登录尚无实证，全项目最终验收仍由负责人决定。最终仅提交唯一 GitHub 项目链接，截止日期为 **2026 年 12 月 12 日**，具体时刻和入口以老师通知为准。 [课程基线](course-requirements.md) · [最终验收草稿](final-acceptance-draft-69321fd.md)
 

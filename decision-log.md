@@ -205,7 +205,7 @@
 2. **AI 建议及理由**：按安装版 BMAD 6.12.4 Build Step 5 标记实施规格完成，并同步 Sprint 状态。负责人明确要求 Story 1.1 从 `review` 到 `done`；Epic 1 尚未全部完成，必须保持 `in-progress`；未开始的 Story 保持 `backlog`。不再运行测试或评审，复用既有独立 Django 32/32、独立 Chrome 10/10、PostgreSQL 测试库隔离及四视角评审证据。
 3. **人类判断与依据**：负责人正式接受 CR-01～CR-14、U-01 全部关闭，接受正式 AC-1～AC-7 的验收证据及 CR-04 历史 runtime 证据和记录的残余风险；确认四视角独立评审无新增验收阻塞问题。负责人接受三项未编号 Medium 延期事项按项目级节点跟踪、九项 Low 建议继续保持非阻塞且未虚构关闭、第二台 Windows 复现留待后续集成验证。依据 FR-001／002、NFR-002、ADR-001／002／008、D-015～D-022 及已保存的真实测试和运行证据。Story 1.1 测试结果不用于实验 A。
 4. **结果**：按 Build Step 5 将 Story 1.1 实施规格 `status` 设为 `done`；将 `sprint-status.yaml` 中 Story 1.1 由 `review` 更新为 `done`，刷新 `last_updated`。Epic 1 保持 `in-progress`，Story 1.2 及其他未开始 Story 保持 `backlog`。更新 README 当前进度、整改处置记录和独立复审检查点的最终验收状态。未修改业务代码、数据库、正式 PRD、Architecture 或 epics 基线；未开发 Story 1.2；未 commit/push。
-5. **事后验证**：复用已完成的 32/32 Django 独立测试、10/10 Chrome 独立测试、测试库隔离验证和四视角复审记录，不重复执行。以 Git 差异检查确认本次文件范围仅为状态、验收与进度证据，执行 `git diff --check` 及敏感信息检查；确认实验 A 的 X/Y 条件、数据未被本 Story 结果替代。 [实施规格与 AC 清单](_bmad-output/implementation-artifacts/spec-1-1-preset-account-login.md#负责人最终验收与完成状态-2026-11-24-d-023) · [状态文件](_bmad-output/implementation-artifacts/sprint-status.yaml) · [整改处置记录](docs/team/story-1-1-review-disposition.md#负责人最终验收与状态推进2026-11-24-d-023) · [独立复审检查点](docs/team/story-1-1-independent-review-checkpoint-2026-11-24.md) · [课程要求基线](docs/course-requirements.md)
+5. **事后验证**：复用已完成的 32/32 Django 独立测试、10/10 Chrome 独立测试、测试库隔离验证和四视角复审记录，不重复执行。以 Git 差异检查确认本次文件范围仅为状态、验收与进度证据，执行 `git diff --check` 及敏感信息检查；确认实验 A 的 X/Y 条件、数据未被本 Story 结果替代。 [实施规格与 AC 清单](_bmad-output/implementation-artifacts/spec-1-1-preset-account-login.md#负责人最终验收与完成状态2026-11-24d-023) · [状态文件](_bmad-output/implementation-artifacts/sprint-status.yaml) · [整改处置记录](docs/team/story-1-1-review-disposition.md#负责人最终验收与状态推进2026-11-24d-023) · [独立复审检查点](docs/team/story-1-1-independent-review-checkpoint-2026-11-24.md) · [课程要求基线](docs/course-requirements.md)
 
 ## D-024 2026-11-25 负责人批准显式 Read Committed
 
@@ -654,3 +654,40 @@
 1. **依据。** 组长吴亚彤在本会话确认已核对 Sprint 2 五条 Story 的验收记录、三名组员统一确认的复盘定稿，以及候选 `69321fd` 的项目集成和两项 NFR 证据。 [Sprint 2 验收及证据索引](_bmad-output/implementation-artifacts/sprint-2-final-acceptance-2026-12-01.md) · [复盘确认](retrospective.md#三名成员统一确认与历史反馈)
 2. **决定。** 2026-12-01（北京时间），吴亚彤确认 Sprint 2 整体验收通过，同意进入最终交付收尾。本次不代表全项目最终验收通过。
 3. **处置。** 保留五条 Story 原验收、开放延期和行动状态。保留复盘定稿及实验 A 封账，不重跑既验测试或实验，不提交或推送。全项目技术证据和负责人验收状态继续分别记录。 [最终验收草稿](docs/final-acceptance-draft-69321fd.md)
+
+## 结项追溯补注（2026-12-09）
+
+以下为结项对照，不新增决策、不改变 D-001～D-070 的发生日期、原判断或当时证据。编号相联系的 FR、NFR、ADR 多为后续正式产物，只说明现在可如何追溯。原记录的五要素核对中，66 条分别列项，D-016、D-061、D-064 合并了部分要素，D-070 是负责人阶段验收确认，未单列可归属为 AI 的建议，不补造。D-001、D-004、D-005 等有可定位的原建议和人工取舍，但原建议未明确说明的理由仍保持未知。阶段性验收、开发自测、独立复验与正式验证各按原口径引用。
+
+**抽核实质修改。** D-001 改了现状的证据分类，D-002 改了预约日期的业务边界，D-004 改了业务度量与服务规模，D-005 改了简报正文/附录的内容取舍，D-007 改了到点未审的收尾机制。D-006 只批准定稿，不计入这五项。D-017 也明确改掉了 AI 建议的开工门槛，属于另外一项流程取舍。技术处置还可抽看 D-021（输入边界和保留 Django 校验）、D-033（锁后权限与最小整改）、D-040（实际 SQL 绑定与拒绝证据优先）、D-055／D-062（只补阻塞输入闸口与必要竞争证据）。这些记录的方案选择、整改与独立复验可核对，不把接受 AI 已提出的同一方案或仅改善排版另计为对 AI 的否决。
+
+| 决策 | 实际人工取舍 | 结项关联及受影响产物 | 已有后验与边界 |
+| --- | --- | --- | --- |
+| D-001 | 将已核对的业务现状与痛点从“假设”改为团队确认的事实，不冒称访谈。 | [简报的问题陈述](_bmad-output/planning-artifacts/product-brief.md#问题陈述)及 [证据边界](_bmad-output/planning-artifacts/briefs/brief-bmad-lab-booking-system-2026-10-29/addendum.md)。属于需求来源分类，不强配 FR。 | 定稿已采用该分类，不证明已做实地访谈，也不补写 AI 当时未明确记录的理由。 |
+| D-002 | 将容易被理解为“只能预约今天”的建议改为允许未来日期，单次仍不跨日。 | [FR-006](_bmad-output/planning-artifacts/PRD.md#fr-006-校验预约时间)、ADR-007、Story 2.1 的时间边界 AC。 | [申请及时间回归](reservations/tests.py)与 [2.1 验收](_bmad-output/implementation-artifacts/story-2-1-final-acceptance.md)覆盖合法未来日期、整点、跨日和相关边界。 |
+| D-003 | 优先核心占用一致性，排除候补、临时锁定和额外通知等扩展。 | [简报范围](_bmad-output/planning-artifacts/product-brief.md#明确不做的范围)、PRD §7、FR-007/008/017。D-007 后续仅调整按需失效。 | [需求追踪](docs/project-traceability.md)可核对冲突和维修停用证据。原范围决定不证明所有非目标经过运行验证。 |
+| D-004 | 补计划用户规模、透明度和管理效率目标，重写成功度量。 | [简报度量](_bmad-output/planning-artifacts/product-brief.md#预期成功度量)、[PRD §8](_bmad-output/planning-artifacts/PRD.md#8-预期成功度量)与 NFR-001。 | [并发实证](docs/final-integration-and-nfr-evidence-69321fd.md#nfr-001--技术阈值满足历史实测可绑定)仅支持规定条件下的一致性。约 58 人是计划规模，真实试用、效率基线及上线月后可查率仍无实证。 |
+| D-005 | 将多项过程说明收敛为四个简报正文部分，把限制及待办转到附录，不是单纯改格式。 | [产品简报](_bmad-output/planning-artifacts/product-brief.md)与 [定稿记录](_bmad-output/planning-artifacts/briefs/brief-bmad-lab-booking-system-2026-10-29/finalization.md)，属交付物内容范围。 | 定稿及附录可对照。未渲染核验精确一页，不推断原 AI 未明确记录的组织理由。 |
+| D-006 | 批准简报定稿，但不在同一轮继续 PRD 或自动发布。 | [第一轮总结](docs/team/round1-summary.md)与简报定稿记录，属于流程批准。 | 原文保留的两份定稿核对及后见差异均保留，不擅自确认少一句的形成原因。 |
+| D-007 | 将“仅人工收尾”改为业务访问触发的按需失效，拒绝另加后台扫描。 | [FR-018](_bmad-output/planning-artifacts/PRD.md#fr-018-按需检查并收尾已到开始时间的待审核申请)、ADR-004/005/006、PC-004/005，影响查询、审核、冲突和系统留痕。 | [占用回归](reservations/test_occupancy.py)及 [FR-018 追踪](docs/project-traceability.md)可查真实跨界、锁序、合法失效、重复访问和历史记录。 |
+| D-011 | 批准 18 FR／2 NFR 正式定稿，四项取证待办不阻止定稿。 | [正式 PRD](_bmad-output/planning-artifacts/PRD.md)，属于正式化节点。 | 当时验证是正文和原审核材料对账。其后行为与 NFR 证据见 [追踪表](docs/project-traceability.md)，不倒写为定稿当日实测。 |
+| D-012 | 保留历史必须且只关联一个真实预约或设备，类型与关联一致。 | FR-015、ADR-006，落实到 [审计初始迁移](audit/migrations/0001_initial.py)及业务事务。 | [2.1 验收](_bmad-output/implementation-artifacts/story-2-1-final-acceptance.md)核对 R-04，与 [3.1 独立实证](_bmad-output/implementation-artifacts/story-3-1-independent-run-result.md)的状态／历史原子性证据分开。 |
+| D-013 | 有条件接受 CONCERNS 和 8／5 候选范围，不关未验证门槛。 | [就绪记录](_bmad-output/planning-artifacts/implementation-readiness.md)、[Sprint 计划](_bmad-output/planning-artifacts/sprint-plan.md)。 | D-014 后正式批准范围，真实状态见 [Sprint 看板](_bmad-output/implementation-artifacts/sprint-status.yaml)，不把 D-013 当作开工或测试通过。 |
+| D-016 | 批准 R-03 独立 PostgreSQL 环境和分离身份，不同时批准应用迁移。 | ADR-001/008、PC-002、[R-03 环境记录](docs/team/sprint-1-environment-preparation.md#r-03-批准后执行记录)。 | 原条第 4 点合记结果及后验。独立实例、认证及权限核对属于原机环境实证，不是干净 Windows 首次部署。 |
+| D-017 | 不把逐人每日工时表和逐小时容量估算当作开工门槛，改用实际 Story／Git／测试跟踪。 | [Sprint 计划](_bmad-output/planning-artifacts/sprint-plan.md)与看板，属于流程取舍，不强配业务 FR。 | 历史入口有 BMAD 校验回执，[Sprint 1 验收](_bmad-output/implementation-artifacts/sprint-1-final-acceptance-2026-11-27.md)核对八条，不补造工时。 |
+| D-020 | 批准 CR-01～14 最小整改或补证，真实数据库验证与业务库分离。 | FR-001/002、ADR-002、[1.1 独立评审处置](docs/team/story-1-1-review-disposition.md)。 | D-021～023 及 [整改验收](docs/team/story-1-1-review-disposition.md#负责人最终验收与状态推进2026-11-24d-023)记录实际关闭和隔离实证。 |
+| D-031 | 接受 1.3 正式六条 AC，不替代其他验证。 | FR-003、Story 1.3 AC-1～6。 | [1.3 验收](_bmad-output/implementation-artifacts/story-1-3-final-acceptance.md)区分独立 55/55 和 D-030 正式读结果。 |
+| D-032 | 批准 1.4 四列基础编辑规格，正式列权限另行确认。 | FR-002/016、ADR-003、[实施规格](_bmad-output/implementation-artifacts/spec-1-4-edit-equipment-basics.md)。 | [1.4 验收](_bmad-output/implementation-artifacts/story-1-4-final-acceptance.md)连接独立复验与最小正式验证，历史 55/55 没有充作新结果。 |
+| D-033 | 优先处理锁后权限等三个整改，保留六项延期及原驳回。 | FR-002/016、PC-008/011、Story 1.4 评审处置。 | 后续复验见[最终验收](_bmad-output/implementation-artifacts/story-1-4-final-acceptance.md)。原决定当轮的独立实跑仍为零。 |
+| D-034 | 在正式 AC 有证据的条件下延期 Q-1/Q-2，Q-3 必须真测 CRLF。 | FR-016、Story 1.4 保存保真及最小授权，不把静态审查当验收。 | [最终验收](_bmad-output/implementation-artifacts/story-1-4-final-acceptance.md)可核对复验与留待事项，未把延期写成已修。 |
+| D-036 | 验收 1.4 并收尾 Epic 1，保留延期和真实结果。 | FR-002/016、[1.4 验收与 Epic 1 核对](_bmad-output/implementation-artifacts/story-1-4-final-acceptance.md)。 | 独立 68/68、10/10 探针与正式验证分别引用，非本次重跑。 |
+| D-041 | 仅授权两初始迁移、精确列权及一条课程演示预约。 | FR-005/007/015、ADR-003/006、R-04，[正式运行记录](_bmad-output/implementation-artifacts/story-2-1-runtime-evidence.md)。 | 保留首次 ACL 失败与后续定向恢复，D-042 才完成验收，不把批准当执行。 |
+| D-042 | 按 2.1 正式 AC 验收，不把后续本人列表或管理员管理入口算作缺陷。 | FR-005～008、NFR-001；FR-009/011 归对应后续 Story。 | [2.1 验收](_bmad-output/implementation-artifacts/story-2-1-final-acceptance.md)有 91/91、实际持久化及 20×10 标准组。 |
+| D-051 | 关闭 M01，W01 在真实 ACL 差集及只读条件下才可推进。 | FR-002/011/018、Story 2.5 AC-8，业务库最小权限。 | [2.5 验收](_bmad-output/implementation-artifacts/story-2-5-final-acceptance.md)区分隔离代码验证与 W01 正式收尾。 |
+| D-052 | 在 W01 实际取证满足后才验收 2.5。 | FR-002/011/015/018、[2.5 规格](_bmad-output/implementation-artifacts/spec-2-5-admin-reservation-query.md)。 | [正式验收](_bmad-output/implementation-artifacts/story-2-5-final-acceptance.md)保留一次精确授权、恢复及 37 条匹配回执。 |
+| D-057 | 批准 2.4 最小现场验证，不执行真实业务取消。 | FR-002/010/018、Story 2.4 AC-1～8。 | [最终验收](_bmad-output/implementation-artifacts/story-2-4-final-acceptance.md)区分正式确认／放弃与隔离取消及故障实测。 |
+| D-061 | 不纳入既有工作区杂项，批准单独实施 2.8。 | FR-002/014/015/018、[2.8 规格](_bmad-output/implementation-artifacts/spec-2-8-admin-cancellation.md)。 | 触发和建议、结果和待验在原条合记。沙箱退出 103 不是通过，后验见 D-063/064 和 [2.8 验收](_bmad-output/implementation-artifacts/story-2-8-final-acceptance.md)。 |
+| D-064 | 只批准 2.8 最小正式验证与条件验收，保留九项延期。 | FR-002/014/015/018、[2.8 正式验收](_bmad-output/implementation-artifacts/story-2-8-final-acceptance.md)。 | 原条合记触发／建议和实际验证。正式不证明取消写路径，正向、故障及竞争以隔离实证为准。 |
+| D-067 | 只补 3.1 管理员现场取证，达到条件后关闭 3.1。 | FR-015/017、ADR-003/006、[3.1 正式验收](_bmad-output/implementation-artifacts/story-3-1-final-acceptance.md)。 | 两列最小 ACL、前后快照及定向恢复有回执。前两批中止保留，不当作通过。 |
+| D-069 | 确认三项 UI 阻塞关闭，两项 P3 保留，只签收 UI。 | FR-002/013 的角色和拒绝入口边界未变。成果绑定 `69321fd`，见 [UI 独立复核](_bmad-output/implementation-artifacts/ui-independent-review-handoff.md)。 | 历史全量与最终定向分开，不把 172/172 算成最终候选的新全量。 |
+| D-070 | 根据五条验收、复盘和既有技术结果确认 Sprint 2 通过，仅进入全项目收尾。 | [Sprint 2 验收](_bmad-output/implementation-artifacts/sprint-2-final-acceptance-2026-12-01.md)，属于阶段验收。 | 原登记无独立 AI 建议项，不倒填。现有验收及技术结果是决定依据，不是决定后新增实测或全项目签收。 |

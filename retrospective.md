@@ -97,6 +97,12 @@ Sprint 2 启动材料见[启动与实验准备](_bmad-output/planning-artifacts/
 | `epic-1-retro-item-2-verification-evidence` | 已见候选 6 阶段退出码、成功标记、输入与归档散列，3.1 也保留失败后只读验证及恢复。建议负责人确认后可记 `done`。 [集成证据](docs/final-integration-and-nfr-evidence-69321fd.md) · [3.1 原件](_bmad-output/implementation-artifacts/story-3-1-final-acceptance.md) |
 | `epic-1-retro-item-3-login-return-path` | 见管理员编辑及角色负例，但本轮未确认同一场景从匿名编辑入口跟随登录、管理员精确返回与师生仍拒绝的整条新回执。保持 `open`，不以普通导航替代。 [最初行动](_bmad-output/implementation-artifacts/epic-1-retro-2026-11-26.md) · [权限台账](docs/final-nfr-002-case-ledger-69321fd.md) |
 
+### 规划深度选择与依据
+
+本项目采用**完整方案设计**。同一设备的并发申请、审批与失效的时间边界，以及师生和业务管理员的权限隔离会跨越多个 Story。若由各会话分别解释，容易产生重复占用、状态转换不一致、越权读写或漏记历史。先以 FR-002、FR-007/008、FR-015/018 明确这些业务要求，再以 ADR-002～006、PC-003～005、PC-008/009 统一服务端授权、设备行锁、锁后判定时刻及状态与历史的原子提交。先定架构和 ADR，才能把共同的不变量拆成各 Story 可验证的 AC，最后在同一系统的两个 Sprint 中实施。 [正式 PRD](_bmad-output/planning-artifacts/PRD.md) · [架构与 ADR](_bmad-output/planning-artifacts/architecture.md) · [项目规则](_bmad-output/planning-artifacts/project-context.md) · [需求到测试追踪](docs/project-traceability.md)
+
+这一档也增加了编写、维护和管理会话上下文的成本。实验 A 可说明两条路径在若干风险边界上的观察差异，但没有可比工时，不能证明全项目的净工时收益。
+
 ### 实验 A 封账分析
 
 实验 A 以原 C（北京时间 **2026-11-29 23:59:59**）封账。X＝2.6，使用 `bmad-build` 并实际读入 PRD、架构与 ADR、项目规则和完整 Story 卡。Y＝2.7，另开开发会话，最初实际只收到「请帮我实现实验室预约系统中管理员拒绝预约的功能。」早期登记的长句是候选，不是实际输入。两组从同一业务源码版本 `10c193e` 起步。原件留在可信本机归档，仓库保留脱敏索引。以下按 PPT 第 29、34 页解释原封账数据，不重冻 S0、不改判 R1、不延长 C。 [实际输入及证据索引](docs/team/experiment-a-implementation-evidence.md) · [课程基线第 5 节](docs/course-requirements.md)
