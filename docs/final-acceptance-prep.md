@@ -16,21 +16,30 @@
 - 三名组员于 2026-12-01 [共同确认复盘定稿](../retrospective.md#三名成员统一确认与历史反馈)。实验 A 已按原口径封账，交付材料及运行入口见[正式清单](final-delivery-manifest-69321fd.md)和 [README](../README.md#windows-本地运行)。
 - [周何馨署名的 2026-12-02 质量复核](team/sprint-planning-quality-review2.md)针对当时的 `e282656` 快照。其关于第二台 Windows 复现及签收的意见保留为历史内部建议，并非新增课程要求。现行依据见[课程基线](course-requirements.md)与[技术验证范围](final-acceptance-draft-69321fd.md#实际验证范围)，不把建议记为已执行，也不改写原 `CONCERNS` 结论。
 
+## 规划基线与交付落实
+
+规划文件保留定稿、规则制定和 Story 设计各阶段的原文。下表用后续提交、决策和验收区分当时状态与最终落实，不把历史措辞读作现行待办。两轮 Sprint 交付同一系统，规划中的「首版」指本次课程交付范围，不代表另有下一版。
+
+| 规划原件 | 最终落实及证据 |
+| --- | --- |
+| [Project Context 第 1、4、5 节](../_bmad-output/planning-artifacts/project-context.md) | 第 8、15 行的「未提交或推送」指正式批准时点，随后已随 [`c65f93e`](https://github.com/yatongwu578-hub/bmad-lab-booking-system/commit/c65f93ed8ace3eb2f194f5eca787366bc09d58da) 定稿入库。PC-008 的 Admin 入口范围及 R-05 取舍保留原文，最终入口见[实际路由](../lab_booking/urls.py)。有关环境、迁移或验证的未完成表述按当时节点理解，实际范围见[技术验证记录](final-acceptance-draft-69321fd.md#实际验证范围)。 |
+| [PRD](../_bmad-output/planning-artifacts/PRD.md) | 18 条 FR 与 2 条 NFR 保留正式编号和范围。「首版」所述不做项仍不属于本次交付，需求到代码与测试见[项目追踪表](project-traceability.md)。 |
+| [架构与 ADR](../_bmad-output/planning-artifacts/architecture.md) | 架构定稿时的待确认项保留。后续显式 Read Committed 见 [D-024](../decision-log.md#d-024-2026-11-25-负责人批准显式-read-committed)，R-04 历史关联约束及取证见 [Story 2.1 验收](../_bmad-output/implementation-artifacts/story-2-1-final-acceptance.md)。 |
+| [Epic 与 Story 设计](../_bmad-output/planning-artifacts/epics.md) | `draft` 是故事设计阶段口径。最终状态以 [Sprint 实况](../_bmad-output/implementation-artifacts/sprint-status.yaml)及两轮验收为准。保留作为验收基线的原始文字及[历史输入散列](../_bmad-output/implementation-artifacts/story-2-1-independent-verification/reviewed-inputs.sha256)，不单独改写引用或复制的规则、需求和 AC。 |
+
 <a name="课程第-2039-页适用性核对"></a>
 
 ## 课程要求适用性核对
 
-本轮未取得课件原件，以下依据 [课程基线](course-requirements.md)、已有团队审核及负责人转述的第 12 页讲者备注，不声明逐页核验正文或讲者备注，不推断未取得的条款。
+依据《BMAD讲义+作业》41 页正文、讲者备注及[教师补充通知与课程基线](course-requirements.md)。
 
-| 区间／重点 | 当前证据与待办 |
+| 课程要求 | 对应证据 |
 | --- | --- |
-| 12、14、15 | 第 12 页讲者备注要求说明规划深度与理由，见[规划深度选择](../retrospective.md#规划深度选择与依据)。可检验的验收标准、架构先行与实施证据见[课程基线](course-requirements.md)和[需求追踪](project-traceability.md)，本轮未核验第 15 页原文。 |
-| 20～24 | 核对四阶段顺序和工作流会话，保留实际续接记录。PRD 18 FR、2 NFR 可查，追溯链见矩阵。20、22 原页无法直接确认。 |
-| 25、26 | 3 Epic、13 Story、103 条编号 AC 是正式规划的可验收拆分；8 条 ADR 含被否决备选及理由，project-context 14 条具体规则。保留实施就绪 CONCERNS 和负责人继续的实际决定，不改写为无顾虑。 |
-| 27、28 | 两轮真实 Story 状态、独立评审、自测/独立/正式回执分开。3.1 有实施、送审、独立接受及正式恢复链，不把完成状态当作回顾已经举行。28 原页无法直接确认。 |
-| 29、30、34 | 实验 A 已按原 C 封账。方法、五项度量及整改阶段的对照边界见[正式证据索引](team/experiment-a-implementation-evidence.md)，结题问题见[复盘](../retrospective.md#实验-a-封账分析)。30 原页无法直接确认。 |
-| 31～33 | 三人真实分工、选题及十类产物见[交付核查](final-delivery-audit-69321fd.md)。正式录屏随仓库交付，根目录 README、decision-log 与 retrospective 均在。 |
-| 35、38 | 11-05 最新通知取消实验 B 与教师分阶段验收，不取消内部质量门槛。不虚构变更，不给旧实验评分自分配分数。老师确认最终截止日期为 2026 年 12 月 12 日，具体时刻与入口按老师指示。 |
-| 36、37、39 | [D-001～D-070](../decision-log.md) 保存真实人类判断，D-001/002/004/005/007 可供抽核实质修改及后验证据，条目计数不代替质量核对。FR-017、FR-018 可抽查到原始 Test，README 公开 AI 使用、真实 Git 历史、未完事项及证据局限。 |
+| 第 12 页备注的规划深度与选档理由，第 14、15 页的可检验 AC 与项目规则 | [规划深度选择及依据](../retrospective.md#规划深度选择与依据)说明完整方案设计的取舍。[正式故事拆分](../_bmad-output/planning-artifacts/epics.md)有 103 条编号 AC，[项目规则](../_bmad-output/planning-artifacts/project-context.md)有 14 条，实际拦截例见复盘。 |
+| 第 21、25～27、39 页的会话纪律、架构先行、就绪检查和独立评审 | [实施就绪记录](../_bmad-output/planning-artifacts/implementation-readiness.md)保留 `CONCERNS` 和实际处置。[Sprint 状态](../_bmad-output/implementation-artifacts/sprint-status.yaml)可查状态流转，[Story 3.1 验收](../_bmad-output/implementation-artifacts/story-3-1-final-acceptance.md)区分开发、自测、独立评审和正式验证。 |
+| 第 29 页的五项度量与三项复盘问题、第 34 页的实验 A | [实验 A 证据](team/experiment-a-implementation-evidence.md)保留对照条件、口径、数据与偏差。[复盘](../retrospective.md#实验-a-封账分析)分析净收益得以判断的边界、结论反转条件、拦截规则、差异来源与 12 个故事的推演。 |
+| 第 32、33 页的选题及十类产物、第 36 页的决策记录 | [交付核查](final-delivery-audit-69321fd.md)涵盖数量、位置、启动入口和两项 NFR 实证。[决策日志](../decision-log.md)保留触发、建议、人工判断及依据、结果和后验，D-001／002／004／005／007 可抽核实质修改。 |
+| 第 37 页的评分关注及第 39 页的 AI 使用声明 | 判断质量重于条目数量。可从 FR-017 和 FR-018 [追到 ADR、Story 与实际测试](project-traceability.md)。[README AI 声明](../README.md#ai-使用声明)与[脱敏会话证据索引](team/final-delivery-evidence-notes-69321fd.md)区分公开证据和本机原件。第 17、37 页的 bmb 为可选加分，第 40 页的参考阅读为建议。 |
+| 第 28、33、35、37、38 页涉及实验 B 与教师阶段验收的原口径 | 按补充通知，实验 B 及 M1～M4 教师阶段验收已取消，不自行重新分配原实验分值。保留两轮 Sprint、实验 A 与内部就绪检查。截止日期为 2026 年 12 月 12 日，只交唯一公开仓库链接。 |
 
 [Sprint 1 已验收及回顾](../_bmad-output/implementation-artifacts/sprint-1-final-acceptance-2026-11-27.md) · [Sprint 计划](../_bmad-output/planning-artifacts/sprint-plan.md) · [Sprint 实况](../_bmad-output/implementation-artifacts/sprint-status.yaml) · [2.8 Git 基线](https://github.com/yatongwu578-hub/bmad-lab-booking-system/commit/850d5fee8cbbfbdd72b11af84da187622b219c40)

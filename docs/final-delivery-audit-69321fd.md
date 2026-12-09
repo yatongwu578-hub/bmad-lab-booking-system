@@ -1,6 +1,6 @@
 # 最终课程交付核查说明
 
-按[课程要求基线](course-requirements.md)与负责人转述的第 12 页讲者备注核对，未取得课件原件，不声称逐页核对。11-05 通知取消实验 B 和教师阶段验收，同一系统的两个 Sprint 与实验 A 仍保留。老师确认最终截止日期为 **2026 年 12 月 12 日**。最终提交为同一系统的两轮迭代成果。
+本说明依据《BMAD讲义+作业》正文、讲者备注及[教师补充通知与课程基线](course-requirements.md)。11-05 通知取消实验 B 和 M1～M4 教师阶段验收，同一系统的两个 Sprint 与实验 A 仍保留。老师确认最终截止日期为 **2026 年 12 月 12 日**。[课程要求与对应证据](final-acceptance-prep.md#课程要求适用性核对)
 
 系统源码、测试、课程产物、Word 项目说明和正式录屏均已发布至公开 GitHub `main`。两轮 Sprint 的 8 条与 5 条 Story 均已验收。`69321fd` 是技术验证对应的源码提交，不是另一个系统。各提交用途见[项目交付文件清单](final-delivery-manifest-69321fd.md#版本与证据追溯)。
 
@@ -12,7 +12,7 @@
 | 2 | [PRD](../_bmad-output/planning-artifacts/PRD.md) | 18 条编号 FR、2 条可测量 NFR，范围和预约边界明确。 |
 | 3 | [架构及 ADR](../_bmad-output/planning-artifacts/architecture.md#4-adr记录架构已正式审核并定稿延期实现细节见第7节) | ADR-001～008 各有被否决的备选及理由，原实施就绪 CONCERNS 和处置保留。 |
 | 4 | [Epic、Story 和编号 AC](../_bmad-output/planning-artifacts/epics.md) | 3 个 Epic、13 条 Story，有正常、拒绝、状态、时间和并发等可检验 AC。 |
-| 5 | [project-context.md](../_bmad-output/planning-artifacts/project-context.md) | 有技术栈及版本、PC-001～014 共 14 条开发规则。 |
+| 5 | [project-context.md](../_bmad-output/planning-artifacts/project-context.md) | 定稿已入库，含技术栈及 PC-001～014 共 14 条开发规则。定稿时的提交状态和后续落实见[规划基线与交付落实](final-acceptance-prep.md#规划基线与交付落实)。 |
 | 6 | [sprint-status.yaml](../_bmad-output/implementation-artifacts/sprint-status.yaml) | 13 条 Story 和 3 个 Epic 均为 done。历史保留初始与中间流转，Retro 行动仍开放。 |
 | 7 | [源码与测试入口](project-traceability.md) · [技术验证记录](final-acceptance-draft-69321fd.md#实际验证范围) | 源码、测试和两项 NFR 证据已入库，评审运行步骤见 [README](../README.md#windows-本地运行)。 |
 | 8 | [根目录决策日志](../decision-log.md) | D-001～D-070 供核对。[结项追溯补注](../decision-log.md#结项追溯补注2026-12-09)区分五项实质修改、后续技术取舍和单纯流程批准，不把 D-006 的定稿确认计作实质修改。 |
