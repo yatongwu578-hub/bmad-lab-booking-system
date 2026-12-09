@@ -4,6 +4,8 @@
 
 学生、教师可以查询设备及占用、提交预约、查看本人结果或取消本人预约。管理员可以维护设备、按设备筛选预约、审核和取消、确认设备状态及查看历史。预约以具体设备和北京时间时段为准，申请成功不等于批准。
 
+两轮 Sprint 是同一系统的两轮迭代，8 条与 5 条 Story 均已验收。本次课程最终提交以[公开仓库 `main`](https://github.com/yatongwu578-hub/bmad-lab-booking-system/tree/main)上的系统源码、测试和交付材料为准。
+
 ## 项目交付材料
 
 - [项目说明文档（Word）](readMe.docx)
@@ -152,11 +154,11 @@ if (-not $env:LAB_BOOKING_SECRET_KEY) {
 
 ## 已有本机验证
 
-以下为已测源码候选 [69321fd](https://github.com/yatongwu578-hub/bmad-lab-booking-system/commit/69321fdefe7a109dd15e15f2e7ec9bbdab0bba66) 的本机技术结果。实际使用按上方步骤操作，测试范围见[技术验证记录](docs/final-acceptance-draft-69321fd.md#实际验证范围)。
+以下技术结果对应源码提交 [69321fd](https://github.com/yatongwu578-hub/bmad-lab-booking-system/commit/69321fdefe7a109dd15e15f2e7ec9bbdab0bba66)。执行环境及覆盖范围见[技术验证记录](docs/final-acceptance-draft-69321fd.md#实际验证范围)。
 
 | 项目 | 实际技术结果 |
 | --- | --- |
-| 最终集成 | 13 条 Story、18 条 FR 已映射。候选定向 Django **12/12**，Chrome 三角色桌面／窄屏 **73 项带文档响应的走查、81 条 HTTP 回执**。历史 **172/172** 不是该候选最终实测结果。 [集成报告与回执](docs/final-integration-and-nfr-evidence-69321fd.md) |
+| 项目集成 | 13 条 Story、18 条 FR 已映射。Django 定向测试 **12/12**，Chrome 三角色桌面／窄屏 **73 项带文档响应的走查、81 条 HTTP 回执**。历史回归 **172/172** 单独记录。 [集成报告与回执](docs/final-integration-and-nfr-evidence-69321fd.md) |
 | NFR-001 并发一致性 | 可绑定的历史 **20 个独立请求 × 10 轮**，每轮 1 成功、19 明确冲突、1 条有效待审占用，零无应答、无重叠有效占用；边界竞争证据分列，未重跑，不作为延迟指标。 [原件版本绑定](_bmad-output/implementation-artifacts/final-acceptance-reuse.receipt.json) |
 | NFR-002 权限隔离 | **175/175，163 例复用、12 例收尾实测**，已登记适用项缺证 0。按角色、入口、方法、对象和授权阶段去重，合法对照、CSRF、格式及方法检查另列。 [收尾报告](docs/final-nfr-002-closeout-69321fd.md) · [逐例台账](docs/final-nfr-002-case-ledger-69321fd.md) |
 
@@ -166,7 +168,7 @@ if (-not $env:LAB_BOOKING_SECRET_KEY) {
 
 课程要求以[老师最新通知和课程基线](docs/course-requirements.md)为准。M1～M4 仅作内部管理，取消阶段性教师验收和实验 B，保留实验 A。两轮 Sprint 属于同一个系统的迭代开发。本作业最终提交唯一 GitHub 项目仓库链接，截止日期为 **2026 年 12 月 12 日**。
 
-规划及过程文档保留各阶段形成时的状态。`project-context.md`、PRD 和 Sprint 计划中的迁移待办、未开发或未提交等属于当时的记录。当前进度以 [Sprint 状态](_bmad-output/implementation-artifacts/sprint-status.yaml)和下表两轮验收为准，配置、启动及使用以本 README 为准。历史证据与当前交付版本的区别见[交付文件清单](docs/final-delivery-manifest-69321fd.md#已发布的交付文档与剩余事项)。
+规划、评审与实施记录保留各阶段形成时的真实状态。项目最终实现以正式源码、Sprint 验收与测试证据为准，配置、启动及使用以本 README 为准。[交付文件清单](docs/final-delivery-manifest-69321fd.md)区分正式交付、历史过程与技术证据。
 
 | 交付内容 | 入口与实际状态 |
 | --- | --- |
@@ -174,7 +176,7 @@ if (-not $env:LAB_BOOKING_SECRET_KEY) {
 | 架构与就绪 | [Architecture／8 条 ADR](_bmad-output/planning-artifacts/architecture.md) · [project-context／14 条规则](_bmad-output/planning-artifacts/project-context.md) · [实施就绪 CONCERNS 及实际处置](_bmad-output/planning-artifacts/implementation-readiness.md) |
 | 迭代 | [3 Epic／13 Story](_bmad-output/planning-artifacts/epics.md) · [Sprint 8／5 计划](_bmad-output/planning-artifacts/sprint-plan.md) · [Sprint 状态](_bmad-output/implementation-artifacts/sprint-status.yaml) · [Sprint 1 验收](_bmad-output/implementation-artifacts/sprint-1-final-acceptance-2026-11-27.md) · [Sprint 2 验收](_bmad-output/implementation-artifacts/sprint-2-final-acceptance-2026-12-01.md) |
 | 人机决策与实验 A | [根目录决策日志](decision-log.md) · [实验 A 封账、五项度量和局限](docs/team/experiment-a-implementation-evidence.md) · [延期台账](_bmad-output/implementation-artifacts/deferred-work.md) |
-| 项目收尾 | [根目录复盘](retrospective.md)包含两轮回顾，Sprint 2 与项目复盘已由三名组员统一确认定稿。[十类产物和 PPT 核查](docs/final-delivery-audit-69321fd.md) · [交付文件清单](docs/final-delivery-manifest-69321fd.md) · [最终验收记录草稿](docs/final-acceptance-draft-69321fd.md)。 |
+| 项目复盘与交付 | [根目录复盘](retrospective.md)包含两轮回顾及三名组员对复盘定稿的确认。[十类产物和 PPT 核查](docs/final-delivery-audit-69321fd.md) · [交付文件清单](docs/final-delivery-manifest-69321fd.md) · [技术验证记录](docs/final-acceptance-draft-69321fd.md)。 |
 
 | 成员 | 实际分工与贡献 |
 | --- | --- |

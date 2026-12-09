@@ -30,7 +30,7 @@
 
 **NFR-001 达到正式技术阈值。** [标准原档](../_bmad-output/implementation-artifacts/story-2-1-recheck-2ee949f8d8014388a2d9792c86a4978c/story-2-1-run-20261126-173610-155-37026c15/nfr001-standard.jsonl) 各轮实际 20 个独立连接，10/10 每轮 1 成功、19 明确冲突、1 条有效待审，零无应答，夹具清理。现版未修改申请竞争核心。T-01/T-02 补充由 2.4、2.6/2.7、2.8、3.1 的隔离原件支持，真锁等待、等待后跨开始/结束、先判定后跨界提交分别验证，精确等点来自受控时间，不计入标准组。不证明响应时间；不因 NFR-001 达标就提前关 Story 或整体验收。
 
-**候选技术结论。** NFR-001 历史 20×10 已 [绑定最终 UI 候选](../_bmad-output/implementation-artifacts/final-acceptance-reuse.receipt.json)，未重跑；NFR-002 完成逐例去重，为 **175/175（163 例复用、12 例收尾实测）**。Story 3.1 自身的 50/50 不当作项目总分母。见 [NFR-002 收尾](final-nfr-002-closeout-69321fd.md) 和 [最终验收草稿](final-acceptance-draft-69321fd.md)，技术结论不代替负责人签收。配置、启动与使用参见 [README](../README.md#windows-本地运行)。
+**项目技术验证。** NFR-001 历史 20×10 已 [绑定技术验证对应源码](../_bmad-output/implementation-artifacts/final-acceptance-reuse.receipt.json)，未重跑；NFR-002 完成逐例去重，为 **175/175（163 例复用、12 例收尾实测）**。Story 3.1 自身的 50/50 不当作项目总分母。见 [NFR-002 收尾](final-nfr-002-closeout-69321fd.md) 和 [技术验证记录](final-acceptance-draft-69321fd.md)，各结果按原证据范围引用。配置、启动与使用参见 [README](../README.md#windows-本地运行)。
 
 ## 历史证据的公开查阅入口
 

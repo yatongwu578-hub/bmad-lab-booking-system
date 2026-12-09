@@ -1,8 +1,8 @@
-# 最终交付核查 · 69321fd
+# 最终课程交付核查说明
 
-按[课程要求基线](course-requirements.md)与负责人转述的第 12 页讲者备注核对，未取得课件原件，不声称逐页核对。11-05 通知取消实验 B 和教师阶段验收，同一系统的两个 Sprint 与实验 A 仍保留。老师确认最终截止日期为 **2026 年 12 月 12 日**。本页不是项目最终验收决定。
+按[课程要求基线](course-requirements.md)与负责人转述的第 12 页讲者备注核对，未取得课件原件，不声称逐页核对。11-05 通知取消实验 B 和教师阶段验收，同一系统的两个 Sprint 与实验 A 仍保留。老师确认最终截止日期为 **2026 年 12 月 12 日**。最终提交为同一系统的两轮迭代成果。
 
-已测业务证据仍绑定 `69321fd`。2026-12-08 的核查快照以公开 GitHub `main`（`24093f9`）为准，下表同步正式录屏发布后的交付状态。版本关系见[交付文件清单](final-delivery-manifest-69321fd.md#已发布的交付文档与剩余事项)。
+系统源码、测试、课程产物、Word 项目说明和正式录屏均已发布至公开 GitHub `main`。两轮 Sprint 的 8 条与 5 条 Story 均已验收。`69321fd` 是技术验证对应的源码提交，不是另一个系统。各提交用途见[项目交付文件清单](final-delivery-manifest-69321fd.md#版本与证据追溯)。
 
 ## 第 33 页十类产物
 
@@ -24,9 +24,9 @@
 - **Sprint 与 Git。** Sprint 1 为八条，2026-11-27 完成验收（D-053）；Sprint 2 为五条，最后一条 3.1 于 11-30 验收，12-01 整体通过（D-070）。原独立评审、逐 Story 处置和验收沿各轮索引查阅。Git 可从初始状态 `779d9a5`、Story 1.1 中间提交 `dd2ec5c`／`40808cf` 到 `2333c05`，以及两轮后续增量抽查状态演进。 [Sprint 1](../_bmad-output/implementation-artifacts/sprint-1-final-acceptance-2026-11-27.md) · [Sprint 2](../_bmad-output/implementation-artifacts/sprint-2-final-acceptance-2026-12-01.md) · [Git 状态历史](https://github.com/yatongwu578-hub/bmad-lab-booking-system/commits/69321fdefe7a109dd15e15f2e7ec9bbdab0bba66/_bmad-output/implementation-artifacts/sprint-status.yaml)
 - **人机决策。** 数量门槛可核对 D-001～D-015 的触发、建议、判断、结果和后验，并从后续评审及验收记录核对闭环。五个实质修改示例依次为纠正痛点分类、恢复未来日期预约、补规模并改度量、重构简报正文、把单纯人工收尾改为按需失效。没有记录的理由或原始会话 URL 不补造。 [决策日志](../decision-log.md) · [脱敏会话索引](team/final-delivery-evidence-notes-69321fd.md)
 - **两条追溯链。** FR-017（设备状态）→ ADR-003/006 → Story 3.1 AC-5/6/7 → 两种设备不可用状态与提交／批准的双序实测。FR-018（按需失效）→ ADR-004/005/006 → 2.2 AC-2/7、2.8 AC-4/8、3.1 AC-6/7/8 → 授权候选固定、真实跨越开始边界、回滚及历史。 [可点击的 AC、测试及原始回执](project-traceability.md)
-- **两项 NFR。** NFR-001 复用原 20×10 竞争实测，每轮 1 成功、19 冲突、1 条有效待审，无无应答、无重叠占用，经源码对账绑定候选，不是性能指标。NFR-002 现有 175/175，163 项复用、12 项收尾实测，适用项缺证 0，合法对照与 CSRF 等分列。 [NFR-001 原件与版本对账](final-integration-and-nfr-evidence-69321fd.md#nfr-001--技术阈值满足历史实测可绑定) · [NFR-002 逐例台账](final-nfr-002-case-ledger-69321fd.md)
+- **两项 NFR。** NFR-001 复用原 20×10 竞争实测，每轮 1 成功、19 冲突、1 条有效待审，无无应答、无重叠占用，经源码对账绑定 `69321fd`，不是性能指标。NFR-002 为 175/175，163 项复用、12 项收尾实测，适用项缺证 0，合法对照与 CSRF 等分列。 [NFR-001 原件与版本对账](final-integration-and-nfr-evidence-69321fd.md#nfr-001--技术阈值满足历史实测可绑定) · [NFR-002 逐例台账](final-nfr-002-case-ledger-69321fd.md)
 - **实验 A。** X 用完整 BMAD 规划实现管理员批准预约，Y 在独立开发会话中仅依据一句需求实现拒绝预约。两组由同一人同日使用同一宿主和模型操作，分别保存独立代码评审前的初次实现结果（S0），并在独立会话中按统一标准首评，补证步骤不完全相同。每组 1 条 Story，X/Y 的独立会话数 3/3、首评通过率 0%/0%、项目规则违反 0/2、ADR 偏离 0/2、done 后返工 0/0。差异集中在锁后判时和业务拒绝边界。Y 原开发会话在保存 S0 后、独立首评启动前接触 X 材料，未发现 X 的评审结论直接进入 Y 独立首评。整改继续沿用该开发会话，加上样本小且非随机，结果的归因有限。12 条 Story 情景值为 0／0／24／24／0，两类问题可能重叠，不等于实测收益或节省工时。 [封账、三问与原件索引](team/experiment-a-implementation-evidence.md)
 
-## 提交方式与验收状态
+## 课程提交方式
 
-最终只交唯一 GitHub 项目链接，具体截止时刻和提交入口以老师通知为准。全项目最终验收由负责人另行决定。 [课程基线](course-requirements.md) · [技术验证范围](final-acceptance-draft-69321fd.md#实际验证范围)
+课程截止日期为 **2026 年 12 月 12 日**，只提交[唯一公开 GitHub 仓库链接](https://github.com/yatongwu578-hub/bmad-lab-booking-system)，具体时刻和入口以老师通知为准。[团队成员与分工](../README.md#课程交付与团队) · [AI 使用声明](../README.md#ai-使用声明) · [课程基线](course-requirements.md)

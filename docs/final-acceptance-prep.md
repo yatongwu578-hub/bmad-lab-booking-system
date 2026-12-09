@@ -1,6 +1,6 @@
-# Sprint 2 与全项目最终验收准备
+# 项目验收与课程要求核对
 
-本页始于 2026-11-30（北京时间），在 2026-12-08 的核查基础上同步正式录屏交付状态。本页是验收包和缺口清单，不代替正式运行或负责人最后确认。两轮 Story 为 **8/5**，不重排。
+两轮 Sprint 是同一实验室设备预约管理系统的两轮迭代，范围为 **8／5 条 Story**，均按原口径验收。下列入口区分 Story 验收、技术实测、历史意见与课程交付。
 
 | Sprint 2 范围 | 当前状态及可交验的证据 |
 | --- | --- |
@@ -9,13 +9,12 @@
 | 2.8 管理员取消 | 已验收，D-064；正式不进行写入，复杂条件由隔离承担。 [2.8 最终验收](../_bmad-output/implementation-artifacts/story-2-8-final-acceptance.md) |
 | 3.1 设备状态 | 已最终验收，13 条 Story、3 个 Epic 均为 `done`。D-066 六项延期不销账。 [3.1 最终验收](../_bmad-output/implementation-artifacts/story-3-1-final-acceptance.md) |
 
-## 收尾顺序
+## 项目验收证据
 
-1. [全系统 UI 优化](ui-optimization-handoff.md) 已于 2026-12-01 通过负责人最终人工验收，仅限 UI。三项独立复核阻塞关闭，两项 P3 非阻塞延期。发布候选已完成本机桌面和移动尺寸三角色集成验证。原机不重放历史正式授权或正式冒烟。 [UI 验收证据](../_bmad-output/implementation-artifacts/ui-independent-review-handoff.md) · [本机集成报告](final-integration-and-nfr-evidence-69321fd.md)
-2. [FR/ADR/Story/AC/Test](project-traceability.md) 可追溯 18 条 FR。NFR-001 历史 20×10 与相关核心源码已绑定；NFR-002 逐例去重后 175/175，163 例复用，12 例收尾实测。三项技术结论不替代负责人决定。 [最终验收草稿](final-acceptance-draft-69321fd.md) · [权限逐例台账](final-nfr-002-case-ledger-69321fd.md)
-3. [README](../README.md#windows-本地运行) 提供新环境从克隆到三角色操作及已有环境启动的路径。演示使用本机合成数据，覆盖运行、风险分支、两次迭代、真实人类取舍，以及实验 A 指标和局限，不录密钥、Cookie 或个人信息。不把操作说明当成实测记录。
-4. 公开 GitHub `main` 已包含负责人确认的 [Word 项目说明](../readMe.docx)、实验 A 补充证据及交付文档。运行说明以 [README](../README.md#windows-本地运行) 为准，实测范围见[技术验证记录](final-acceptance-draft-69321fd.md#实际验证范围)。 [交付版本与文件清单](final-delivery-manifest-69321fd.md#已发布的交付文档与剩余事项)
-5. 负责人已按 [D-070](../decision-log.md#d-070-2026-12-01-负责人确认-sprint-2-整体验收通过) 确认 Sprint 2 整体验收通过。全项目验收仍待负责人另作决定。根目录 [复盘](../retrospective.md#三名成员统一确认与历史反馈) 已于 2026-12-01 获三名组员统一确认并定稿。实验 A 封账、开放延期和行动状态不变。负责人确认的[正式演示录屏](demo/实验室设备预约管理系统-演示视.mp4)随仓库交付，下载入口见 [README](../README.md#项目交付材料)。最终只交唯一 GitHub 项目链接，**截止 2026 年 12 月 12 日**，具体时刻及提交入口待负责人核实。
+- [Sprint 1 整体验收](../_bmad-output/implementation-artifacts/sprint-1-final-acceptance-2026-11-27.md)记录 8 条 Story 的验收及实际收尾日期。[Sprint 2 整体验收](../_bmad-output/implementation-artifacts/sprint-2-final-acceptance-2026-12-01.md)记录负责人于 2026-12-01 确认 5 条 Story 所属 Sprint 整体通过的决定（[D-070](../decision-log.md#d-070-2026-12-01-负责人确认-sprint-2-整体验收通过)）。
+- [UI 专项验收](ui-optimization-handoff.md)保留 D-069 的实际范围。三项独立复核阻塞关闭，两项 P3 非阻塞延期维持原记录。[集成测试与两项 NFR](final-acceptance-draft-69321fd.md#实际验证范围)按各自的证据范围引用，不等同于全项目人工验收。
+- 三名组员于 2026-12-01 [共同确认复盘定稿](../retrospective.md#三名成员统一确认与历史反馈)。实验 A 已按原口径封账，交付材料及运行入口见[正式清单](final-delivery-manifest-69321fd.md)和 [README](../README.md#windows-本地运行)。
+- [周何馨署名的 2026-12-02 质量复核](team/sprint-planning-quality-review2.md)针对当时的 `e282656` 快照。其关于第二台 Windows 复现及签收的意见保留为历史内部建议，并非新增课程要求。现行依据见[课程基线](course-requirements.md)与[技术验证范围](final-acceptance-draft-69321fd.md#实际验证范围)，不把建议记为已执行，也不改写原 `CONCERNS` 结论。
 
 <a name="课程第-2039-页适用性核对"></a>
 

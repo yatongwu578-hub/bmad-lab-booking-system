@@ -19,7 +19,7 @@
 
 **前轮跟踪。** epic-1-retro-item-1-windows-preflight 已在 W01 有同形预检证据；环境预检与启动指引见 [README](README.md#windows-本地运行)。epic-1-retro-item-2-verification-evidence 已有阶段和独立只读恢复实例。epic-1-retro-item-3-login-return-path 维持原任务，2.5 的拒绝和合法导航不替代编辑路由回归。三项仍按原状态跟踪，未经人工确认不代改。这些都是改进提案，不增加 Story 或自动实施。 [状态与行动项](_bmad-output/implementation-artifacts/sprint-status.yaml)
 
-Sprint 2 启动材料见[启动与实验准备](_bmad-output/planning-artifacts/sprint-2-startup-and-experiment-a.md#三人一次集中确认)。本次三人对复盘定稿的确认另见[统一确认记录](#三名成员统一确认与历史反馈)，不用于推定启动会议或录屏已经完成。 [课程基线](docs/course-requirements.md)
+Sprint 2 启动材料见[启动与实验准备](_bmad-output/planning-artifacts/sprint-2-startup-and-experiment-a.md#三人一次集中确认)。本次三人对复盘定稿的确认另见[统一确认记录](#三名成员统一确认与历史反馈)，不用于推定当时已召开启动会议。 [课程基线](docs/course-requirements.md)
 
 ## 实验 A 业务实施截面（D1，非 C 封账）
 
@@ -29,9 +29,9 @@ Sprint 2 启动材料见[启动与实验准备](_bmad-output/planning-artifacts/
 
 目前 Y−X 的故事会话差为 0、首过率差为 0 个百分点、R1 规则命中差为 +2。命中主要集中在锁后唯一取时和业务拒绝不能撤销合法 FR-018 的边界。12 个故事的机械情景是 0 个额外首过、0 个额外会话，规则命中差情景为 24；这些计数不能直接抵扣规划工时。共同计时与 C 期末证据未齐，净收益不预判。样本仅两条，处理方式与不同故事绑定，另有 Y 的 S0 后、整改前跨组评审材料暴露，必须限制因果解释。详见 [实际度量及分析材料](docs/team/experiment-a-implementation-evidence.md)。
 
-正式验证不造样，只对已核验的终态详情进行 Chrome 验证，批准与拒绝正向、并发和故障仍绑定隔离证据。正式工具第一次启动器/子进程 PID 判断失败及后续真实恢复均保留，没有覆盖首评或印证业务回归。下一步仅 [Story 2.8 开发准备](_bmad-output/implementation-artifacts/story-2-8-build-handoff.md)，Sprint 8/5 不变。
+正式验证不造样，只对已核验的终态详情进行 Chrome 验证，批准与拒绝正向、并发和故障仍绑定隔离证据。正式工具第一次启动器/子进程 PID 判断失败及后续真实恢复均保留，没有覆盖首评或印证业务回归。当时的交接环节为 [Story 2.8 开发准备](_bmad-output/implementation-artifacts/story-2-8-build-handoff.md)，Sprint 8/5 不变。
 
-## Sprint 2 回顾准备与实验 A 期末
+## Sprint 2 历史回顾截面与实验 A 期末
 
 2026-11-30 整理证据，**不是团队回顾会议或项目最终验收**。原 Sprint 2 五条为 2.4、2.6、2.7、2.8、3.1，均已完成 Story 验收。3.1 四层独立评审、隔离复验及正式定向恢复均有实证。计划结束日为 11-29，如实保留 11-30 的实际复验和验收日期，不重写 Sprint 开始与结束。 [3.1 最终验收](_bmad-output/implementation-artifacts/story-3-1-final-acceptance.md) · [项目验收包](docs/final-acceptance-prep.md)
 
@@ -44,11 +44,11 @@ Sprint 2 启动材料见[启动与实验准备](_bmad-output/planning-artifacts/
 
 **实验 A C 期末**为北京时间 2026-11-29 23:59:59，不延长。X/Y 到 done 会话数 3/3，R1 通过率 0%/0%，PC 规则命中 0/2，累计 ADR 偏离 0/2，done 后返工 0/0。两个 Y 偏离已整改但仍计累计。12 个故事情景按原差值只能说明潜在规则和架构问题的量级，不能折换净工时。实验设计与结果的适用范围见[实验 A 封账分析](#实验-a-封账分析)。 [期末度量、证据与三问](docs/team/experiment-a-implementation-evidence.md)
 
-**交付跟踪。** UI 专项已按 D-069 验收。最终集成、NFR-001 证据复用与 NFR-002 逐例核验见 [最终验收草稿](docs/final-acceptance-draft-69321fd.md)，不代替全项目签收。三人统一确认记录见下文，负责人验收决定和演示录屏仍以各自的实际记录为准。
+**集成与质量证据。** UI 专项已按 D-069 验收。集成测试、NFR-001 证据复用和 NFR-002 逐例核验见[技术验证记录](docs/final-acceptance-draft-69321fd.md)。各项结论按记录中的实际范围引用。
 
 ## Sprint 2 收尾与项目复盘 · 2026-12-01
 
-**复盘已定稿。** 依据 2026-12-01（北京时间）本会话收到的三名成员统一确认，定稿此前已审阅的 Sprint 2 复盘结论。按 BMAD 6.12.4 的 Retrospective，以 Sprint 2 五条 Story 为主，结合 Epic 2、3 的整体证据和项目候选，沿用 Epic 1／Sprint 1 的既有回顾。复盘定稿、逐条 Story 验收与负责人整体签收分别记录。
+**复盘已定稿。** 依据 2026-12-01（北京时间）本会话收到的三名成员统一确认，定稿此前已审阅的 Sprint 2 复盘结论。按 BMAD 6.12.4 的 Retrospective，以 Sprint 2 五条 Story 为主，结合 Epic 2、3 的整体证据和当时的集成证据，沿用 Epic 1／Sprint 1 的既有回顾。复盘定稿、逐条 Story 验收与 Sprint 整体验收分别留证。
 
 课程页码按仓库[课程基线](docs/course-requirements.md)的摘录核对。第 38 页对应两轮内部推进、Sprint 2 收尾、实验 A 和最终交付，不恢复老师已取消的阶段性验收或实验 B。对外配置、启动和使用统一以 [README](README.md#windows-本地运行) 为准。
 
@@ -59,15 +59,15 @@ Sprint 2 启动材料见[启动与实验准备](_bmad-output/planning-artifacts/
 | Sprint 1 | 1.1、1.2、1.3、1.4、2.1、2.2、2.3、2.5，共 8/8 条 Story 逐项验收。计划 11-26 结束，最后验收 11-27，负责人在 D-053 确认。Sprint 1 承担登录、设备基础管理、申请、占用和查询，以及 NFR-001 首次正式取证。 [Sprint 1 验收](_bmad-output/implementation-artifacts/sprint-1-final-acceptance-2026-11-27.md) · [收尾提交 33ff1eb](https://github.com/yatongwu578-hub/bmad-lab-booking-system/commit/33ff1eb86a1101db5033a4232a121a08d66a4c03) |
 | Sprint 2 | 原范围 2.4、2.6、2.7、2.8、3.1，5/5 已按各 Story 依据验收。计划结束日 11-29，3.1 正式恢复及验收发生于 11-30。不把最早 Story 的实施记录当成三人集中启动确认。 [计划](_bmad-output/planning-artifacts/sprint-plan.md) · [Sprint 2 逐项验收索引](docs/final-acceptance-prep.md) · [3.1 收尾提交 49f0b94](https://github.com/yatongwu578-hub/bmad-lab-booking-system/commit/49f0b94b236a70073e20e5fe10f883ed6e11f62c) |
 | 原生追踪 | 3 个 Epic／13 条 Story 均为 `done`。BMAD `detect-epic --epic` 核对 Epic 2 为 8 条、Epic 3 为 1 条，二者 `pending_stories` 均为空。Epic 1 原复盘维持 `done`，本次综合复盘覆盖 Epic 2、3，两项复盘键同步为 `done`，只表示回顾完成。Story、Epic、延期及既有行动状态不变。 [状态文件](_bmad-output/implementation-artifacts/sprint-status.yaml) · [状态历史](https://github.com/yatongwu578-hub/bmad-lab-booking-system/commits/main/_bmad-output/implementation-artifacts/sprint-status.yaml) |
-| Git 与证据盘点 | Epic 2 范围 `930d3cb^..850d5fe`，包含首条 2.1，不因 Sprint 边界漏掉前置。Epic 3 范围 `850d5fe..49f0b94`。Sprint 2 业务为 `33ff1eb..49f0b94`，全项目候选增加 `49f0b94..69321fd` 的 UI，独立评审按这个边界区分。BMAD Git 证据工具在三段（Epic 2、Epic 3、Sprint 2 加 UI）均未识别合并提交。回读正式 Epics、Story 规格／验收、决策日志、可用会话摘要及运行回执，未重构未见的会话内容或团队工时。 [Story 与 AC](_bmad-output/planning-artifacts/epics.md) · [决策日志](decision-log.md) · [候选提交 69321fd](https://github.com/yatongwu578-hub/bmad-lab-booking-system/commit/69321fdefe7a109dd15e15f2e7ec9bbdab0bba66) |
+| Git 与证据盘点 | Epic 2 范围 `930d3cb^..850d5fe`，包含首条 2.1，不因 Sprint 边界漏掉前置。Epic 3 范围 `850d5fe..49f0b94`。Sprint 2 业务为 `33ff1eb..49f0b94`，技术验证对应的源码包含 `49f0b94..69321fd` 的 UI，独立评审按这个边界区分。BMAD Git 证据工具在三段（Epic 2、Epic 3、Sprint 2 加 UI）均未识别合并提交。回读正式 Epics、Story 规格／验收、决策日志、可用会话摘要及运行回执，未重构未见的会话内容或团队工时。 [Story 与 AC](_bmad-output/planning-artifacts/epics.md) · [决策日志](decision-log.md) · [技术验证对应源码 69321fd](https://github.com/yatongwu578-hub/bmad-lab-booking-system/commit/69321fdefe7a109dd15e15f2e7ec9bbdab0bba66) |
 | Story 行为 | 2.4 的正式外层失败及离线回放均保留，实际取消、交错及故障由独立隔离原件支撑。2.6/2.7 和 2.8 的正向、双序竞争及失败依赖隔离实测，正式只读终态不能替代正向。3.1 保留两次隔离失败、定向恢复、完整独立批和正式 Chrome 恢复，独立批 Django 171 通过／1 既有可选跳过、探针 45/45、HTTP 权限拒绝 50/50。 [2.4](_bmad-output/implementation-artifacts/story-2-4-final-acceptance.md) · [2.6/2.7](_bmad-output/implementation-artifacts/story-2-6-2-7-final-acceptance.md) · [2.8](_bmad-output/implementation-artifacts/story-2-8-final-acceptance.md) · [3.1](_bmad-output/implementation-artifacts/story-3-1-final-acceptance.md) |
-| 最终候选行为 | `69321fd` 本机集成技术验证通过。Django 12/12，Chrome 三角色桌面／窄屏 73 项带文档响应的走查、81 条 HTTP 回执；历史 172/172 不算候选新结果。NFR-001 通过版本绑定的历史实测满足正式阈值，20×10 每轮 1 成功、19 明确冲突、1 有效待审占用，零无应答、无重叠。NFR-002 技术验证 175/175＝163 个复用＋12 个收尾实测，合法对照、CSRF、格式和方法检查分列。本次只读已执行批次，不重跑。 [集成报告与回执](docs/final-integration-and-nfr-evidence-69321fd.md#本轮实际回执) · [NFR-001 版本绑定回执](_bmad-output/implementation-artifacts/final-acceptance-reuse.receipt.json) · [NFR-002 收尾与回执](docs/final-nfr-002-closeout-69321fd.md) · [逐例台账](docs/final-nfr-002-case-ledger-69321fd.md) |
+| 项目集成与 NFR | `69321fd` 本机集成技术验证通过。Django 12/12，Chrome 三角色桌面／窄屏 73 项带文档响应的走查、81 条 HTTP 回执；历史 172/172 单独记录。NFR-001 通过版本绑定的历史实测满足正式阈值，20×10 每轮 1 成功、19 明确冲突、1 有效待审占用，零无应答、无重叠。NFR-002 技术验证 175/175＝163 个复用＋12 个收尾实测，合法对照、CSRF、格式和方法检查分列。本次只读已执行批次，不重跑。 [集成报告与回执](docs/final-integration-and-nfr-evidence-69321fd.md#本轮实际回执) · [NFR-001 版本绑定回执](_bmad-output/implementation-artifacts/final-acceptance-reuse.receipt.json) · [NFR-002 收尾与回执](docs/final-nfr-002-closeout-69321fd.md) · [逐例台账](docs/final-nfr-002-case-ledger-69321fd.md) |
 
 ### Sprint 2 五条 Story 逐项结账
 
 正式范围仍是 **Sprint 1 八条、Sprint 2 五条**。下表中的日期是已有 Story 验收日期；各次批准的范围按原决定，不推定 Sprint 或全项目签收。原验收、回执和独立评审中的执行阶段各自保留。
 
-| Story | 已交付及实证 | 原延期／处置与待负责人核对 |
+| Story | 已交付及实证 | 已有处置与原延期记录 |
 | --- | --- | --- |
 | **2.4 本人取消** · 11-28，D-057 | 师生可在开始前取消本人待审或已批准预约；隔离实测覆盖释放占用、时序、失败与历史，整改后独立 Django 135/135、探针 17/17。正式批 27 条 Chrome 文档请求，无产品 POST，原外层退出 1，后来的汇总恢复是离线回放。 [验收与独立回执](_bmad-output/implementation-artifacts/story-2-4-final-acceptance.md) · [提交 10c193e](https://github.com/yatongwu578-hub/bmad-lab-booking-system/commit/10c193e289753592903549dcd483c65ff3886bb1) | M01 已关闭，R01 原不采纳。P01～P13 条件延期，D01 延期并承接 2.5-D02。请核对交付包是否含 P01 需要的规格、检查点及基线清单；隔离工具共用租约和断言改进按原节点跟踪，不当作已修复。 |
 | **2.6 管理员批准** · 11-28，D-060 | 开始前、待审且设备可用才批准，保留占用并追加历史。隔离组合实测批准先行和拒绝先行两种等锁顺序，批准获胜时同一时段重申 409；正式只读终态未执行批准。 [联合验收](_bmad-output/implementation-artifacts/story-2-6-2-7-final-acceptance.md) · [提交 2c6380a](https://github.com/yatongwu578-hub/bmad-lab-booking-system/commit/2c6380ac608b356df5f0be8251fa4882327e3eab) | D-059 关闭 D01 和 P01～P10，D02 已按原时段和锁内复核口径处置，不是待修缺陷。原 W01——隔离探针超时后处理线程与夹具清理竞态——仍是未证实的延期，需负责人确定后续是否核查。这里的 W01 不是 Story 2.5 的正式授权批。 |
@@ -85,8 +85,8 @@ Sprint 2 启动材料见[启动与实验准备](_bmad-output/planning-artifacts/
 | --- | --- |
 | **共享事务约束得以延续。** 申请、审批、拒绝、取消和设备状态变更复用设备行锁及锁后复核，业务状态与审计在同一事务。拒绝不等于回滚合法按需失效，执行器失败也不等于写失败。UI 增量 `49f0b94..69321fd` 未变更 service、model 或 migration。 [预约服务](reservations/services.py) · [设备服务](equipment/services.py) · [审计服务](audit/services.py) · [FR-017/018 追溯](docs/project-traceability.md) | 保留既有设计。用 **FR-017 → ADR-003/006 → 3.1 → 双向状态交错** 与 **FR-018 → ADR-004/005/006 → 2.2/2.8/3.1 → 冻结候选、等锁跨时刻及回滚** 两条链做抽查。延期不销账。 |
 | **读展示仍有跨语句快照风险。** 管理端查询仅锁初始待审设备，已批准记录的摘要和原因／历史分次读取。2.8 已增加批准后取消写入，因此在 Read Committed 下，取消若在两次读取之间提交，静态路径允许页面旧摘要配新历史。3.1 的设备摘要与历史两次读取是同类边界。不是本轮实跑观测，不否定写入原子性或 NFR-001。 [预约查询与取消](reservations/services.py#L314-L474) · [设备历史查询](equipment/services.py#L219-L228) · [既有 2.5-D05、2.8-D02、3.1-D01](_bmad-output/implementation-artifacts/deferred-work.md) | 继续跟踪原编号。请负责人明确 2.5-D05 的后续验证处置，不把现有走查覆盖当作已验证两次读取之间的提交。以后安排定向交错，并分别断言状态摘要与历史行，不改需求或直接重写锁。 |
-| **变更聚集于预约视图与服务。** 从 33ff1eb 到候选，`reservations/views.py` 净增 288 行，`reservations/services.py` 净增 194 行。取消、批准和拒绝有相似的入口校验、错误与返回处理，但角色、取消截止和原因各不相同，不能单凭行数认定结构缺陷或粗合并。 [预约视图](reservations/views.py) · [规格与不同 AC](_bmad-output/planning-artifacts/epics.md) | 当前不重构。维护相似入口时先对照完整业务分支和拒绝／未知结果，优先补共用断言与清晰的读写边界。 |
-| **启动说明与运行证据是不同材料。** 本机批次绑定业务候选 `69321fd`，不证明后续 README 首次配置脚本已实跑。 [README 启动入口](README.md#windows-本地运行) · [本机归档](docs/final-integration-and-nfr-evidence-69321fd.md#本轮实际回执) | 对外使用说明只引用 README。负责人核对交付版本、说明和应纳入的脱敏证据，不把静态核对补写成运行结果。 |
+| **变更聚集于预约视图与服务。** 从 `33ff1eb` 到 `69321fd`，`reservations/views.py` 净增 288 行，`reservations/services.py` 净增 194 行。取消、批准和拒绝有相似的入口校验、错误与返回处理，但角色、取消截止和原因各不相同，不能单凭行数认定结构缺陷或粗合并。 [预约视图](reservations/views.py) · [规格与不同 AC](_bmad-output/planning-artifacts/epics.md) | 当前不重构。维护相似入口时先对照完整业务分支和拒绝／未知结果，优先补共用断言与清晰的读写边界。 |
+| **统一运行入口与取证方式。** [README](README.md#windows-本地运行)提供环境配置、数据库初始化和启动说明。[技术验证记录](docs/final-acceptance-draft-69321fd.md#实际验证范围)载明集成测试、并发一致性和权限隔离验证的环境、范围及结果。 | 将使用说明和实测证据分开维护，测试报告保留对应的源码提交与原始回执。 |
 | **目录筛选的正向匹配断言可补强。** 实现按编号、名称、类别、位置匹配。当前探针检查状态筛选、无匹配、清空和无新增 HTTP，不逐项断言四字段的关键词正向命中。不是当前筛选故障。 [筛选实现](accounts/templates/ui/_catalog_filter.html#L23-L37) · [现有探针](reservations/management/commands/verify_ui.py#L296-L317) | 建议下次维护分别用仅命中一个字段的夹具断言。维持 D-069 UI 人工结论，不扩大交付范围。 |
 
 ### 前轮行动、项目度量与实验 A
@@ -94,7 +94,7 @@ Sprint 2 启动材料见[启动与实验准备](_bmad-output/planning-artifacts/
 | Epic 1 开放行动 ID | 进展及建议状态（未写回） |
 | --- | --- |
 | `epic-1-retro-item-1-windows-preflight` | W01 有同型预检，最终隔离批有阶段回执。建议负责人核对原行动要求的各预检项是否都已落地；本轮不改状态。 [W01](_bmad-output/implementation-artifacts/story-2-5-w01-recovery-evidence.md) · [集成回执](docs/final-integration-and-nfr-evidence-69321fd.md) |
-| `epic-1-retro-item-2-verification-evidence` | 已见候选 6 阶段退出码、成功标记、输入与归档散列，3.1 也保留失败后只读验证及恢复。建议负责人确认后可记 `done`。 [集成证据](docs/final-integration-and-nfr-evidence-69321fd.md) · [3.1 原件](_bmad-output/implementation-artifacts/story-3-1-final-acceptance.md) |
+| `epic-1-retro-item-2-verification-evidence` | 集成回执记录了 6 阶段退出码、成功标记、输入与归档散列，3.1 也保留失败后只读验证及恢复。该行动保持原登记状态。 [集成证据](docs/final-integration-and-nfr-evidence-69321fd.md) · [3.1 原件](_bmad-output/implementation-artifacts/story-3-1-final-acceptance.md) |
 | `epic-1-retro-item-3-login-return-path` | 见管理员编辑及角色负例，但本轮未确认同一场景从匿名编辑入口跟随登录、管理员精确返回与师生仍拒绝的整条新回执。保持 `open`，不以普通导航替代。 [最初行动](_bmad-output/implementation-artifacts/epic-1-retro-2026-11-26.md) · [权限台账](docs/final-nfr-002-case-ledger-69321fd.md) |
 
 ### 规划深度选择与依据
@@ -156,16 +156,8 @@ Sprint 2 启动材料见[启动与实验准备](_bmad-output/planning-artifacts/
 | **周何馨** | 署名完成质量审核，指出 20×10 当时只有验收定义没有运行、T-02 原复查节点已过，并提前指出 2.6/2.7 不完全等难及上下文串扰风险。 [审核原文](docs/team/sprint-planning-quality-review.md) · [审核提交 7538f7f](https://github.com/yatongwu578-hub/bmad-lab-booking-system/commit/7538f7f80831d1bc90ebe6ca5d9b171caf979f5a) | 建议保留完整并发标准，留真实锁等待和最终状态，分离标准与边界组，冻结实验隔离条件，不能将文档校验算作实跑。后续原机回执及实验偏差可供核对。 | T-01～T-04 和质量证据检查。 |
 | **吴亚彤** | 负责技术实施与项目组织，审阅两份规划审核后在 D-014 批准保留 8／5。D-059 原件确认关闭已复核的 X/Y 项、维持两组首评 0% 和 Y 偏差；D-067 记录原机定向恢复与 Story 3.1 按证据关闭，D-069 另为 UI 专项。 [规划意见处置](docs/team/sprint-planning-review-disposition.md) · [负责人决定](decision-log.md) · [D-059 原件索引](docs/team/experiment-a-implementation-evidence.md) | 既有实际取舍是保留正式 AC，只补必要证据，不重跑已封存首评；3.1 仅在限定范围核对后关闭，不用该决定代替项目签收。 | 技术实施、取舍和最终确认。 |
 
-### 验收建议与负责人实际确认事项
+### 两轮验收与最终交付
 
-**Sprint 2 和全项目的正式验收均待负责人分别决定。** Story 验收、本机技术结论和 D-069 的 UI 专项签收均按原范围引用，不代替整体决定。以下是待确认项，不是已议定或已认领的改进行动。
-
-#### Sprint 2 验收待负责人确认
-
-- 确认以 Story 2.4、2.6、2.7、2.8、3.1 的 5/5 逐项验收为依据，是否接受 Sprint 2 的整体交付。保留计划结束日 11-29 与 3.1 最后实际验收日 11-30 的区别。 [逐项验收索引](docs/final-acceptance-prep.md)
-- 确认 Sprint 2 相关遗留事项的处置，记录整体验收的实际日期、结论和保留项。前轮行动和延期项沿用原编号与状态，除非有明确的新决定。三人已确认复盘定稿，不再作为待办，也不替代 Sprint 2 整体验收决定。 [延期台账](_bmad-output/implementation-artifacts/deferred-work.md)
-
-#### 全项目验收待负责人确认
-
-- 确认最终交付版本，以及是否接受 `69321fd` 本机集成、NFR-001 历史实测复用和 NFR-002 逐例核验的技术结论及适用范围。核对剩余项目级风险和延期处置，记录全项目验收的实际日期、结论和保留项。 [最终验收草稿](docs/final-acceptance-draft-69321fd.md)
-- 核对交付分支上的 README 配置、启动和使用入口、脱敏证据、实验 A 封账索引、团队分工与 AI 使用声明，以及约 10 分钟的真实演示录屏及链接。操作说明不算实测回执。确认课程提交的具体时刻与入口，最终只提交唯一 GitHub 项目仓库链接。 [README](README.md#windows-本地运行) · [课程基线](docs/course-requirements.md)
+- 同一系统的两轮迭代分别验收了 8 条与 5 条 Story。负责人于 2026-12-01 按 D-070 确认 Sprint 2 整体验收通过。计划结束日 11-29 和 Story 3.1 实际验收日 11-30 仍按原记录区分。 [验收记录与课程核对](docs/final-acceptance-prep.md)
+- 公开仓库 `main` 上的系统源码、测试与课程产物为本次最终提交内容。[README](README.md#项目交付材料)汇总运行说明、团队分工、AI 使用声明、[Word 项目说明](readMe.docx)与[正式录屏](docs/demo/实验室设备预约管理系统-演示视.mp4)，实验 A 保留原封账和公开脱敏证据。 [交付清单](docs/final-delivery-manifest-69321fd.md)
+- 本次交付没有另行开发下一版的计划。复盘建议、既有行动与延期项按原编号和状态保留，不改写成已关闭或新的开发承诺。 [延期台账](_bmad-output/implementation-artifacts/deferred-work.md)
